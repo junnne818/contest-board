@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from radar import classify, dates, net, sources  # noqa: E402
-from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies, wevity  # noqa: E402
 
 TODAY = "2026-12-23"
 
@@ -39,6 +39,14 @@ class ClassifyTests(unittest.TestCase):
             self.assertTrue(classify.has_ai_word(title), title)
         for title in ("BANDAI NAMCO 오디션", "SOURCE MUSIC DAILY AUDITION", "MAX 챌린지"):
             self.assertFalse(classify.has_ai_word(title), title)
+
+    def test_board_posts_that_are_not_contests(self):
+        for title in ("뉴테이크 AI 영상 공모전", "DEEPX NPU Physical AI Challenge 2027", "한국인공지능올림피아드 (KOAI) 2027",
+                      "아시아창의력올림피아드 참가자 모집", "AI 신약개발 캠프"):
+            self.assertTrue(classify.looks_like_contest(title), title)
+        for title in ("한국AI융합사회복지평생교육협회 자원봉사자(경기북부) 모집", "AI 서포터즈 3기",
+                      "공모전 준비 중이라면? AI 교정 서비스와 함께!"):
+            self.assertFalse(classify.looks_like_contest(title), title)
 
     def test_ai_contest(self):
         banned = ("생성형 AI로 만든 작품은 응모 불가", "AI 사용 불가: 생성형 AI 활용 제작물은 전면 제외",
@@ -183,6 +191,91 @@ class LinkareerTests(unittest.TestCase):
         plain = self.candidate(title="달력 일러스트 공모전", ai_in_title=False)
         self.assertIsNone(linkareer.parse_detail(self.detail_html("AI 활용 가능"), plain, "u")[0])
         self.assertIsNotNone(linkareer.parse_detail(self.detail_html("올해는 AI 부문을 신설했습니다"), plain, "u")[0])
+
+
+class WevityTests(unittest.TestCase):
+    LIST = """<html><body><ul class="list">
+      <li class="top"><div class="tit">공모전명</div><div class="organ">주최사</div></li>
+      <li><div class="tit"><a href="?c=find&amp;s=1&amp;gub=1&amp;sw=AI&amp;gbn=view&amp;gp=1&amp;ix=112589">
+            뉴테이크 AI 영상 공모전 <span class="stat new">신규</span><span class="stat spec">SPECIAL</span></a>
+            <div class="sub-tit">분야 : 영상/UCC/사진</div></div>
+          <div class="organ">뉴테이크</div><div class="day">D-13 <span class="dday ing">접수중</span></div></li>
+      <li><div class="tit"><a href="?c=find&amp;ix=200">AI 서포터즈 3기 모집</a></div><div class="organ">어느 협회</div></li>
+      <li><div class="tit"><a href="?c=find&amp;ix=300">공모전 준비 중이라면? AI 교정 서비스와 함께!</a></div></li>
+      <li><div class="tit"><a href="?c=find&amp;ix=400">우리 동네 홍보영상 공모전</a></div><div class="organ">어느 군청</div></li>
+      <li><div class="tit"><a href="?c=find&amp;ix=500">East of Taiwan 여행 수기 모음</a></div></li>
+    </ul></body></html>"""
+
+    def detail_html(self, prize="3천만원~1천만원", first="300만원", body="AI로 만든 30초 영상을 받습니다.",
+                    period="2026-12-07 ~ 2027-01-05"):
+        return f"""<html><body><div class="contest-detail"><div class="cd-area"><ul class="cd-info-list">
+          <li><span class="tit">분야</span> 영상/UCC/사진</li>
+          <li><span class="tit">응모대상</span> 일반인, 대학생</li>
+          <li><span class="tit">주최/주관</span> 뉴테이크 / 어느 스튜디오</li>
+          <li class="dday-area"><span class="tit">접수기간</span> {period} <span class="cil-dday">D-13</span></li>
+          <li><span class="tit">총 상금</span> {prize}</li>
+          <li><span class="tit">1등 상금</span> {first}</li>
+          <li><span class="tit">홈페이지</span> <a href="https://example.org/event" target="_blank">https://example.org/event</a></li>
+          <li class="sns"><span class="tit"></span><a href="javascript:void(0)">공유</a></li>
+        </ul></div><div class="comm-desc">{body}</div></div></body></html>"""
+
+    def candidate(self, **kw):
+        return {"id": "112589", "title": "뉴테이크 AI 영상 공모전", "host": "뉴테이크", "ai_in_title": True, **kw}
+
+    def test_list_reads_rows_without_badges(self):
+        rows = wevity.parse_list(self.LIST)
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows[0], {"id": "112589", "title": "뉴테이크 AI 영상 공모전", "host": "뉴테이크"})
+
+    def test_list_tells_a_broken_page_from_an_empty_one(self):
+        self.assertIsNone(wevity.parse_list("<html><body>점검 중</body></html>"))
+        self.assertEqual(wevity.parse_list('<html><body><ul class="list"><li class="top">공모전명</li></ul></body></html>'), [])
+
+    def test_pick_drops_recruiting_posts_and_adverts(self):
+        picked = wevity.pick(wevity.parse_list(self.LIST))
+        self.assertEqual([(c["id"], c["ai_in_title"]) for c in picked], [("112589", True), ("400", False)])
+
+    def test_detail_builds_a_record(self):
+        url = wevity.VIEW_URL.format(id="112589")
+        record, reason = wevity.parse_detail(self.detail_html(), self.candidate(), url)
+        self.assertEqual(reason, "")
+        self.assertEqual(record["id"], "wv-112589")
+        self.assertEqual((record["start"], record["deadline"]), ("2026-12-07", "2027-01-05"))
+        self.assertEqual((record["prizeTotal"], record["prizeMin"], record["prizeMax"], record["prizeApprox"]),
+                         (None, 10_000_000, 30_000_000, True))
+        self.assertEqual(record["topPrize"], "1등 300만원")
+        self.assertEqual(record["verify"], ["prize"])
+        self.assertEqual(record["cat"], "AI영상·콘텐츠")
+        self.assertEqual((record["who"], record["whoType"]), ("일반인, 대학생", "전국민"))
+        self.assertEqual(record["url"], "https://example.org/event")
+        self.assertEqual(record["source"], "wevity")
+
+    def test_prize_column(self):
+        self.assertEqual(wevity.read_prize("5,024만 원 상당"), {"prizeTotal": 50_240_000})
+        self.assertEqual(wevity.read_prize("1천만원이하"), {"prizeMax": 10_000_000, "prizeApprox": True})
+        self.assertEqual(wevity.read_prize("5천만원이상"), {"prizeMin": 50_000_000, "prizeApprox": True})
+        self.assertEqual(wevity.read_prize("다양한 혜택"), {})
+        exact, _ = wevity.parse_detail(self.detail_html(prize="2,000만 원", first=""), self.candidate(), "u")
+        self.assertEqual((exact["prizeTotal"], exact["verify"], exact["topPrize"]), (20_000_000, [], ""))
+        self.assertNotIn("prizeApprox", exact)
+
+    def test_detail_falls_back_to_the_listing_page(self):
+        html = self.detail_html().replace('<a href="https://example.org/event" target="_blank">https://example.org/event</a>', "")
+        record, _ = wevity.parse_detail(html, self.candidate(), "https://www.wevity.com/?ix=1")
+        self.assertEqual(record["url"], "https://www.wevity.com/?ix=1")
+
+    def test_detail_without_ai_in_the_title_needs_an_ai_track(self):
+        plain = self.candidate(id="400", title="우리 동네 홍보영상 공모전", ai_in_title=False)
+        self.assertEqual(wevity.parse_detail(self.detail_html(body="AI 활용 모두 가능합니다."), plain, "u"), (None, ""))
+        record, _ = wevity.parse_detail(self.detail_html(body="올해는 AI 영상 부문을 신설했습니다."), plain, "u")
+        self.assertEqual(record["id"], "wv-400")
+
+    def test_detail_rejects_banned_ai_and_missing_dates(self):
+        banned = wevity.parse_detail(self.detail_html(body="생성형 AI로 제작한 작품은 응모 불가"), self.candidate(), "u")
+        self.assertEqual(banned, (None, "AI 생성물 응모 금지"))
+        undated = wevity.parse_detail(self.detail_html(period="상시"), self.candidate(), "u")
+        self.assertEqual(undated, (None, "접수기간 없음"))
+        self.assertEqual(wevity.parse_detail("<html><body>점검 중</body></html>", self.candidate(), "u"), (None, "정보 표 없음"))
 
 
 class AifactoryTests(unittest.TestCase):

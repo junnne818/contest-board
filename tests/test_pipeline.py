@@ -73,6 +73,40 @@ class SameContestTests(unittest.TestCase):
         self.assertFalse(pipeline.same_contest(a, b))
 
 
+class WordOrderTests(unittest.TestCase):
+    """소스마다 제목 표기가 다른 같은 대회 (실제로 겹쳐 올라온 사례)."""
+
+    def same(self, a, b):
+        return pipeline.same_contest(a, b) and pipeline.same_contest(b, a)
+
+    def test_same_words_in_another_order(self):
+        a = rec("wv-1", "VIVID RE:PLAY 2.5 AI 영상 창작 공모전", deadline="2027-01-11", url="https://vo.la/Gd4R49p")
+        b = rec("lk-1", "[VIVID] AI 영상 창작 공모전 RE:PLAY 2.5 (총상금 800만원)", deadline="2027-01-11", url="https://vivid.ing")
+        self.assertTrue(self.same(a, b))
+        self.assertFalse(self.same(a, {**b, "deadline": "2027-01-12"}))
+
+    def test_same_official_site_allows_a_changed_word(self):
+        a = rec("wv-2", "2026 SCENE AI·실사 숏드라마 공모전 (내용 수정)", deadline="2026-12-31", url="https://scenedramas.com/competition")
+        b = rec("lk-2", "[SCENE] 2026 SCENE AI·실사 웹드라마 공모전", deadline="2026-12-31", url="https://www.scenedramas.com/")
+        self.assertTrue(self.same(a, b))
+        self.assertFalse(self.same({**a, "url": "https://linkareer.com/activity/1"}, {**b, "url": "https://linkareer.com/activity/2"}))
+
+    def test_different_contests_stay_apart(self):
+        day = "2026-12-31"
+        pairs = [("2026 강남구 AI 영상 공모전", "2026 서초구 AI 영상 공모전"),
+                 ("제3회 한빛 AI 영상 공모전", "제3회 한빛 AI 숏폼 공모전"),
+                 ("AI Film Festival Berlin 2027", "AI Film Festival Paris 2027"),
+                 ("새봄 AI 영상 공모전 시즌 1", "새봄 AI 영상 공모전 시즌 2"),
+                 ("2026 AI 영상 공모전", "2026 부산 AI 홍보 영상 공모전")]
+        for one, other in pairs:
+            self.assertFalse(self.same(rec("a", one, deadline=day), rec("b", other, deadline=day)), one)
+
+    def test_shared_sites_are_not_evidence(self):
+        self.assertEqual(pipeline.site({"url": "https://www.scenedramas.com/competition"}), "scenedramas.com")
+        for url in ("https://linkareer.com/activity/1", "https://www.instagram.com/someone/", "https://forms.gle/abc", "", None):
+            self.assertEqual(pipeline.site({"url": url}), "", url)
+
+
 class DedupeTests(unittest.TestCase):
     def test_richer_record_wins_and_blanks_are_filled(self):
         thin = rec("thin", "AI 영상 공모전 2026", source="aifactory", deadline="2027-01-05",
@@ -98,6 +132,22 @@ class DedupeTests(unittest.TestCase):
         manual = rec("m", "같은 대회 이름입니다", source="manual")
         kept, _ = pipeline.dedupe([auto, manual])
         self.assertEqual(kept[0]["id"], "m")
+
+    def test_a_prize_range_fills_a_blank_but_never_replaces_an_exact_amount(self):
+        ranged = dict(source="wevity", deadline="2027-01-05", prizeMin=10_000_000, prizeMax=30_000_000, prizeApprox=True)
+        exact = [rec("lk-1", "뉴테이크 AI 영상 공모전", deadline="2027-01-05", prizeTotal=12_000_000),
+                 rec("wv-1", "뉴테이크 AI 영상 공모전", **ranged)]
+        kept, merged = pipeline.dedupe(exact)
+        self.assertEqual((len(kept), merged, kept[0]["id"]), (1, 1, "lk-1"))
+        self.assertEqual(kept[0]["prizeTotal"], 12_000_000)
+        self.assertFalse({"prizeMin", "prizeMax", "prizeApprox"} & set(kept[0]))
+        self.assertEqual(kept[0]["alsoFrom"], ["wevity"])
+
+        blank = [rec("lk-1", "뉴테이크 AI 영상 공모전", deadline="2027-01-05", prizeTotal=None, verify=["prize"]),
+                 rec("wv-1", "뉴테이크 AI 영상 공모전", **ranged)]
+        kept, _ = pipeline.dedupe(blank)
+        self.assertEqual(kept[0]["id"], "lk-1")
+        self.assertEqual((kept[0]["prizeMin"], kept[0]["prizeMax"], kept[0]["prizeApprox"]), (10_000_000, 30_000_000, True))
 
     def test_duplicate_ids_collapse(self):
         kept, merged = pipeline.dedupe([rec("x", "제목 하나"), rec("x", "전혀 다른 제목")])

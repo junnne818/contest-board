@@ -42,6 +42,20 @@ def has_ai_word(text: str) -> bool:
     return bool(_AI_WORD.search(text or ""))
 
 
+# 공모전 게시판에는 서포터즈 · 기자단 모집과 서비스 광고가 섞여 올라온다.
+_CONTEST_WORD = re.compile(
+    r"공모|경진|대회|콘테스트|챌린지|어워즈|어워드|해커톤|게임잼|페스티벌|영화제|영상제|광고제|올림피아드|"
+    r"contest|challenge|award|competition|hackathon|festival", re.I)
+_RECRUIT = re.compile(r"모집|서포터즈|기자단|봉사|멘토|앰버서더|홍보대사|장학생|인턴|채용")
+
+
+def looks_like_contest(title: str) -> bool:
+    """게시판 글 제목이 대회인가. 모집 글과 '…라면?' 식의 광고를 거른다."""
+    if re.search(r"[?？]", title or ""):
+        return False
+    return bool(_CONTEST_WORD.search(title or "")) or not _RECRUIT.search(title or "")
+
+
 def parse_won(text: str) -> int | None:
     """'1억 2천만원' · '1,200만 원' · '300만원' → 원 단위 정수."""
     if not text:
@@ -154,6 +168,7 @@ def ai_contest(text: str) -> tuple[bool, str]:
 
 def has_ai_track(text: str) -> bool:
     return bool(_AI_TRACK.search(text or ""))
+
 
 
 # ── 해외 ─────────────────────────────────────────────────────────────

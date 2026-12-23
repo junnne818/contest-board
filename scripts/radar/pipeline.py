@@ -11,6 +11,7 @@ import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from difflib import SequenceMatcher
+from urllib.parse import urlsplit
 from pathlib import Path
 
 from . import classify, net
@@ -25,12 +26,14 @@ ALERT_AFTER_FAILS = 2    # 소스가 이만큼 연달아 실패하면 사람에�
 EMPTY = (None, "", [], {})
 # 중복을 합칠 때 버려지는 쪽에서 가져오지 않는 필드. verify 가 비어 있다는 것은
 # '확인할 것이 없다'는 뜻이지 빈 칸이 아니므로, 덜 믿을 만한 쪽의 경고로 채우면 안 된다.
+PRIZE_RANGE = ("prizeMin", "prizeMax", "prizeApprox")
 KEEP_OWN = ("id", "title", "source", "verify", "alsoFrom", "checkedAt", "firstSeen")
 
 # 같은 대회가 여러 소스에 있을 때 어느 쪽을 남길지 정하는 신뢰 순위
 SOURCE_RANK = {
     "manual": 100,           # 사람이 확인한 값이 항상 이긴다
     "linkareer": 30,
+    "wevity": 22,            # 날짜는 정확하지만 상금은 대개 구간으로만 적혀 있다
     "aifilmcontests": 20,
     "devpost": 20,
     "melies": 12,            # 이름과 기간만 있는 디렉터리
@@ -158,6 +161,23 @@ def merge(auto: list[dict], manual: dict) -> list[dict]:
     return merged
 
 
+# 여러 대회가 함께 쓰는 주소 (모음 사이트 · SNS · 설문 · 단축 주소). 주소가 같아도 같은 대회라는 근거가 못 된다.
+SHARED_SITES = ("linkareer.com", "wevity.com", "aifactory.space", "devpost.com", "dacon.io", "instagram.com",
+                "facebook.com", "youtube.com", "naver.com", "naver.me", "kakao.com", "google.com", "forms.gle",
+                "notion.site", "notion.so", "tistory.com", "github.io", "bit.ly", "vo.la", "me2.do", "buly.kr")
+
+
+def words(title: str) -> set[str]:
+    """제목의 낱말 묶음 (순서 무시). 괄호 속 덧붙임 '(내용 수정)' · '(총상금 800만원)' 은 뺀다."""
+    return set(re.findall(r"[0-9a-z가-힣]+", re.sub(r"\([^)]*\)", " ", (title or "").lower())))
+
+
+def site(record: dict) -> str:
+    """대회 공식 홈페이지의 도메인. 여러 대회가 함께 쓰는 주소면 빈 문자열."""
+    host = urlsplit(record.get("url") or "").netloc.lower().removeprefix("www.")
+    return "" if host.endswith(SHARED_SITES) else host
+
+
 def quality(record: dict) -> int:
     """정보가 충실한 정도. 중복일 때 높은 쪽을 남긴다."""
     points = SOURCE_RANK.get(record.get("source", ""), 0)
@@ -174,6 +194,7 @@ def same_contest(a: dict, b: dict) -> bool:
     제목이 같으면 같다. 한쪽 제목이 다른 쪽에 들어 있으면('NHN 해커톤' ⊂
     '[NHN] 해커톤 (2026)') 마감일이 3일 안쪽일 때 같다고 본다. 표기만 조금
     다른 제목은 마감일이 똑같고, 숫자가 같고, 아주 비슷할 때만 같다고 본다.
+    낱말 순서만 다른 제목도 마감일이 똑같으면 같다고 본다.
     """
     ta, tb = normalize(a.get("title", "")), normalize(b.get("title", ""))
     if not ta or not tb:
@@ -192,9 +213,16 @@ def same_contest(a: dict, b: dict) -> bool:
             return True
     if not da or da != db:
         return False
-    if re.findall(r"\d+", ta) != re.findall(r"\d+", tb):
-        return False                                   # '시즌 1' 과 '시즌 2' 는 다른 대회다
-    return SequenceMatcher(None, ta, tb).ratio() >= 0.9
+    if re.findall(r"\d+", ta) == re.findall(r"\d+", tb) and SequenceMatcher(None, ta, tb).ratio() >= 0.9:
+        return True                                    # 숫자가 다르면('시즌 1' · '시즌 2') 다른 대회다
+    # 소스마다 낱말 순서와 덧붙임이 다르다: 'VIVID RE:PLAY 2.5 AI 영상 창작 공모전' 과
+    # '[VIVID] AI 영상 창작 공모전 RE:PLAY 2.5 (총상금 800만원)'. 낱말 묶음으로 다시 견준다.
+    wa, wb = words(a.get("title", "")), words(b.get("title", ""))
+    if re.findall(r"\d+", " ".join(sorted(wa))) != re.findall(r"\d+", " ".join(sorted(wb))):
+        return False
+    overlap = len(wa & wb) / len(wa | wb)
+    # 공식 홈페이지가 같으면 낱말이 조금 달라도('숏드라마' · '웹드라마') 같은 대회로 본다.
+    return overlap >= (0.6 if site(a) and site(a) == site(b) else 0.8)
 
 
 def dedupe(records: list[dict]) -> tuple[list[dict], int]:
@@ -207,9 +235,12 @@ def dedupe(records: list[dict]) -> tuple[list[dict], int]:
             kept.append(dict(record))
             continue
         merged += 1
+        exact_prize = twin.get("prizeTotal") is not None and not twin.get("prizeApprox")
         for key, value in record.items():
             if key in KEEP_OWN or value in EMPTY or twin.get(key) not in EMPTY:
                 continue
+            if exact_prize and key in PRIZE_RANGE:
+                continue                               # 정확한 금액이 있으면 구간 표시는 받지 않는다
             twin[key] = value
         if record.get("source") and record.get("source") != twin.get("source"):
             twin.setdefault("alsoFrom", []).append(record["source"])

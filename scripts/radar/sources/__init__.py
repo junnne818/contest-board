@@ -6,9 +6,9 @@
 from __future__ import annotations
 
 from .. import net
-from . import aifactory, aifilmcontests, devpost, linkareer, melies
+from . import aifactory, aifilmcontests, devpost, linkareer, melies, wevity
 
-KR = (linkareer, aifactory)
+KR = (linkareer, wevity, aifactory)
 GLOBAL = (aifilmcontests, devpost, melies)
 
 # 애초에 영상·이미지 창작 대회만 싣는 소스. 제목 검사 없이 통과시킨다.

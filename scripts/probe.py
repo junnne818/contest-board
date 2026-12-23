@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from radar import dates, net  # noqa: E402
-from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies, wevity  # noqa: E402
 
 TODAY = dates.today_kst().isoformat()
 
@@ -36,6 +36,22 @@ def check_linkareer() -> str:
             raise RuntimeError("상세 페이지의 정보 패널을 읽지 못함")
         detail = f", 상세 패널 항목 {len(labels)}개"
     return f"첫 쪽 활동 {seen}건, AI 후보 {len(candidates)}건{detail}"
+
+
+def check_wevity() -> str:
+    html = net.fetch_text(wevity.BASE, params={"c": "find", "s": 1, "gub": 1, "sp": "name", "sw": "AI",
+                                               "gbn": "list", "mode": "ing", "gp": 1}, attempts=1)
+    rows = wevity.parse_list(html) if html else None
+    if not rows:
+        raise RuntimeError("검색 목록을 읽지 못함")
+    candidates = wevity.pick(rows)
+    if not candidates:
+        raise RuntimeError("첫 쪽에 AI 공모전 후보가 없음")
+    url = wevity.VIEW_URL.format(id=candidates[0]["id"])
+    detail = net.fetch_text(url, attempts=1)
+    if not detail or "접수기간" not in wevity.read_info(net.soup_of(detail)):
+        raise RuntimeError("상세 페이지에서 접수기간을 읽지 못함")
+    return f"첫 쪽 {len(rows)}건 중 후보 {len(candidates)}건, 상세 정보 표 확인"
 
 
 def check_aifactory() -> str:
@@ -76,6 +92,7 @@ def check_melies() -> str:
 
 CHECKS = (
     ("linkareer", check_linkareer),
+    ("wevity", check_wevity),
     ("aifactory", check_aifactory),
     ("aifilmcontests", check_aifilmcontests),
     ("devpost", check_devpost),
