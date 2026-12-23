@@ -1,0 +1,110 @@
+"""HTTP 요청과 JSON-LD 추출.
+
+소스 파서는 여기 있는 함수로만 바깥과 통신한다. 요청이 실패해도 예외를
+밖으로 던지지 않고 경고만 남긴다. 소스 하나가 죽어도 나머지 수집은
+계속되어야 하기 때문이다.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+
+import requests
+from bs4 import BeautifulSoup
+
+HEADERS = {
+    "User-Agent": os.environ.get(
+        "RADAR_USER_AGENT",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+    ),
+    "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+}
+TIMEOUT = 30          # 초
+PAUSE = 0.4           # 같은 사이트에 연달아 요청할 때 쉬는 시간(초)
+
+# 실행 중 쌓인 경고. 번들의 _meta.warnings 로 나가 페이지 배너에 표시된다.
+warnings: list[str] = []
+
+
+def warn(message: str) -> None:
+    warnings.append(message)
+    print(f"  ! {message}")
+
+
+def pause(seconds: float = PAUSE) -> None:
+    time.sleep(seconds)
+
+
+def _request(url: str, params: dict | None, attempts: int) -> requests.Response | None:
+    last = ""
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.get(url, headers=HEADERS, params=params, timeout=TIMEOUT)
+        except requests.RequestException as error:
+            last = type(error).__name__
+        else:
+            if response.ok:
+                return response
+            last = f"HTTP {response.status_code}"
+            if response.status_code in (401, 403, 404, 410):
+                break                                  # 다시 해도 같은 답이 온다
+        if attempt < attempts:
+            time.sleep(1.5 * attempt)
+    warn(f"요청 실패 {url} ({last})")
+    return None
+
+
+def fetch_text(url: str, params: dict | None = None, attempts: int = 3) -> str | None:
+    response = _request(url, params, attempts)
+    return response.text if response is not None else None
+
+
+def fetch_json(url: str, params: dict | None = None, attempts: int = 3):
+    response = _request(url, params, attempts)
+    if response is None:
+        return None
+    try:
+        return response.json()
+    except ValueError:
+        warn(f"JSON 아님 {url}")
+        return None
+
+
+def soup_of(html: str) -> BeautifulSoup:
+    return BeautifulSoup(html, "lxml")
+
+
+def jsonld(html: str) -> list:
+    """페이지에 든 JSON-LD 블록을 전부 읽어 리스트로 돌려준다."""
+    blocks: list = []
+    for tag in soup_of(html).select('script[type="application/ld+json"]'):
+        raw = tag.string or tag.get_text()
+        if not raw or not raw.strip():
+            continue
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        blocks.extend(data if isinstance(data, list) else [data])
+    return blocks
+
+
+def find_type(node, wanted: str) -> list[dict]:
+    """JSON-LD 트리 어디에 있든 @type 이 wanted 인 노드를 모은다."""
+    found: list[dict] = []
+
+    def walk(value) -> None:
+        if isinstance(value, dict):
+            kind = value.get("@type")
+            if kind == wanted or (isinstance(kind, list) and wanted in kind):
+                found.append(value)
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+
+    walk(node)
+    return found

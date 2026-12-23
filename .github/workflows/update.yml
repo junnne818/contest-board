@@ -1,0 +1,115 @@
+name: 데이터 갱신
+
+# 이틀에 한 번 새벽 6시쯤(한국 시간) 수집해서 커밋한다.
+# cron 의 '*/2' 는 달이 바뀔 때 간격이 어긋나므로(31일 → 1일), 매일 깨워서
+# 기준일로부터 지난 날 수로 건너뛸지 정한다.
+# 정각은 GitHub 예약 실행이 몰려 밀리거나 빠질 수 있어서 17분에 돈다.
+on:
+  schedule:
+    - cron: '17 21 * * *'       # 21:17 UTC = 다음 날 06:17 KST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '건수가 절반 아래로 줄어도 기록 (--force)'
+        type: boolean
+        default: false
+      test_alert:
+        description: '알림 시험 — 수집하지 않고 이슈만 열어 봄 (다음 정상 실행이 닫음)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write               # 수집 결과 커밋
+  issues: write                 # 문제가 생기면 이슈로 알림
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+env:
+  ANCHOR_DATE: '2026-01-01'     # 이 날짜부터 EVERY_DAYS 일마다 실행
+  EVERY_DAYS: '2'
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - id: decide
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"      # 손으로 누른 실행은 항상 돈다
+            exit 0
+          fi
+          today=$(TZ=Asia/Seoul date +%F)
+          days=$(( ( $(date -u -d "$today" +%s) - $(date -u -d "$ANCHOR_DATE" +%s) ) / 86400 ))
+          if [ $(( days % EVERY_DAYS )) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "오늘($today)은 쉬는 날입니다." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: 규칙 테스트
+        if: ${{ !inputs.test_alert }}
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
+      - name: 수집
+        id: collect
+        if: ${{ !inputs.test_alert }}
+        run: |
+          set -o pipefail           # tee 가 아니라 파이썬의 종료 코드를 따른다
+          python scripts/update.py ${{ inputs.force && '--force' || '' }} | tee update.log
+
+      - name: 결과 요약
+        if: ${{ !cancelled() && !inputs.test_alert }}
+        run: |
+          {
+            echo '```'
+            grep -E '^\[|최종|출처별|!!|경고|실패|  - ' update.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # 건수 급감이나 같은 소스의 연속 실패는 이슈로 알린다. 다음 실행이 정상이면 스스로 닫는다.
+      # (한 번의 실패는 알리지 않는다 — 직전 수집분으로 메워지므로 화면은 멀쩡하다.)
+      - name: 문제 알림
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERT: ${{ steps.collect.outputs.alert }}
+          OUTCOME: ${{ steps.collect.outcome }}
+          DRILL: ${{ inputs.test_alert }}
+        run: bash scripts/report_issue.sh
+
+      # 한 페이지가 건수 확인에 걸려도 다른 페이지의 갱신분은 올린다.
+      # (앞 단계가 실패했으므로 실행 자체는 실패로 남아 알림이 간다.)
+      - name: 커밋 · 푸시
+        if: ${{ !cancelled() && !inputs.test_alert }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kr.js data/global.js data/state.json index.html global.html
+          if git diff --cached --quiet; then
+            echo "바뀐 것이 없습니다."
+            exit 0
+          fi
+          git commit -m "data: 목록 갱신 ($(TZ=Asia/Seoul date +%F))"
+          bash scripts/push_with_retry.sh "${{ github.ref_name }}"

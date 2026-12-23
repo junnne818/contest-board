@@ -1,0 +1,415 @@
+"""자동 수집 결과에 사람 보정을 얹어 화면용 번들(data/*.js)을 만든다.
+
+단계의 순서가 곧 규칙이다 (build 참고).
+  (실패한 소스는 직전 수집분으로 메움) → 병합 → 중복 통합 → 보정값 덮어쓰기
+  → 만료 제거 → 건수 확인 → 기록
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from difflib import SequenceMatcher
+from pathlib import Path
+
+from . import classify, net
+from .sources import CREATIVE_ONLY
+
+ROOT = Path(__file__).resolve().parents[2]
+
+GUARD_RATIO = 0.5        # 최종 건수가 직전의 이 비율 밑이면 소스가 깨진 것으로 보고 쓰지 않는다
+STALE_DAYS = 45          # 마감일 없는 단발 대회를 목록에 두는 최대 기간
+STATE_KEEP_DAYS = 180    # 목록에서 사라진 항목의 기록을 보관하는 기간
+ALERT_AFTER_FAILS = 2    # 소스가 이만큼 연달아 실패하면 사람에게 알린다 (한 번은 일시 장애로 본다)
+EMPTY = (None, "", [], {})
+# 중복을 합칠 때 버려지는 쪽에서 가져오지 않는 필드. verify 가 비어 있다는 것은
+# '확인할 것이 없다'는 뜻이지 빈 칸이 아니므로, 덜 믿을 만한 쪽의 경고로 채우면 안 된다.
+KEEP_OWN = ("id", "title", "source", "verify", "alsoFrom", "checkedAt", "firstSeen")
+
+# 같은 대회가 여러 소스에 있을 때 어느 쪽을 남길지 정하는 신뢰 순위
+SOURCE_RANK = {
+    "manual": 100,           # 사람이 확인한 값이 항상 이긴다
+    "linkareer": 30,
+    "aifilmcontests": 20,
+    "devpost": 20,
+    "melies": 12,            # 이름과 기간만 있는 디렉터리
+    "aifactory": 10,
+}
+
+
+@dataclass(frozen=True)
+class Page:
+    key: str                 # 'kr' | 'global'
+    label: str
+    var: str                 # 브라우저 전역 변수 이름
+    bundle: str              # data/ 안의 출력 파일
+    manual: str              # data/ 안의 사람 보정 파일
+    html: str                # 번들을 읽는 HTML
+    grace_days: int          # 마감일이 지난 뒤 며칠 더 둘지
+    creative_only: bool      # 영상·이미지 창작 대회만 남길지
+
+
+PAGES = {
+    "kr": Page("kr", "국내", "KR_DATA", "kr.js", "manual.kr.json", "index.html", 0, False),
+    # 해외 마감은 현지 시간대 기준이라 한국 날짜로는 하루 더 열려 있는 경우가 많다.
+    "global": Page("global", "해외", "GLOBAL_DATA", "global.js", "manual.global.json", "global.html", 1, True),
+}
+
+
+# ── 읽기 ─────────────────────────────────────────────────────────────
+
+def normalize(title: str) -> str:
+    """제목 비교용. 공백 · 기호 · 대소문자 차이를 없앤다."""
+    return re.sub(r"[^0-9a-z가-힣]", "", (title or "").lower())
+
+
+def load_manual(path: Path) -> dict:
+    """사람 보정 파일. 형식이 틀리면 조용히 넘어가지 않고 멈춘다."""
+    manual = {"overrides": {}, "extra": [], "block": []}
+    if not path.exists():
+        print(f"  · {path.name} 없음 — 보정 없이 진행")
+        return manual
+    try:
+        manual.update(json.loads(path.read_text(encoding="utf-8")))
+    except json.JSONDecodeError as error:
+        raise SystemExit(f"{path.name} 의 JSON 형식이 잘못되었습니다: {error}") from error
+    if not isinstance(manual["overrides"], dict) or not isinstance(manual["extra"], list) \
+            or not isinstance(manual["block"], list):
+        raise SystemExit(f"{path.name}: overrides 는 객체, extra 와 block 은 배열이어야 합니다")
+    for index, record in enumerate(manual["extra"]):
+        if not isinstance(record, dict) or not record.get("id") or not record.get("title"):
+            raise SystemExit(f"{path.name}: extra[{index}] 에 id 와 title 이 필요합니다")
+    return manual
+
+
+def read_bundle(path: Path) -> dict | None:
+    """직전에 만든 번들을 되읽는다 (건수 비교와 --manual-only 에 쓴다)."""
+    if not path.exists():
+        return None
+    match = re.search(r"=\s*(\{.*\})\s*;?\s*$", path.read_text(encoding="utf-8"), re.S)
+    if not match:
+        return None
+    try:
+        return json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return None
+
+
+def _read_state_file(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def load_state(path: Path) -> dict:
+    """항목별 기록 {id: {firstSeen, lastSeen, checkedAt?}}."""
+    records = _read_state_file(path).get("records", {})
+    return records if isinstance(records, dict) else {}
+
+
+def load_health(path: Path) -> dict:
+    """소스별 상태 {이름: {fails, lastOk}} 와 기록을 시작한 날."""
+    payload = _read_state_file(path)
+    sources = payload.get("sources")
+    return {"sources": sources if isinstance(sources, dict) else {},
+            "trackedSince": payload.get("trackedSince")}
+
+
+def note_health(health: dict, ran: set[str], failed: set[str], today: str) -> list[str]:
+    """이번 실행 결과를 적고, 연달아 실패해서 알려야 할 소스 이름을 돌려준다."""
+    health.setdefault("trackedSince", None)
+    if not health["trackedSince"]:
+        health["trackedSince"] = today
+    for name in sorted(ran):
+        entry = health["sources"].setdefault(name, {"fails": 0, "lastOk": None})
+        if name in failed:
+            entry["fails"] = int(entry.get("fails") or 0) + 1
+        else:
+            entry["fails"] = 0
+            entry["lastOk"] = today
+    return [name for name in sorted(ran) if health["sources"][name]["fails"] >= ALERT_AFTER_FAILS]
+
+
+# ── 병합 · 중복 통합 ─────────────────────────────────────────────────
+
+def merge(auto: list[dict], manual: dict) -> list[dict]:
+    """block 을 빼고, extra 가 이미 다루는 대회는 자동 수집분을 버린 뒤 extra 를 더한다."""
+    blocked = set(manual["block"]) | {normalize(str(b)) for b in manual["block"]}
+    manual_ids = {record["id"] for record in manual["extra"]}
+    manual_titles = {normalize(record["title"]) for record in manual["extra"]}
+
+    def is_blocked(record: dict) -> bool:
+        return record["id"] in blocked or normalize(record.get("title", "")) in blocked
+
+    merged = []
+    for record in auto:
+        title = normalize(record.get("title", ""))
+        if is_blocked(record) or record["id"] in manual_ids or title in manual_titles:
+            continue
+        merged.append(record)
+    for record in manual["extra"]:
+        if not is_blocked(record):
+            merged.append({**record, "source": record.get("source", "manual")})
+    return merged
+
+
+def quality(record: dict) -> int:
+    """정보가 충실한 정도. 중복일 때 높은 쪽을 남긴다."""
+    points = SOURCE_RANK.get(record.get("source", ""), 0)
+    if record.get("prizeTotal") is not None or record.get("cash"):
+        points += 15 if record.get("prizeApprox") else 40
+    points += 5 if record.get("start") else 0
+    points += 5 if record.get("deadline") else 0
+    return points - 5 * len(record.get("verify") or [])
+
+
+def same_contest(a: dict, b: dict) -> bool:
+    """두 레코드가 같은 대회인가.
+
+    제목이 같으면 같다. 한쪽 제목이 다른 쪽에 들어 있으면('NHN 해커톤' ⊂
+    '[NHN] 해커톤 (2026)') 마감일이 3일 안쪽일 때 같다고 본다. 표기만 조금
+    다른 제목은 마감일이 똑같고, 숫자가 같고, 아주 비슷할 때만 같다고 본다.
+    """
+    ta, tb = normalize(a.get("title", "")), normalize(b.get("title", ""))
+    if not ta or not tb:
+        return False
+    if ta == tb:
+        return True
+    if len(ta) < 8 or len(tb) < 8:
+        return False
+    da, db = a.get("deadline"), b.get("deadline")
+    if ta in tb or tb in ta:
+        if not da or not db:
+            return True
+        try:
+            return abs((date.fromisoformat(da) - date.fromisoformat(db)).days) <= 3
+        except ValueError:
+            return True
+    if not da or da != db:
+        return False
+    if re.findall(r"\d+", ta) != re.findall(r"\d+", tb):
+        return False                                   # '시즌 1' 과 '시즌 2' 는 다른 대회다
+    return SequenceMatcher(None, ta, tb).ratio() >= 0.9
+
+
+def dedupe(records: list[dict]) -> tuple[list[dict], int]:
+    """중복을 하나로 합친다. 남는 쪽의 빈 칸만 버려지는 쪽 값으로 채운다."""
+    kept: list[dict] = []
+    merged = 0
+    for record in sorted(records, key=quality, reverse=True):
+        twin = next((k for k in kept if k["id"] == record["id"] or same_contest(k, record)), None)
+        if twin is None:
+            kept.append(dict(record))
+            continue
+        merged += 1
+        for key, value in record.items():
+            if key in KEEP_OWN or value in EMPTY or twin.get(key) not in EMPTY:
+                continue
+            twin[key] = value
+        if record.get("source") and record.get("source") != twin.get("source"):
+            twin.setdefault("alsoFrom", []).append(record["source"])
+    return kept, merged
+
+
+def apply_overrides(records: list[dict], overrides: dict) -> list[str]:
+    """사람이 확인한 값으로 덮어쓴다. 적용되지 않은 키를 돌려준다.
+
+    반드시 dedupe 뒤에 부른다. 앞에 부르면 덮어쓴 레코드가 중복 통합에서
+    밀려나고 다른 소스의 값이 살아남을 수 있다.
+    """
+    by_title = {normalize(key): key for key in overrides}
+    used: set[str] = set()
+    for record in records:
+        title = normalize(record.get("title", ""))
+        key = record["id"] if record["id"] in overrides else by_title.get(title)
+        if key is None:                                # 회차 · 괄호 표기가 다른 경우
+            key = next((original for short, original in by_title.items()
+                        if len(short) >= 8 and (short in title or title in short)), None)
+        if key is None:
+            continue
+        patch = overrides[key]
+        used.add(key)
+        record.update(patch)
+        if "prizeTotal" in patch and "prizeApprox" not in patch:
+            record["prizeApprox"] = False              # 정확한 금액을 받았으니 구간 표시는 버린다
+            record.pop("prizeMin", None)
+            record.pop("prizeMax", None)
+    return [key for key in overrides if key not in used]
+
+
+def drop_noncreative(records: list[dict]) -> tuple[list[dict], list[str]]:
+    """결과물이 영상·이미지가 아닌 대회를 뺀다 (해외 목록 전용)."""
+    kept, dropped = [], []
+    for record in records:
+        blob = f"{record.get('title', '')} {record.get('cat', '')} {(record.get('note') or '')[:200]}"
+        if record.get("source") in CREATIVE_ONLY or classify.is_creative(blob):
+            kept.append(record)
+        else:
+            dropped.append(record.get("title", ""))
+    return kept, dropped
+
+
+# ── 만료 처리 ────────────────────────────────────────────────────────
+
+def touch_state(state: dict, records: list[dict], today: str) -> None:
+    """처음 본 날과 마지막으로 본 날을 적는다."""
+    for record in records:
+        entry = state.setdefault(record["id"], {"firstSeen": today})
+        entry.setdefault("firstSeen", today)
+        entry["lastSeen"] = today
+
+
+def prune_state(state: dict, today: str) -> None:
+    limit = (date.fromisoformat(today) - timedelta(days=STATE_KEEP_DAYS)).isoformat()
+    for key in [k for k, v in state.items() if v.get("lastSeen", v.get("firstSeen", today)) < limit]:
+        del state[key]
+
+
+def drop_expired(records: list[dict], state: dict, today: str, grace_days: int = 0):
+    """마감이 지난 단발 대회와, 마감일 없이 오래 남은 단발 대회를 뺀다.
+
+    둘째 규칙이 없으면 마감일을 못 얻은 대회가 끝난 뒤에도 계속 남는다.
+    반복·상시 대회는 마감일이 없는 게 정상이라 건드리지 않는다.
+    """
+    cutoff = (date.fromisoformat(today) - timedelta(days=grace_days)).isoformat()
+    stale_before = (date.fromisoformat(today) - timedelta(days=STALE_DAYS)).isoformat()
+    kept, expired, stale = [], 0, 0
+    for record in records:
+        if record.get("recur", "once") != "once":
+            kept.append(record)
+            continue
+        deadline = record.get("deadline")
+        if deadline and deadline < cutoff:
+            expired += 1
+        elif not deadline and state.get(record["id"], {}).get("firstSeen", today) <= stale_before:
+            stale += 1
+        else:
+            kept.append(record)
+    return kept, expired, stale
+
+
+# ── 쓰기 ─────────────────────────────────────────────────────────────
+
+def carry_over(auto: list[dict], previous: dict | None, failed: set[str]) -> tuple[list[dict], int]:
+    """실패한 소스의 자리를 직전 번들의 같은 소스 레코드로 메운다.
+
+    소스 하나가 하루 막혔다고 그 소스의 대회가 목록에서 사라지면 안 된다.
+    마감이 지난 것은 뒤의 만료 단계에서 평소대로 빠진다.
+    """
+    if not failed or not previous:
+        return auto, 0
+    kept = [r for r in previous.get("contests", []) if r.get("source") in failed]
+    return auto + kept, len(kept)
+
+
+def write_bundle(path: Path, var: str, records: list[dict], meta: dict) -> None:
+    payload = {
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "_meta": meta,
+        "contests": records,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "/* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤\n"
+        "   python scripts/update.py 를 실행하세요. */\n"
+        f"window.{var} = {json.dumps(payload, ensure_ascii=False, indent=1)};\n",
+        encoding="utf-8")
+
+
+def stamp_html(path: Path, data_src: str, version: str) -> bool:
+    """<script src="data/x.js?v=…"> 의 버전을 바꾼다.
+
+    바꾸지 않으면 브라우저가 캐시에 든 옛 데이터 파일을 계속 쓴다.
+    """
+    if not path.exists():
+        return False
+    html = path.read_text(encoding="utf-8")
+    pattern = re.compile(r'(<script src="' + re.escape(data_src) + r')(?:\?v=[^"]*)?(")')
+    stamped, count = pattern.subn(rf"\g<1>?v={version}\g<2>", html)
+    if count and stamped != html:
+        path.write_text(stamped, encoding="utf-8")
+    return bool(count)
+
+
+def save_state(path: Path, state: dict, health: dict | None = None) -> None:
+    health = health or {}
+    payload = {"updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+               "trackedSince": health.get("trackedSince"),
+               "sources": dict(sorted((health.get("sources") or {}).items())),
+               "records": dict(sorted(state.items()))}
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# ── 조립 ─────────────────────────────────────────────────────────────
+
+def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path = ROOT,
+          dry_run: bool = False, force: bool = False,
+          failed: set[str] | None = None, tracked_since: str | None = None) -> bool:
+    """한 페이지의 번들을 만든다. 건수 확인에 걸려 쓰지 않았으면 False."""
+    data = root / "data"
+    before = read_bundle(data / page.bundle)
+    print(f"\n[{page.label}] 자동 수집 {len(auto)}건")
+    auto, reused = carry_over(auto, before, failed or set())
+    if reused:
+        print(f"  · 실패한 소스({', '.join(sorted(failed))})의 직전 수집분 {reused}건을 유지")
+    if page.creative_only:
+        auto, off_topic = drop_noncreative(auto)
+        if off_topic:
+            print(f"  · 영상·이미지 대회가 아니라서 제외 {len(off_topic)}건: " + ", ".join(t[:30] for t in off_topic[:4]))
+
+    manual = load_manual(data / page.manual)
+    records = merge(auto, manual)
+    records, duplicates = dedupe(records)
+    unused = apply_overrides(records, manual["overrides"])
+    if unused:
+        print(f"  · 적용되지 않은 override {len(unused)}개 (대회가 끝났거나 제목이 바뀜): " + ", ".join(unused[:5]))
+
+    touch_state(state, records, today)
+    records, expired, stale = drop_expired(records, state, today, page.grace_days)
+    for record in records:
+        entry = state.get(record["id"], {})
+        record["firstSeen"] = entry.get("firstSeen", today)
+        if entry.get("checkedAt"):
+            record["checkedAt"] = entry["checkedAt"]
+    records.sort(key=lambda r: (r.get("deadline") or "9999-99-99", r.get("title", "")))
+
+    by_source: dict[str, int] = {}
+    for record in records:
+        by_source[record.get("source", "?")] = by_source.get(record.get("source", "?"), 0) + 1
+    print(f"  보정 추가 {len(manual['extra'])}건 · 중복 통합 {duplicates}건 · 만료 {expired}건 · "
+          f"방치 {stale}건 → 최종 {len(records)}건")
+    print("  출처별: " + (", ".join(f"{k} {v}" for k, v in sorted(by_source.items())) or "없음"))
+
+    # 보조 소스 하나가 막힌 정도로는 통과하고, 주 소스가 무너졌을 때만 걸리도록
+    # 자동 수집량이 아니라 최종 건수로 비교한다.
+    previous = ((before or {}).get("_meta") or {}).get("finalCount") or 0
+    if previous and len(records) < previous * GUARD_RATIO and not force:
+        print(f"  !! 최종 {len(records)}건이 직전 {previous}건의 {int(GUARD_RATIO * 100)}% 에 못 미칩니다. "
+              "소스가 깨졌을 가능성이 커서 파일을 갱신하지 않습니다. (의도한 감소라면 --force)")
+        return False
+
+    meta = {
+        "autoCount": len(auto),
+        "finalCount": len(records),
+        "manualCount": len(manual["extra"]),
+        "bySource": dict(sorted(by_source.items())),
+        "warnings": list(net.warnings),
+        # 실패한 소스의 대회는 직전 수집분이다. 화면이 '일부는 예전 정보'라고 알릴 수 있게 적어 둔다.
+        "staleSources": sorted(failed or []),
+        # 기록을 시작한 날 본 대회는 '새로 올라온 것'이 아니라 원래 있던 것이다.
+        "trackedSince": tracked_since,
+    }
+    if dry_run:
+        print(f"  (dry-run) {page.bundle} 을 쓰지 않았습니다")
+        return True
+    write_bundle(data / page.bundle, page.var, records, meta)
+    version = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
+    if not stamp_html(root / page.html, f"data/{page.bundle}", version):
+        print(f"  ! {page.html} 에서 data/{page.bundle} 스크립트 태그를 찾지 못했습니다")
+    print(f"  → data/{page.bundle} 기록, {page.html} 캐시 버전 {version}")
+    return True

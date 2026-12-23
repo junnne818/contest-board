@@ -1,0 +1,256 @@
+# AI 공모전 보드
+
+국내 AI 공모전과 해외 AI 영화제·챌린지를 D-day · 상금 · 중요도로 정리해 보여주는 정적 사이트입니다.
+서버와 빌드 과정이 없습니다. 파이썬 수집기가 데이터 파일을 만들고, 페이지는 그 파일을 읽어 브라우저에서 계산합니다.
+
+| 페이지 | 파일 | 데이터 |
+|---|---|---|
+| 국내 | `index.html` | `data/kr.js` |
+| 해외 | `global.html` | `data/global.js` |
+
+`index.html` 을 더블클릭하면 바로 열립니다. GitHub 에 올리면 주소 하나로 PC 와 휴대폰에서 열리고,
+이틀에 한 번 스스로 갱신됩니다. 드는 돈은 0원입니다 ([무료로 돌아가는 조건](#무료로-돌아가는-조건)).
+
+## 쓰는 법
+
+- **새로 올라온 것부터**: 열면 맨 위에 "새로 올라온 공모전 N건" 이 뜹니다. 최근 7일, 오랜만에 열었다면 지난 방문 이후(최대 30일)가 기준입니다.
+- **내 조건은 한 번만**: 고른 필터 · 정렬 · 보기 방식은 그 브라우저에 기억됩니다. 다음에 열면 그대로입니다.
+- **마감 놓치지 않기**: 상세 창의 **마감 알림** 으로 마감일을 내 캘린더에 넣습니다. 알림은 휴대폰 캘린더가 울립니다.
+- **기기 사이 옮기기**: 상세 창의 **공유** 로 주소를 보내면(나에게 보내기 등) 받은 쪽에서 같은 대회가 바로 열립니다.
+- **덜 알려진 공모전**: 국내 목록은 링커리어 조회수를 함께 보여주고 `조회 적은순` 으로 정렬할 수 있습니다 (참고용).
+- **휴대폰 홈 화면에 두기**: iOS 는 Safari 공유 단추 → *홈 화면에 추가*, Android 는 Chrome 메뉴 → *홈 화면에 추가*.
+
+## 구조
+
+```
+index.html  global.html      화면의 뼈대 (제목, 상단 바, 안내문)
+manifest.webmanifest         휴대폰 홈 화면에 앱처럼 추가할 때 쓰는 정보
+assets/
+  icon-*.png                 홈 화면 아이콘
+  app.css                    공통 스타일 (밝은/어두운 테마, 색 변수, 휴대폰 배치)
+  theme.js                   테마를 가장 먼저 정함
+  core.js                    공통 엔진 — 필터 · 정렬 · 카드/표/캘린더 · 상세 창 · CSV
+  page-kr.js                 국내 설정 — 점수 배점, 필터, 카드에 보일 항목
+  page-global.js             해외 설정 — 위와 같음 + 환율
+data/
+  kr.js  global.js           수집기가 만드는 파일 (직접 고치지 않음)
+  manual.kr.json             사람이 관리하는 보정 파일
+  manual.global.json
+  state.json                 항목을 처음 본 날, 소스별 연속 실패 횟수
+scripts/
+  update.py                  수집 → 병합 → data/*.js 기록
+  probe.py                   소스 점검 (데이터는 건드리지 않음)
+  push_with_retry.sh         Actions 에서 커밋을 올릴 때 사용
+  report_issue.sh            Actions 에서 문제를 이슈로 알리고, 나으면 닫음
+  radar/                     수집기 본체
+    sources/                 소스별 파서 (사이트 하나에 파일 하나)
+    classify.py              분류 · 금액 추출 규칙
+    pipeline.py              병합 · 중복 통합 · 만료 처리 · 기록
+tests/                       규칙 테스트(파이썬) · 화면 검증(Playwright)
+.github/workflows/           자동 갱신 · 소스 점검 · 테스트
+```
+
+데이터 파일이 `.json` 이 아니라 `.js` 인 이유: 브라우저는 더블클릭으로 연 페이지(`file://`)에서
+`fetch()` 로 로컬 JSON 을 읽지 못합니다. `<script src>` 는 읽을 수 있어서 같은 파일로 로컬과 웹 배포가 모두 됩니다.
+
+## 실행
+
+```bash
+pip install -r scripts/requirements.txt
+```
+
+```bash
+python scripts/update.py
+```
+
+| 옵션 | 뜻 |
+|---|---|
+| `--dry-run` | 파일을 쓰지 않고 결과만 출력 |
+| `--manual-only` | 수집 없이 `data/manual.*.json` 만 다시 반영 |
+| `--only kr` / `--only global` | 한 페이지만 |
+| `--skip 소스이름` | 특정 소스 제외 (여러 번 가능) |
+| `--force` | 건수가 절반 아래로 줄어도 기록 |
+
+전체 수집은 6분쯤 걸립니다. 소스가 닿는지만 빨리 보려면:
+
+```bash
+python scripts/probe.py
+```
+
+## 소스
+
+| 소스 | 페이지 | 읽는 방식 | 비고 |
+|---|---|---|---|
+| `linkareer` | 국내 | 목록의 `__NEXT_DATA__` → 상세 페이지 정보 패널 | 주 소스. robots.txt 의 Crawl-delay 1초를 따름 |
+| `aifactory` | 국내 | 대회 목록 카드 | 날짜가 대회 기간이라 마감일에 확인 필요 표시 |
+| `aifilmcontests` | 해외 | 사이트맵 → 대회 페이지의 JSON-LD `Event` | 주 소스. 소개글은 상금 추출에만 쓰고 싣지 않음 |
+| `devpost` | 해외 | 공개 JSON API | 상금 $1,000 이상이고 제목이 영상·이미지 대회인 것만 |
+| `melies` | 해외 | 디렉터리 페이지의 JSON-LD `Event` | 날짜가 행사일일 수 있어 마감일로 쓰지 않음 |
+
+소스를 더하려면 `scripts/radar/sources/` 에 `NAME` 과 `fetch()` 를 가진 모듈을 만들고
+`sources/__init__.py` 의 `KR` 또는 `GLOBAL` 에 넣습니다. 중복 통합 때의 우선순위는 `pipeline.py` 의 `SOURCE_RANK` 입니다.
+
+각 사이트의 이용약관은 운영자가 직접 확인해야 합니다. 요청 간격은 `net.py` 의 `PAUSE`,
+User-Agent 는 환경 변수 `RADAR_USER_AGENT` 로 바꿀 수 있습니다.
+
+## 처리 순서
+
+1. 소스별 수집 — 한 소스가 실패해도 경고만 남기고 나머지는 계속
+2. 실패한 소스의 자리는 **직전 수집분으로 메움** (하루 막혔다고 그 소스의 대회가 사라지지 않음)
+3. (해외만) 영상·이미지 창작 대회가 아닌 것 제외
+4. 보정 파일 병합 — `block` 제외, `extra` 추가
+5. 중복 통합 — 정보가 충실한 쪽을 남기고 빈 칸만 다른 쪽에서 채움
+6. `overrides` 적용 — 사람이 넣은 값이 항상 이김
+7. 만료 제거 — 마감이 지난 단발 대회, 마감일 없이 45일 넘게 남은 단발 대회
+8. 건수 확인 — 직전의 50% 아래면 소스가 깨진 것으로 보고 **파일을 쓰지 않음**
+9. `data/*.js` 기록, HTML 의 `?v=` 캐시 버전 갱신
+
+D-day 와 중요도 점수는 데이터에 저장하지 않습니다. 마감일만 저장하고 페이지가 열릴 때마다 계산합니다.
+
+## 데이터 보정
+
+자동 수집이 틀렸거나 빠뜨린 것은 `data/manual.kr.json`, `data/manual.global.json` 에서 고칩니다.
+이 파일의 값은 다음 수집 때 덮어써지지 않습니다.
+
+```json
+{
+  "overrides": {
+    "lk-123456": { "prizeTotal": 30000000, "hostType": "정부·공공" },
+    "어떤 공모전 제목": { "deadline": "2027-02-28", "verify": [] }
+  },
+  "extra": [
+    {
+      "id": "my-001", "title": "직접 추가하는 공모전", "host": "주최 기관", "hostType": "지자체",
+      "cat": "AI영상·콘텐츠", "deadline": "2027-03-31", "prizeTotal": 10000000,
+      "topPrize": "대상 500만원", "who": "누구나", "whoType": "전국민",
+      "bonus": [], "note": "", "url": "https://example.org", "tags": [], "verify": []
+    }
+  ],
+  "block": ["lk-999999", "목록에서 뺄 공모전 제목"]
+}
+```
+
+- 키는 항목 `id` 또는 제목입니다. 제목은 공백·기호·대소문자를 무시하고 비교합니다.
+- `id` 는 페이지의 CSV 에는 없으므로 `data/kr.js` 에서 찾습니다.
+- 고친 뒤 `python scripts/update.py --manual-only` 로 바로 반영합니다.
+- `--manual-only` 는 직전 결과 위에 보정을 다시 얹습니다. 그래서 `block` 이나 `overrides` 를 **지운** 것은
+  다음 전체 수집 때 원래대로 돌아옵니다.
+
+### 레코드 형식
+
+국내
+
+| 필드 | 뜻 |
+|---|---|
+| `id` `title` `url` | 고유값, 제목, 공식 링크 |
+| `host` `hostType` | 주최 · `정부·공공` `대기업` `지자체` `기타` |
+| `cat` | `AI영상·콘텐츠` `AI 이미지·아트` `해커톤·개발` `데이터·알고리즘` `아이디어·기획` |
+| `start` `deadline` | `YYYY-MM-DD`, 모르면 `null` |
+| `prizeTotal` | 총상금(원). 구간만 알면 `prizeMin` `prizeMax` 와 `prizeApprox: true` |
+| `topPrize` | 최고상 설명 |
+| `who` `whoType` | 참가 대상 · `전국민` `대학생` `청소년·어린이` `전문가한정` `지역·소속한정` |
+| `bonus` `tags` | 부가 혜택, 카드에 보일 태그 |
+| `verify` | 확인이 필요한 항목 — `prize` `deadline` |
+| `note` `checkedAt` | 비고, 사람이 마지막으로 확인한 날 |
+| `views` `scraps` | 링커리어 조회수 · 스크랩 수 (수집 시점) |
+| `firstSeen` | 처음 수집된 날. 수집기가 채우며 "새로 올라옴" 판정에 씁니다 |
+
+해외 (다른 것만)
+
+| 필드 | 뜻 |
+|---|---|
+| `org` `orgType` `orgTier` | 주최 · 유형 · `top` `major` `mid` `small` |
+| `cat` | `AI 필름` `AI 광고` `음악·MV` `이미지·아트` `앱·개발` |
+| `tz` `recur` | 마감 시간대 표기 · `once` `daily` `weekly` `monthly` `rolling` |
+| `cash` `credit` | 현금 · 크레딧(USD). `cash: null` 은 미공개, `0` 은 없음 |
+| `prizeText` | 시상 설명 |
+| `fee` `feeText` `entry` | `free` `sub` `paid` 또는 `null`(미공개) · 설명 · 응모 방식 |
+| `career` | `top` `festival` `platform` `laurel` |
+| `verify` | `prize` `deadline` `fee` |
+| `listing` | 수집한 디렉터리 페이지 주소 |
+
+`hostType` · `whoType` · `orgTier` · `fee` · `career` 는 점수에 쓰이므로 위 값 그대로 적습니다.
+
+## 중요도
+
+배점표는 `assets/page-kr.js` 와 `assets/page-global.js` 맨 위의 `SCORE` 에 있습니다. 숫자만 바꾸면 됩니다.
+
+- 국내: 상금 40 + 주최 25 + 참가 범위 20 + 부가 혜택 15
+- 해외: 현금 35 + 크레딧 10 + 주최 신뢰도 20 + 참가 용이성 15 + 커리어 가치 20
+- 등급: S 80+ / A 65+ / B 50+ / C
+
+해외의 `orgTier` 는 이름만으로 틀림없이 알 수 있는 곳(Runway, Google, Adobe, Kling 등)만 자동으로 올리고
+나머지는 `mid` 입니다 (`classify.py` 의 `org_tier`). `career` 는 판단하지 못해 `festival` 로 들어갑니다.
+더 정확히 하려면 `overrides` 로 고칩니다. 환율은 `page-global.js` 의 `KRW_PER_USD` 입니다.
+
+## 배포 (GitHub Pages + Actions)
+
+1. 이 폴더를 **공개(Public)** GitHub 저장소의 `main` 브랜치 루트에 올립니다.
+2. **Settings → Pages** 에서 Source 를 *Deploy from a branch*, Branch 를 `main` / `/ (root)` 로 정합니다.
+   주소는 `https://<계정>.github.io/<저장소>/` 입니다.
+3. Actions 탭에서 **소스 점검** 을 한 번 실행해 GitHub 러너에서 다섯 소스가 읽히는지 확인합니다.
+4. 이후로는 손댈 것이 없습니다. **데이터 갱신** 이 이틀에 한 번 새벽 6시쯤(한국 시간) 돌고, 손으로도 실행할 수 있습니다.
+
+| 워크플로 | 언제 | 하는 일 |
+|---|---|---|
+| `update.yml` | 이틀에 한 번 · 수동 | 수집 → `data/` 와 HTML 캐시 버전 커밋 → 문제가 있으면 이슈로 알림 |
+| `probe.yml` | 수동 | 소스가 닿는지, 구조가 그대로인지 확인 |
+| `ci.yml` | 코드 변경 시 | 규칙 테스트 + 화면 검증 |
+
+갱신 주기는 `update.yml` 의 `EVERY_DAYS`, 기준일은 `ANCHOR_DATE` 입니다.
+쓰기 권한은 `update.yml` 이 스스로 선언합니다 (`contents: write`, `issues: write`).
+
+### 혼자 돌아가는 방식
+
+| 상황 | 일어나는 일 | 사람이 할 일 |
+|---|---|---|
+| 정상 | 새 목록을 커밋, Pages 가 다시 배포 | 없음 |
+| 소스 하나가 한 번 실패 | 그 소스의 대회는 직전 수집분으로 유지. 배너에 "예전 수집분" 표시 | 없음 |
+| 같은 소스가 2회 연속 실패 | **이슈 "자동 갱신 점검 필요"** 가 열림 → GitHub 가 저장소 주인에게 알림 | 사이트 구조 변경 여부 확인 |
+| 건수가 직전의 절반 아래 | 목록을 덮어쓰지 않고 실행을 실패로 끝냄 + 이슈 | 위와 같음 |
+| 다음 실행이 정상 | 열려 있던 이슈를 스스로 닫음 | 없음 |
+| 갱신이 오래 멈춤 | 페이지 배너가 10일부터 주황, 21일부터 빨강 | Actions 탭 확인 |
+
+알림이 실제로 오는지 보려면 Actions → **데이터 갱신** → *Run workflow* 에서 **알림 시험** 을 켜고 실행합니다.
+수집 없이 이슈만 열리고, 다음 정상 실행이 닫습니다.
+
+마감이 지난 대회는 갱신이 멈춰도 화면에서 빠집니다 (D-day 를 열 때마다 계산하기 때문).
+
+GitHub 는 공개 저장소에 60일 동안 활동이 없으면 예약 실행을 끕니다. 이 저장소는 갱신할 때마다 커밋이 생기므로
+해당하지 않을 것으로 보지만, 문서가 "활동"의 범위를 명시하지 않습니다. 꺼졌다면 Actions 탭에서 다시 켭니다.
+
+### 무료로 돌아가는 조건
+
+- **저장소를 공개(Public)로 둡니다.** GitHub Free 에서 Pages 는 공개 저장소에만 제공됩니다.
+- GitHub Actions 는 공개 저장소에서 표준 러너(`ubuntu-latest`) 사용이 무료입니다. 이 프로젝트는 표준 러너만 씁니다.
+- 유료 API · 서버 · 데이터베이스를 쓰지 않습니다. 결제 수단을 등록할 일이 없습니다.
+- 비공개로 바꾸면 Pages 가 유료 플랜을 요구하고 Actions 도 월 무료 한도 안에서만 돕니다.
+- 공개 저장소이므로 코드와 수집된 목록은 누구나 볼 수 있습니다. 관심(★) 표시와 필터는 내 브라우저에만 있고 올라가지 않습니다.
+
+### 바꿔야 할 것
+
+- **사이트 이름**: `index.html`, `global.html` 의 `<title>`, `<h1>`, `og:site_name`, `og:title`
+- **공유 미리보기**: 두 HTML 의 `canonical` · `og:url` · `og:image` 에 배포 주소가 들어 있습니다.
+  저장소 이름이나 주소를 바꾸면 함께 고칩니다. 미리보기 이미지는 `assets/og-image.png` (1200×630) 입니다.
+- **아이콘**: `assets/favicon.svg`, `assets/icon-*.png`, 이름은 `manifest.webmanifest`
+
+## 테스트
+
+```bash
+python -m unittest discover -s tests
+```
+
+```bash
+node tests/ui_check.js
+```
+
+화면 검증은 Playwright 와 Chromium 이 필요합니다 (`npm install --no-save playwright && npx playwright install chromium`).
+사이트를 임시 폴더에 복사하고 가짜 데이터를 넣어 확인하므로 실제 `data/` 는 건드리지 않습니다.
+
+## 포함하지 않은 것
+
+- **위비티**: 데이터센터 IP 를 차단해 GitHub Actions 에서 읽히지 않아 넣지 않았습니다.
+- **링크·마감일 자동 검수**: 공고 페이지를 하나씩 열어 값을 대조하는 기능은 없습니다.
+  `verify` 표시가 붙은 항목과 상금이 큰 항목은 지원 전에 공식 공고에서 확인합니다.
+- **기기 사이 자동 동기화**: 서버가 없어 관심(★) 표시는 기기마다 따로입니다. 공유 주소와 캘린더로 옮깁니다.
+- **푸시 알림**: 새 공모전을 휴대폰으로 밀어 보내지 않습니다. 열었을 때 "새로 올라온 것"을 먼저 보여줍니다.

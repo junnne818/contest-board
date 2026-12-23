@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="global">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 공모전 보드 — 해외 플랫폼 챌린지 · AI 영화제</title>
+<meta name="description" content="해외 AI 플랫폼 챌린지와 AI 영화제를 D-day, 상금, 참가 조건별로 한눈에 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 공모전 보드">
+<meta property="og:title" content="AI 공모전 보드 — 해외 플랫폼 챌린지 · AI 영화제">
+<meta property="og:description" content="해외 AI 플랫폼 챌린지와 AI 영화제를 D-day, 상금, 참가 조건별로 한눈에 확인합니다.">
+<link rel="canonical" href="https://junnne818.github.io/contest-board/global.html">
+<meta property="og:url" content="https://junnne818.github.io/contest-board/global.html">
+<meta property="og:image" content="https://junnne818.github.io/contest-board/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공모전 보드">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <div class="brand">
+      <h1>🌍 해외 AI 공모전 보드</h1>
+      <span id="todayLabel"></span>
+    </div>
+    <nav class="pages" aria-label="페이지">
+      <a href="index.html">🇰🇷 국내</a>
+      <a href="global.html" aria-current="page">🌍 해외</a>
+    </nav>
+    <button class="tool" data-switch="krw" aria-pressed="true" title="원화 환산 표시 켜기 / 끄기" aria-label="원화 환산">₩<span class="tool__text">환산</span></button>
+    <button class="tool" data-tool="theme" title="밝은 테마 / 어두운 테마 전환" aria-label="테마 전환">🌗<span class="tool__text">테마</span></button>
+    <button class="tool" data-tool="csv" title="지금 보이는 목록을 CSV로 저장" aria-label="CSV 저장">⬇<span class="tool__text">CSV</span></button>
+  </div>
+</header>
+
+<div class="shell">
+  <main id="app"></main>
+  <noscript><p class="blank"><b>자바스크립트가 필요합니다</b>목록은 브라우저에서 계산해 그립니다.</p></noscript>
+
+  <footer class="notes">
+    <p><b>데이터 안내 ·</b> 영화제 디렉터리와 해커톤 목록을 자동 수집한 뒤 사람이 보정한 목록입니다.
+      <b>⚠ 확인필요</b> 표시는 마감일·상금·참가비가 공식 공고에서 확정되지 않았다는 뜻입니다.</p>
+    <p><b>시간대 주의 ·</b> 해외 대회 마감은 <code>ET</code> · <code>PT</code> · <code>UTC</code> 등 현지 기준입니다.
+      한국 시간과 하루 가까이 차이 날 수 있으니 카드에 적힌 시간대를 함께 확인하세요.</p>
+    <p><b>상금 유형 ·</b> <b style="color:var(--cash)">현금</b>과 <b style="color:var(--credit)">플랫폼 크레딧</b>을 나눠 적습니다.
+      크레딧은 현금으로 바꿀 수 없고 유효기간이 있어 중요도에서 낮게 반영합니다.
+      원화는 <code>1 USD = <span id="fxRate"></span>원</code> 고정 환율로 계산한 참고값입니다.</p>
+    <p><b>중요도 산정 ·</b> 현금 상금(35) + 크레딧·부상(10) + 주최 신뢰도(20) + 참가 용이성(15) + 커리어 가치(20) = 100점.
+      <code>S 80+ / A 65+ / B 50+ / C</code></p>
+  </footer>
+</div>
+
+<script src="data/global.js?v=202612230826"></script>
+<script src="assets/core.js"></script>
+<script src="assets/page-global.js"></script>
+</body>
+</html>

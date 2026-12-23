@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+update.log
+shots/
+.DS_Store
+update-report.md

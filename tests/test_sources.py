@@ -1,0 +1,348 @@
+"""소스 파서 검증. 실제 사이트의 구조를 흉내 낸 작은 조각으로 확인한다 (네트워크 없음)."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from radar import classify, dates, net, sources  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies  # noqa: E402
+
+TODAY = "2026-12-23"
+
+
+def ld(data) -> str:
+    return f'<html><head><script type="application/ld+json">{json.dumps(data)}</script></head><body></body></html>'
+
+
+class ClassifyTests(unittest.TestCase):
+    def test_won(self):
+        self.assertEqual(classify.parse_won("1억 2천만원"), 120_000_000)
+        self.assertEqual(classify.parse_won("3억 5000만 원"), 350_000_000)
+        self.assertEqual(classify.parse_won("1,200만 원"), 12_000_000)
+        self.assertIsNone(classify.parse_won("추후 공지"))
+
+    def test_host_type(self):
+        self.assertEqual(classify.host_type("과학기술정보통신부 · NIA"), "정부·공공")
+        self.assertEqual(classify.host_type("대전광역시"), "지자체")
+        self.assertEqual(classify.host_type("SK텔레콤"), "대기업")
+        self.assertEqual(classify.host_type("부산과학기술대학교"), "기타")
+        self.assertEqual(classify.host_type("국립현대미술관"), "기타")
+
+    def test_host_type_ignores_company_names_that_look_public(self):
+        self.assertEqual(classify.host_type("(주)케이미디어진흥원"), "기타")
+        self.assertEqual(classify.host_type("한국콘텐츠진흥원"), "정부·공공")
+
+    def test_ai_word_needs_a_word_boundary(self):
+        for title in ("AI 영상 공모전", "서울국제AI광고영상제", "ChatGPT 활용 대회", "생성형AI 아이디어"):
+            self.assertTrue(classify.has_ai_word(title), title)
+        for title in ("BANDAI NAMCO 오디션", "SOURCE MUSIC DAILY AUDITION", "MAX 챌린지"):
+            self.assertFalse(classify.has_ai_word(title), title)
+
+    def test_ai_contest(self):
+        banned = ("생성형 AI로 만든 작품은 응모 불가", "AI 사용 불가: 생성형 AI 활용 제작물은 전면 제외",
+                  "AI로 생성한 이미지는 접수받지 않습니다")
+        for text in banned:
+            self.assertEqual(classify.ai_contest(text), (False, "AI 생성물 응모 금지"), text)
+        self.assertEqual(classify.ai_contest("제출 형식: PSD, AI 파일")[0], False)
+        allowed = ("AI 부문 신설. 일반 부문은 AI 사용 금지", "생성형 AI를 활용한 영상",
+                   "약관 미동의 시 심사에서 제외됩니다.\nAI 사용 내역이 사실과 다르면 심사에서 제외합니다",
+                   "생성형 AI는 창작 과정에서의 보조 수단으로 활용 가능하며")
+        for text in allowed:
+            self.assertTrue(classify.ai_contest(text)[0], text)
+
+    def test_ai_track_needs_an_explicit_section(self):
+        self.assertTrue(classify.has_ai_track("· AI 생성 이미지 부문\n- AI 특별상 (3명)"))
+        self.assertFalse(classify.has_ai_track("생성형 AI는 보조 수단으로 활용 가능"))
+        self.assertFalse(classify.has_ai_track("DAILY 부문"))
+
+    def test_kr_category(self):
+        cases = {"서울대학교 AI 게임잼": "해커톤·개발", "'대놓고 AI' 작곡 공모전": "AI영상·콘텐츠",
+                 "AI 기본사회를 위한 아이디어 경진대회": "아이디어·기획", "AI 온이음 챌린지 - AI 경진대회": "데이터·알고리즘",
+                 "AI 패션 디자인 콘테스트": "AI 이미지·아트", "AI 플레이 콘텐츠 제작 공모전": "AI영상·콘텐츠"}
+        for title, want in cases.items():
+            self.assertEqual(classify.kr_category(title), want, title)
+        self.assertEqual(classify.kr_category("AI 등단전", "캐릭터/만화/게임"), "AI 이미지·아트")   # 제목에 단서가 없을 때만
+        self.assertEqual(classify.kr_category("AI 해커톤", "캐릭터/만화/게임"), "해커톤·개발")
+
+    def test_prize_is_not_confused_with_fees_or_credits(self):
+        cases = {
+            "A branded $50,000 AI film contest: make a short audition film.": (50000, None),
+            "Low entry fees ($10–$40 depending on deadline tier). Awards night in Berlin.": (None, None),
+            "Rolling grant fund offering $5K–$1M+ per project plus up to $2M in Runway credits.": (1000000, 2000000),
+            "Student Awards; $450,000+ in cash and travel perks.": (450000, None),
+            "$1K+ cash and $25K+ in promotional/partner awards on the line.": (1000, None),
+            "Seven awards. Entries run to March 1 at US$99 per work.": (None, None),
+            "16 competition categories and tiered entry fees as low as $10 for Gold members.": (None, None),
+            "Two categories split by budget so a £900 film is not judged against a £30,000 one.": (None, None),
+            "Nine film awards pay 18 winning places at €1,000 each.": (1080, None),
+            "Laurels and screening only": (None, None),
+        }
+        for text, (cash, credit) in cases.items():
+            found = classify.prize_usd(text)
+            self.assertEqual((found["cash"], found["credit"]), (cash, credit), text)
+        self.assertTrue(classify.prize_usd("The prize pool is valued at $150,000, including computing credits.")["rough"])
+        self.assertFalse(classify.prize_usd("$30,000 prize pool for AI-made drama series.")["rough"])
+
+    def test_global_category_uses_the_title_only(self):
+        self.assertEqual(classify.global_category("Global AI Music Video Awards"), "음악·MV")
+        self.assertEqual(classify.global_category("AI Film & Ads Awards India"), "AI 광고")
+        self.assertEqual(classify.global_category("Chroma Awards — Season 2"), "AI 필름")
+
+    def test_creative_filter(self):
+        self.assertTrue(classify.is_creative("Agentic Cinema Hackathon", strict=True))
+        self.assertFalse(classify.is_creative("3D Websites Design Hackathon", strict=True))
+        self.assertTrue(classify.is_creative("3D Websites Design Hackathon"))
+
+
+    def test_org_tier_trusts_only_unmistakable_names(self):
+        self.assertEqual(classify.org_tier("Runway"), "top")
+        self.assertEqual(classify.org_tier("Magnific & Kling (Kuaishou)"), "top")
+        self.assertEqual(classify.org_tier("Unknown Studio", "Adobe Firefly Film Challenge"), "top")
+        self.assertEqual(classify.org_tier("Chroma Awards (incubated by ElevenLabs)"), "major")
+        self.assertEqual(classify.org_tier("ITU / UN AI for Good"), "major")
+        for name in ("Big Apple Film Festival", "MetaMorph × TapNow", "World Film Festival in Cannes",
+                     "Un festival de cine con IA", "Leonardo da Vinci Film Society", "Amazonas Film Fest", ""):
+            self.assertEqual(classify.org_tier(name), "mid", name)
+
+
+class DateTests(unittest.TestCase):
+    def test_epoch_is_read_in_korean_time(self):
+        self.assertEqual(dates.iso_from_any(1798729140000), "2026-12-31")     # 12/31 23:59 KST
+        self.assertEqual(dates.iso_from_any("2027-01-05T23:59:00+09:00"), "2027-01-05")
+        self.assertIsNone(dates.iso_from_any(""))
+
+    def test_find_dates_skips_impossible_days(self):
+        self.assertEqual(dates.find_dates("2026.12.01 ~ 2027.1.15, 2026.13.40"), ["2026-12-01", "2027-01-15"])
+
+
+class LinkareerTests(unittest.TestCase):
+    def list_html(self):
+        cache = {
+            "ROOT_QUERY": {"__typename": "Query"},
+            "Activity:101": {"id": 101, "title": "2026 생성형 AI 영상 공모전", "organizationName": "한국콘텐츠진흥원",
+                             "recruitCloseAt": 1798729140000, "viewCount": 4664, "scrapCount": 350},
+            "Activity:102": {"id": 102, "title": "지난 AI 공모전", "recruitCloseAt": "2026-01-01"},
+            "Activity:103": {"id": 103, "title": "마케팅 서포터즈 모집", "recruitCloseAt": "2027-01-01"},
+            "Activity:104": {"id": 104, "title": "달력 일러스트 공모전", "recruitCloseAt": "2027-01-01"},
+        }
+        data = {"props": {"pageProps": {"__APOLLO_STATE__": cache}}}
+        return f'<html><body><script id="__NEXT_DATA__" type="application/json">{json.dumps(data)}</script></body></html>'
+
+    def test_list_keeps_open_ai_and_creative_candidates(self):
+        candidates, seen = linkareer.parse_list(self.list_html(), TODAY)
+        self.assertEqual(seen, 4)
+        self.assertEqual([(c["id"], c["ai_in_title"]) for c in candidates], [("101", True), ("104", False)])
+        self.assertEqual(candidates[0]["close"], "2026-12-31")
+        self.assertEqual((candidates[0]["views"], candidates[0]["scraps"]), (4664, 350))
+        self.assertEqual((candidates[1]["views"], candidates[1]["scraps"]), (None, None))
+
+    def test_list_reports_a_broken_page(self):
+        self.assertIsNone(linkareer.parse_list("<html><body>점검 중</body></html>", TODAY))
+
+    def detail_html(self, extra=""):
+        return f"""<html><body><h1>2026 생성형 AI 영상 공모전</h1>
+          <div>참여대상</div><div>대학생</div>
+          <div>시상규모</div><div>1,200만 원</div>
+          <div>접수기간</div><div>2026.12.01 ~ 2027.01.15</div>
+          <div>홈페이지</div><div>https://example.org/contest.</div>
+          <div>활동혜택</div><div>전시기회, 기타</div>
+          <div>공모분야</div><div>영상/UCC</div>
+          <div>추가혜택</div><div>입상자 인턴 채용 연계</div>
+          <p>대상: 500만 원</p><p>{extra}</p></body></html>"""
+
+    def candidate(self, **kw):
+        return {"id": "101", "title": "2026 생성형 AI 영상 공모전", "host": "한국콘텐츠진흥원",
+                "close": "2026-12-31", "ai_in_title": True, **kw}
+
+    def test_detail_builds_a_record(self):
+        record, reason = linkareer.parse_detail(self.detail_html(), self.candidate(), "https://linkareer.com/activity/101")
+        self.assertEqual(reason, "")
+        self.assertEqual(record["id"], "lk-101")
+        self.assertEqual((record["start"], record["deadline"]), ("2026-12-01", "2027-01-15"))
+        self.assertEqual(record["prizeTotal"], 12_000_000)
+        self.assertEqual(record["topPrize"], "1등 500만 원")
+        self.assertEqual(record["hostType"], "정부·공공")
+        self.assertEqual(record["cat"], "AI영상·콘텐츠")
+        self.assertEqual(record["whoType"], "대학생")
+        self.assertEqual(record["bonus"], ["전시기회", "입상자 인턴 채용 연계"])
+        self.assertEqual(record["url"], "https://example.org/contest")
+        self.assertEqual(record["verify"], [])
+        self.assertEqual((record["views"], record["scraps"]), (None, None))
+        seen, _ = linkareer.parse_detail(self.detail_html(), self.candidate(views=4664, scraps=350), "https://x")
+        self.assertEqual((seen["views"], seen["scraps"]), (4664, 350))
+
+    def test_detail_rejects_contests_that_ban_ai(self):
+        record, reason = linkareer.parse_detail(
+            self.detail_html("생성형 AI로 제작한 작품은 응모 불가"), self.candidate(), "u")
+        self.assertIsNone(record)
+        self.assertEqual(reason, "AI 생성물 응모 금지")
+
+    def test_detail_needs_an_ai_track_when_title_has_no_ai(self):
+        plain = self.candidate(title="달력 일러스트 공모전", ai_in_title=False)
+        self.assertIsNone(linkareer.parse_detail(self.detail_html("AI 활용 가능"), plain, "u")[0])
+        self.assertIsNotNone(linkareer.parse_detail(self.detail_html("올해는 AI 부문을 신설했습니다"), plain, "u")[0])
+
+
+class AifactoryTests(unittest.TestCase):
+    HTML = """<ul class="taskList_task_list__x1y2">
+      <li><p class="w-full text-center truncate">참가 접수중</p>
+          <p style="background: linear-gradient(red, blue)">전국민 AI 경진대회</p>
+          <p class="text-lg font-bold">AI 오류 탐지 챌린지</p>
+          <span>총상금 9,000만원</span><span>2026.12.01</span><span>2027.02.28</span></li>
+      <li><p class="w-full text-center truncate">종료</p><p class="text-lg font-bold">끝난 AI 대회</p></li>
+      <li><p class="w-full text-center truncate">접수중</p><p class="text-lg font-bold">수학 퀴즈 대회</p></li>
+    </ul>"""
+
+    def test_open_ai_cards_only(self):
+        records = aifactory.parse(self.HTML)
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record["title"], "전국민 AI 경진대회 — AI 오류 탐지 챌린지")
+        self.assertEqual(record["prizeTotal"], 90_000_000)
+        self.assertEqual((record["start"], record["deadline"]), ("2026-12-01", "2027-02-28"))
+        self.assertEqual(record["verify"], ["deadline"])
+
+    def test_missing_list_is_reported(self):
+        self.assertIsNone(aifactory.parse("<html><body></body></html>"))
+
+
+class FilmContestTests(unittest.TestCase):
+    def event(self, **over):
+        return {"@context": "https://schema.org", "@type": "Event", "name": "Example AI Film Awards",
+                "description": "Grand prize of $25,000 for the best AI short film.",
+                "endDate": "2027-03-01T00:00:00Z", "url": "https://example.org/awards",
+                "organizer": {"@type": "Organization", "name": "Example Studio"},
+                "offers": {"@type": "Offer", "price": "25", "priceCurrency": "USD",
+                           "validThrough": "2027-02-10T23:59:00Z"}, **over}
+
+    def test_sitemap_keeps_contest_pages_open_ones_first(self):
+        def url(loc, priority=None):
+            extra = f"<priority>{priority}</priority>" if priority else ""
+            return f"<url>\n<loc> {loc} </loc>\n<lastmod>2026-12-01</lastmod>{extra}</url>"
+        base = "https://aifilmcontests.com"
+        xml = "<urlset>" + url(base, "1") + url(f"{base}/contests/old", "0.35") + url(f"{base}/contests/plain") \
+            + url(f"{base}/contests/open-a", "0.9") + url(f"{base}/blog/x", "0.9") + url(f"{base}/contests/open-b", "0.9") + "</urlset>"
+        self.assertEqual(aifilmcontests.parse_sitemap(xml),
+                         [f"{base}/contests/open-a", f"{base}/contests/open-b", f"{base}/contests/plain", f"{base}/contests/old"])
+
+    def test_event_becomes_a_record(self):
+        record = aifilmcontests.parse_detail(ld(self.event()), "https://aifilmcontests.com/contests/example-awards/", TODAY)
+        self.assertEqual(record["id"], "afc-example-awards")
+        self.assertEqual(record["deadline"], "2027-02-10")       # 접수 마감(validThrough)이 행사 종료일보다 우선
+        self.assertEqual((record["cash"], record["fee"], record["feeText"]), (25000, "paid", "참가비 USD 25"))
+        self.assertEqual(record["org"], "Example Studio")
+        self.assertEqual(record["verify"], [])
+        self.assertEqual(record["listing"], "https://aifilmcontests.com/contests/example-awards/")
+        self.assertNotIn("Grand prize", record["note"])          # 소개글은 옮겨 싣지 않는다
+        self.assertIn("2027-03-01", record["note"])
+
+    def test_free_freeform_and_unpublished_prices(self):
+        def parse(price):
+            return aifilmcontests.parse_detail(ld(self.event(offers={"price": price})), "u/x", TODAY)
+        self.assertEqual((parse("0")["fee"], parse("0")["deadline"]), ("free", "2027-03-01"))
+        self.assertEqual((parse("Tiered on FilmFreeway")["fee"], parse("Tiered on FilmFreeway")["feeText"]),
+                         ("paid", "참가비 있음 · Tiered on FilmFreeway"))
+        unknown = parse("Not published — check official site")
+        self.assertEqual((unknown["fee"], unknown["feeText"], "fee" in unknown["verify"]), (None, "참가비 미공개", True))
+
+    def test_fee_in_the_description_is_not_a_prize(self):
+        record = aifilmcontests.parse_detail(ld(self.event(
+            name="Global AI Music Video Awards", description="Low entry fees ($10–$40 by deadline tier). Awards gala in May.")), "u/x", TODAY)
+        self.assertEqual((record["cash"], record["verify"], record["cat"]), (None, [], "음악·MV"))
+
+    def test_estimated_prize_is_flagged(self):
+        record = aifilmcontests.parse_detail(ld(self.event(
+            description="The prize pool is valued at $150,000, including cash awards and computing credits.")), "u/x", TODAY)
+        self.assertEqual((record["cash"], record["verify"]), (150000, ["prize"]))
+
+    def test_ended_cancelled_or_missing_events_are_skipped(self):
+        self.assertIsNone(aifilmcontests.parse_detail(ld(self.event(offers={}, endDate="2026-01-01")), "u/x", TODAY))
+        self.assertIsNone(aifilmcontests.parse_detail(
+            ld(self.event(eventStatus="https://schema.org/EventCancelled")), "u/x", TODAY))
+        self.assertIsNone(aifilmcontests.parse_detail("<html></html>", "u/x", TODAY))
+
+
+class DevpostTests(unittest.TestCase):
+    def item(self, **over):
+        return {"id": 7, "title": "Agentic Cinema: The Blockbuster Hackathon", "invite_only": False,
+                "prize_amount": '$<span data-currency-value>75,000</span>',
+                "submission_period_dates": "Dec 20, 2026 - Jan 18, 2027", "organization_name": "Example Labs",
+                "themes": [{"name": "Machine Learning/AI"}], "url": "https://example.devpost.com/",
+                "displayed_location": {"location": "Online"}, "registrations_count": 1200, **over}
+
+    def parse(self, *items):
+        return devpost.parse_page({"hackathons": list(items)}, TODAY)
+
+    def test_creative_hackathon_is_kept_as_film(self):
+        record = self.parse(self.item())[0]
+        self.assertEqual((record["id"], record["cash"], record["deadline"]), ("dp-7", 75000, "2027-01-18"))
+        self.assertEqual(record["cat"], "AI 필름")
+        self.assertIn("온라인", record["tags"])
+
+    def test_filters(self):
+        self.assertEqual(self.parse(self.item(title="AI Agents Build-a-thon")), [])           # 창작 대회 아님
+        self.assertEqual(self.parse(self.item(invite_only=True)), [])
+        self.assertEqual(self.parse(self.item(prize_amount="₹<span>500,000</span>")), [])     # 달러 아님
+        self.assertEqual(self.parse(self.item(prize_amount="$<span>500</span>")), [])         # 상금 미달
+        self.assertEqual(self.parse(self.item(submission_period_dates="Nov 1 - 30, 2026")), [])  # 이미 끝남
+
+
+class MeliesTests(unittest.TestCase):
+    def test_dates_are_not_used_as_deadlines(self):
+        page = ld({"@type": "CollectionPage", "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "item": {"@type": "Event", "name": "Busan AI Film Festival",
+                                           "startDate": "2027-04-01", "endDate": "2027-04-05",
+                                           "url": "https://example.org/busan"}},
+            {"@type": "ListItem", "item": {"@type": "Event", "name": "Old Festival", "endDate": "2026-06-30"}}]}})
+        records = melies.parse(page, TODAY)
+        self.assertEqual([r["title"] for r in records], ["Busan AI Film Festival"])
+        self.assertIsNone(records[0]["deadline"])
+        self.assertEqual(records[0]["verify"], ["deadline", "fee"])
+        self.assertEqual((records[0]["cash"], records[0]["fee"]), (None, None))
+        self.assertIn("2027-04-01 ~ 2027-04-05", records[0]["note"])
+
+
+class Fake:
+    def __init__(self, name, result=None, error=None, warn=""):
+        self.NAME, self.result, self.error, self.message = name, result or [], error, warn
+
+    def fetch(self, **options):
+        if self.error:
+            raise self.error
+        if self.message:
+            net.warn(self.message)
+        return self.result
+
+
+class CollectTests(unittest.TestCase):
+    def setUp(self):
+        net.warnings.clear()
+
+    def test_failure_means_an_error_or_nothing_with_a_warning(self):
+        modules = [
+            Fake("good", [{"id": "1"}]),
+            Fake("crashed", error=RuntimeError("boom")),
+            Fake("blocked", warn="403"),
+            Fake("quiet"),                                   # 조건에 맞는 대회가 없을 뿐이다
+            Fake("partial", [{"id": "2"}], warn="3쪽을 읽지 못했습니다"),
+            Fake("skipped", error=RuntimeError("never called")),
+        ]
+        records, failed = sources.collect(modules, {}, {"skipped"})
+        self.assertEqual([r["id"] for r in records], ["1", "2"])
+        self.assertEqual(failed, {"crashed", "blocked"})
+        self.assertEqual(len(net.warnings), 3)
+
+
+class JsonLdTests(unittest.TestCase):
+    def test_find_type_handles_lists_and_nesting(self):
+        page = ld([{"@type": ["Event", "Festival"], "name": "A"}, {"@graph": [{"@type": "Event", "name": "B"}]}])
+        self.assertEqual([e["name"] for e in net.find_type(net.jsonld(page), "Event")], ["A", "B"])
+
+    def test_broken_blocks_are_ignored(self):
+        self.assertEqual(net.jsonld('<script type="application/ld+json">{ nope</script>'), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""소스 점검. 각 사이트에 한두 번만 요청해 '닿는지 · 읽히는지'를 확인한다.
+
+  python scripts/probe.py
+
+데이터 파일은 건드리지 않는다. 수집 건수가 갑자기 줄었을 때, 또는 새 환경
+(CI · 다른 네트워크)에서 처음 돌리기 전에 쓴다. 한 곳이라도 못 읽으면 1 로 끝난다.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from radar import dates, net  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies  # noqa: E402
+
+TODAY = dates.today_kst().isoformat()
+
+
+def check_linkareer() -> str:
+    html = net.fetch_text(linkareer.LIST_URL, params={"page": 1}, attempts=1)
+    parsed = linkareer.parse_list(html, TODAY) if html else None
+    if parsed is None:
+        raise RuntimeError("목록 구조를 읽지 못함")
+    candidates, seen = parsed
+    if not seen:
+        raise RuntimeError("목록이 비어 있음")
+    detail = ""
+    if candidates:
+        url = linkareer.DETAIL_URL.format(id=candidates[0]["id"])
+        page = net.fetch_text(url, attempts=1)
+        labels = linkareer.read_panel(net.soup_of(page).get_text("\n", strip=True)) if page else {}
+        if not labels:
+            raise RuntimeError("상세 페이지의 정보 패널을 읽지 못함")
+        detail = f", 상세 패널 항목 {len(labels)}개"
+    return f"첫 쪽 활동 {seen}건, AI 후보 {len(candidates)}건{detail}"
+
+
+def check_aifactory() -> str:
+    html = net.fetch_text(aifactory.URL, attempts=1)
+    records = aifactory.parse(html) if html else None
+    if records is None:
+        raise RuntimeError("카드 목록을 찾지 못함")
+    return f"접수 중인 AI 대회 {len(records)}건"
+
+
+def check_aifilmcontests() -> str:
+    xml = net.fetch_text(aifilmcontests.SITEMAP, attempts=1)
+    urls = aifilmcontests.parse_sitemap(xml or "")
+    if not urls:
+        raise RuntimeError("사이트맵에 대회 주소가 없음")
+    html = net.fetch_text(urls[0], attempts=1)
+    if not html or not net.find_type(net.jsonld(html), "Event"):
+        raise RuntimeError("대회 페이지에 Event 정보가 없음")
+    return f"대회 주소 {len(urls)}개, 첫 페이지 Event 확인"
+
+
+def check_devpost() -> str:
+    payload = net.fetch_json(devpost.API, params={"search": "ai", "status[]": "open",
+                                                  "order_by": "deadline", "page": 1}, attempts=1)
+    items = (payload or {}).get("hackathons")
+    if not items:
+        raise RuntimeError("응답에 해커톤이 없음")
+    return f"첫 쪽 해커톤 {len(items)}건, 조건 통과 {len(devpost.parse_page(payload, TODAY))}건"
+
+
+def check_melies() -> str:
+    html = net.fetch_text(melies.URL, attempts=1)
+    records = melies.parse(html, TODAY) if html else []
+    if not records:
+        raise RuntimeError("Event 정보를 읽지 못함")
+    return f"영화제 {len(records)}건"
+
+
+CHECKS = (
+    ("linkareer", check_linkareer),
+    ("aifactory", check_aifactory),
+    ("aifilmcontests", check_aifilmcontests),
+    ("devpost", check_devpost),
+    ("melies", check_melies),
+)
+
+
+def main() -> int:
+    failed = 0
+    for name, check in CHECKS:
+        before = len(net.warnings)
+        try:
+            print(f"  ok    {name:15s} {check()}")
+        except Exception as error:                     # noqa: BLE001 — 점검은 끝까지 돌린다
+            failed += 1
+            reason = "; ".join(net.warnings[before:]) or str(error)
+            print(f"  FAIL  {name:15s} {reason}")
+    print(f"\n{len(CHECKS) - failed}/{len(CHECKS)} 소스 정상")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
