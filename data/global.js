@@ -1,7 +1,7 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.GLOBAL_DATA = {
- "generatedAt": "2026-12-23T11:18:19+00:00",
+ "generatedAt": "2026-12-23T11:47:03+00:00",
  "_meta": {
   "autoCount": 92,
   "finalCount": 86,

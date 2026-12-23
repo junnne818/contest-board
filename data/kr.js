@@ -1,14 +1,14 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-23T11:16:57+00:00",
+ "generatedAt": "2026-12-23T11:45:58+00:00",
  "_meta": {
-  "autoCount": 76,
-  "finalCount": 46,
+  "autoCount": 82,
+  "finalCount": 49,
   "manualCount": 0,
   "bySource": {
    "aifactory": 2,
-   "linkareer": 39,
+   "linkareer": 42,
    "wevity": 5
   },
   "warnings": [],
@@ -37,7 +37,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1398,
+   "views": 1400,
    "scraps": 28,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -91,7 +91,7 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 18123,
+   "views": 18156,
    "scraps": 463,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -142,7 +142,7 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 986,
+   "views": 988,
    "scraps": 3,
    "source": "linkareer",
    "alsoFrom": [
@@ -172,7 +172,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 91,
+   "views": 100,
    "scraps": 8,
    "source": "linkareer",
    "alsoFrom": [
@@ -387,7 +387,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1738,
+   "views": 1739,
    "scraps": 59,
    "source": "linkareer",
    "alsoFrom": [
@@ -443,7 +443,7 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 73,
+   "views": 77,
    "scraps": 1,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -473,6 +473,35 @@ window.KR_DATA = {
    "firstSeen": "2026-12-23"
   },
   {
+   "id": "lk-371669",
+   "title": "워홀메이트 홍보영상 공모전",
+   "host": "워홀메이트",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-12-13",
+   "deadline": "2026-12-31",
+   "prizeTotal": 750000,
+   "topPrize": "1등 30만원",
+   "who": "대상 제한 없음",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-13 ~ 2026-12-31. 공모분야: 기획/아이디어. AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다. 링커리어 공고에서 수집했습니다.",
+   "url": "https://woholmate.com/contest",
+   "tags": [
+    "AI 활용 가능",
+    "기획",
+    "아이디어"
+   ],
+   "verify": [],
+   "views": 330,
+   "scraps": 23,
+   "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-23"
+  },
+  {
    "id": "lk-370697",
    "title": "[총상금 140만원!] AI 실무 역량도 쌓고 수상경력도 얻자! 2027년 AI 직무 실무 과제 경진대회",
    "host": "우석대학교",
@@ -492,7 +521,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 3310,
+   "views": 3312,
    "scraps": 74,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -520,7 +549,7 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 3221,
+   "views": 3224,
    "scraps": 144,
    "source": "linkareer",
    "alsoFrom": [
@@ -578,7 +607,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 952,
+   "views": 968,
    "scraps": 14,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -602,7 +631,7 @@ window.KR_DATA = {
     "해외"
    ],
    "verify": [],
-   "views": 1052,
+   "views": 1056,
    "scraps": 66,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -630,7 +659,7 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 1881,
+   "views": 1884,
    "scraps": 132,
    "source": "linkareer",
    "alsoFrom": [
@@ -683,7 +712,7 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2465,
+   "views": 2467,
    "scraps": 90,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -709,7 +738,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1772,
+   "views": 1773,
    "scraps": 106,
    "source": "linkareer",
    "alsoFrom": [
@@ -736,7 +765,7 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 1712,
+   "views": 1717,
    "scraps": 50,
    "source": "linkareer",
    "alsoFrom": [
@@ -765,7 +794,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1103,
+   "views": 1104,
    "scraps": 45,
    "source": "linkareer",
    "alsoFrom": [
@@ -794,7 +823,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2220,
+   "views": 2221,
    "scraps": 93,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -877,7 +906,7 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1241,
+   "views": 1242,
    "scraps": 52,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -912,6 +941,36 @@ window.KR_DATA = {
    "firstSeen": "2026-12-23"
   },
   {
+   "id": "lk-372069",
+   "title": "GenRank.com 개발·영상 공모전 2027",
+   "host": "주식회사 어크로스",
+   "hostType": "기타",
+   "cat": "해커톤·개발",
+   "start": "2026-12-18",
+   "deadline": "2027-01-11",
+   "prizeTotal": 10000000,
+   "topPrize": "1등 300만원",
+   "who": "대상 제한 없음",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-18 ~ 2027-01-11. 공모분야: 캐릭터/만화/게임. AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다. 링커리어 공고에서 수집했습니다.",
+   "url": "https://linkareer.com/activity/372069",
+   "tags": [
+    "AI 활용 가능",
+    "캐릭터",
+    "만화",
+    "게임"
+   ],
+   "verify": [],
+   "views": 738,
+   "scraps": 30,
+   "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-23"
+  },
+  {
    "id": "lk-372238",
    "title": "[VIVID] AI 영상 창작 공모전 RE:PLAY 2.5 (총상금 800만원)",
    "host": "ARKaiN(아캐인)",
@@ -934,7 +993,7 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 368,
+   "views": 369,
    "scraps": 32,
    "source": "linkareer",
    "alsoFrom": [
@@ -966,7 +1025,7 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1358,
+   "views": 1361,
    "scraps": 69,
    "source": "linkareer",
    "alsoFrom": [
@@ -1024,7 +1083,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1716,
+   "views": 1720,
    "scraps": 130,
    "source": "linkareer",
    "alsoFrom": [
@@ -1053,7 +1112,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 481,
+   "views": 483,
    "scraps": 37,
    "source": "linkareer",
    "alsoFrom": [
@@ -1083,8 +1142,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 7550,
-   "scraps": 279,
+   "views": 7571,
+   "scraps": 280,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -1113,7 +1172,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1277,
+   "views": 1279,
    "scraps": 4,
    "source": "linkareer",
    "alsoFrom": [
@@ -1142,7 +1201,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2455,
+   "views": 2458,
    "scraps": 137,
    "source": "linkareer",
    "alsoFrom": [
@@ -1203,7 +1262,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1259,
+   "views": 1262,
    "scraps": 42,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -1234,6 +1293,38 @@ window.KR_DATA = {
    "firstSeen": "2026-12-23"
   },
   {
+   "id": "lk-369913",
+   "title": "제3회 컴투스 글로벌 게임개발 공모전 ‘컴:온’",
+   "host": "컴투스",
+   "hostType": "기타",
+   "cat": "해커톤·개발",
+   "start": "2026-12-23",
+   "deadline": "2027-02-25",
+   "prizeTotal": 40000000,
+   "topPrize": "1등 2,000만원",
+   "who": "대상 제한 없음",
+   "whoType": "전국민",
+   "bonus": [
+    "입사시 가산점",
+    "컴투스 '하이브' 플랫폼 제공"
+   ],
+   "note": "접수 2026-12-23 ~ 2027-02-25. 공모분야: 기획/아이디어 캐릭터/만화/게임. 링커리어 공고에서 수집했습니다.",
+   "url": "https://contest.com2us.com",
+   "tags": [
+    "기획",
+    "아이디어",
+    "캐릭터"
+   ],
+   "verify": [],
+   "views": 363,
+   "scraps": 15,
+   "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-23"
+  },
+  {
    "id": "lk-371009",
    "title": "[진도군] 2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
    "host": "진도군",
@@ -1254,7 +1345,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 446,
+   "views": 448,
    "scraps": 20,
    "source": "linkareer",
    "alsoFrom": [
