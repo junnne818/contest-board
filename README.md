@@ -42,6 +42,7 @@ scripts/
   probe.py                   소스 점검 (데이터는 건드리지 않음)
   push_with_retry.sh         Actions 에서 커밋을 올릴 때 사용
   report_issue.sh            Actions 에서 문제를 이슈로 알리고, 나으면 닫음
+  publish_site.sh            main 을 사이트용 브랜치(gh-pages)에 복사
   radar/                     수집기 본체
     sources/                 소스별 파서 (사이트 하나에 파일 하나)
     classify.py              분류 · 금액 추출 규칙
@@ -185,17 +186,20 @@ D-day 와 중요도 점수는 데이터에 저장하지 않습니다. 마감일�
 
 ## 배포 (GitHub Pages + Actions)
 
-1. 이 폴더를 **공개(Public)** GitHub 저장소의 `main` 브랜치 루트에 올립니다.
-2. **Settings → Pages** 에서 Source 를 *Deploy from a branch*, Branch 를 `main` / `/ (root)` 로 정합니다.
-   주소는 `https://<계정>.github.io/<저장소>/` 입니다.
+1. 이 폴더를 **공개(Public)** GitHub 저장소의 `main` 브랜치에 올립니다.
+2. `main` 을 `gh-pages` 브랜치로도 한 번 올립니다 (`git push origin main:gh-pages`).
+   GitHub 가 이 브랜치를 보고 Pages 를 켭니다. 주소는 `https://<계정>.github.io/<저장소>/` 입니다.
 3. Actions 탭에서 **소스 점검** 을 한 번 실행해 GitHub 러너에서 다섯 소스가 읽히는지 확인합니다.
 4. 이후로는 손댈 것이 없습니다. **데이터 갱신** 이 이틀에 한 번 새벽 6시쯤(한국 시간) 돌고, 손으로도 실행할 수 있습니다.
 
+`main` 이 원본이고 `gh-pages` 는 사이트용 사본입니다. 고칠 때는 `main` 만 고칩니다.
+테스트를 통과한 변경과 자동 갱신 결과가 `gh-pages` 로 복사되고(`scripts/publish_site.sh`), 1~2분 뒤 사이트에 나타납니다.
+
 | 워크플로 | 언제 | 하는 일 |
 |---|---|---|
-| `update.yml` | 이틀에 한 번 · 수동 | 수집 → `data/` 와 HTML 캐시 버전 커밋 → 문제가 있으면 이슈로 알림 |
+| `update.yml` | 이틀에 한 번 · 수동 | 수집 → `data/` 와 HTML 캐시 버전 커밋 → 사이트 반영 → 문제가 있으면 이슈로 알림 |
 | `probe.yml` | 수동 | 소스가 닿는지, 구조가 그대로인지 확인 |
-| `ci.yml` | 코드 변경 시 | 규칙 테스트 + 화면 검증 |
+| `ci.yml` | `main` 에 변경이 올라올 때 | 규칙 테스트 + 화면 검증 → 통과하면 사이트 반영 |
 
 갱신 주기는 `update.yml` 의 `EVERY_DAYS`, 기준일은 `ANCHOR_DATE` 입니다.
 쓰기 권한은 `update.yml` 이 스스로 선언합니다 (`contents: write`, `issues: write`).

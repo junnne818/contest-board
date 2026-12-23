@@ -113,3 +113,9 @@ jobs:
           fi
           git commit -m "data: 목록 갱신 ($(TZ=Asia/Seoul date +%F))"
           bash scripts/push_with_retry.sh "${{ github.ref_name }}"
+
+      # 사이트는 gh-pages 브랜치에서 서비스된다. main 의 최신 상태를 그대로 복사한다.
+      # (이 워크플로가 올린 커밋은 다른 워크플로를 깨우지 않으므로 여기서 직접 한다.)
+      - name: 사이트 반영
+        if: ${{ !cancelled() && !inputs.test_alert }}
+        run: bash scripts/publish_site.sh
