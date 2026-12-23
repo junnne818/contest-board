@@ -15,6 +15,7 @@ permissions:
 jobs:
   rules:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +28,7 @@ jobs:
 
   screens:
     runs-on: ubuntu-latest
+    timeout-minutes: 15         # 브라우저 설치가 가끔 멈춘다 — 멈추면 끊고 다시 돌리면 된다
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,6 +42,7 @@ jobs:
     needs: [rules, screens]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
