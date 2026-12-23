@@ -1,14 +1,15 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-23T09:06:42+00:00",
+ "generatedAt": "2026-12-23T11:16:57+00:00",
  "_meta": {
-  "autoCount": 46,
-  "finalCount": 42,
+  "autoCount": 76,
+  "finalCount": 46,
   "manualCount": 0,
   "bySource": {
    "aifactory": 2,
-   "linkareer": 40
+   "linkareer": 39,
+   "wevity": 5
   },
   "warnings": [],
   "staleSources": [],
@@ -36,7 +37,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1389,
+   "views": 1398,
    "scraps": 28,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -62,7 +63,7 @@ window.KR_DATA = {
     "공예"
    ],
    "verify": [],
-   "views": 670,
+   "views": 671,
    "scraps": 13,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -90,8 +91,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 17975,
-   "scraps": 460,
+   "views": 18123,
+   "scraps": 463,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -115,8 +116,8 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 1028,
-   "scraps": 56,
+   "views": 1031,
+   "scraps": 57,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -129,7 +130,7 @@ window.KR_DATA = {
    "start": "2026-12-07",
    "deadline": "2026-12-27",
    "prizeTotal": 11000000,
-   "topPrize": "",
+   "topPrize": "1등 500만원",
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -141,9 +142,12 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 979,
+   "views": 986,
    "scraps": 3,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -155,7 +159,7 @@ window.KR_DATA = {
    "start": "2026-12-21",
    "deadline": "2026-12-27",
    "prizeTotal": 100000,
-   "topPrize": "",
+   "topPrize": "공고 확인 필요",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -168,9 +172,37 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 42,
-   "scraps": 6,
+   "views": 91,
+   "scraps": 8,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-111222",
+   "title": "NEXMUSE AI Music Video Contest 2027",
+   "host": "주식회사 에이아이아트",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-09-21",
+   "deadline": "2026-12-28",
+   "prizeTotal": null,
+   "prizeMin": 10000000,
+   "prizeMax": 30000000,
+   "prizeApprox": true,
+   "topPrize": "1등 1,000만원",
+   "who": "일반인, 대학생, 청소년",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-09-21 ~ 2026-12-28. 위비티 공고에서 수집했습니다.",
+   "url": "https://nexmuse.kr/",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
    "firstSeen": "2026-12-23"
   },
   {
@@ -182,7 +214,7 @@ window.KR_DATA = {
    "start": "2026-12-02",
    "deadline": "2026-12-29",
    "prizeTotal": 5000000,
-   "topPrize": "",
+   "topPrize": "1등 100만원",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -194,9 +226,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1817,
+   "views": 1824,
    "scraps": 104,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -208,7 +243,7 @@ window.KR_DATA = {
    "start": "2026-12-16",
    "deadline": "2026-12-30",
    "prizeTotal": 40000000,
-   "topPrize": "",
+   "topPrize": "1등 15,000달러",
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [
@@ -222,9 +257,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 539,
-   "scraps": 24,
+   "views": 545,
+   "scraps": 25,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -236,7 +274,7 @@ window.KR_DATA = {
    "start": "2026-10-20",
    "deadline": "2026-12-31",
    "prizeTotal": 1000000,
-   "topPrize": "",
+   "topPrize": "1등 30만원",
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
@@ -247,9 +285,12 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1936,
+   "views": 1938,
    "scraps": 30,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -272,9 +313,57 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 643,
+   "views": 644,
    "scraps": 18,
    "source": "linkareer",
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-112696",
+   "title": "CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전",
+   "host": "커넥츠",
+   "hostType": "기타",
+   "cat": "아이디어·기획",
+   "start": "2026-12-01",
+   "deadline": "2026-12-31",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 300만원",
+   "who": "공고 확인",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-01 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "url": "https://tech.curieus.net/cube2027",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-111065",
+   "title": "[CPU AI 설교연구소 x 미주복음방송(KGBC)] AI와 신학 논문 공모전",
+   "host": "CPU AI 설교연구소 x 미주복음방송(KGBC)",
+   "hostType": "기타",
+   "cat": "아이디어·기획",
+   "start": "2026-09-01",
+   "deadline": "2026-12-31",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 USD 1,000",
+   "who": "기타",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-09-01 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "url": "https://cpuai.org/",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
    "firstSeen": "2026-12-23"
   },
   {
@@ -298,9 +387,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1737,
+   "views": 1738,
    "scraps": 59,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -312,7 +404,7 @@ window.KR_DATA = {
    "start": "2026-11-24",
    "deadline": "2026-12-31",
    "prizeTotal": 30000000,
-   "topPrize": "",
+   "topPrize": "1등 500만원",
    "who": "청소년",
    "whoType": "청소년·어린이",
    "bonus": [],
@@ -323,9 +415,12 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1338,
+   "views": 1343,
    "scraps": 9,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -348,9 +443,33 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 42,
-   "scraps": 2,
+   "views": 73,
+   "scraps": 1,
    "source": "linkareer",
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-112817",
+   "title": "아르콘의 AI디어 어워즈",
+   "host": "컴투스 <제우스: 오만의 신>",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-12-10",
+   "deadline": "2026-12-31",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 300만원",
+   "who": "일반인, 대학생, 기타",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-10 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "url": "https://zeus.com2us.com/events/aidea-awards",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
    "firstSeen": "2026-12-23"
   },
   {
@@ -373,8 +492,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 3293,
-   "scraps": 73,
+   "views": 3310,
+   "scraps": 74,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -401,9 +520,12 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 3195,
-   "scraps": 143,
+   "views": 3221,
+   "scraps": 144,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -415,7 +537,7 @@ window.KR_DATA = {
    "start": "2026-12-04",
    "deadline": "2027-01-02",
    "prizeTotal": 2000000,
-   "topPrize": "",
+   "topPrize": "1등 100만원",
    "who": "청소년, 대학생",
    "whoType": "청소년·어린이",
    "bonus": [],
@@ -426,9 +548,12 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1212,
+   "views": 1218,
    "scraps": 43,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -453,8 +578,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 891,
-   "scraps": 13,
+   "views": 952,
+   "scraps": 14,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -477,7 +602,7 @@ window.KR_DATA = {
     "해외"
    ],
    "verify": [],
-   "views": 1044,
+   "views": 1052,
    "scraps": 66,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -491,7 +616,7 @@ window.KR_DATA = {
    "start": "2026-12-07",
    "deadline": "2027-01-05",
    "prizeTotal": 50240000,
-   "topPrize": "",
+   "topPrize": "1등 현금 1,000만 원과 뉴테이크 크레딧 1,000만 원 상당",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -505,9 +630,34 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 1876,
+   "views": 1881,
    "scraps": 132,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-111713",
+   "title": "[방송미디어통신위원회] 제12회 한국문화AI영상대전",
+   "host": "방송미디어통신위원회",
+   "hostType": "정부·공공",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-10-12",
+   "deadline": "2027-01-06",
+   "prizeTotal": null,
+   "topPrize": "공고 확인 필요",
+   "who": "청소년, 어린이, 기타",
+   "whoType": "청소년·어린이",
+   "bonus": [],
+   "note": "접수 2026-10-12 ~ 2027-01-06. 위비티 공고에서 수집했습니다.",
+   "url": "https://sotong.go.kr/front/epilogue/epilogueNewViewPage.do?menu_id=527&bbs_id=adc1f1357b9341c29b608ef08f46cc4e&pagetype=bbs",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
    "firstSeen": "2026-12-23"
   },
   {
@@ -533,33 +683,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2437,
-   "scraps": 89,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "lk-370965",
-   "title": "「AI Co-Scientist Challenge Korea 2027」 대회",
-   "host": "과학기술정보통신부",
-   "hostType": "정부·공공",
-   "cat": "아이디어·기획",
-   "start": "2026-12-11",
-   "deadline": "2027-01-07",
-   "prizeTotal": 14000000,
-   "topPrize": "",
-   "who": "대상 제한 없음",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "접수 2026-12-11 ~ 2027-01-07. 공모분야: 과학/공학. 링커리어 공고에서 수집했습니다.",
-   "url": "https://linkareer.com/activity/370965",
-   "tags": [
-    "과학",
-    "공학"
-   ],
-   "verify": [],
-   "views": 2460,
-   "scraps": 89,
+   "views": 2465,
+   "scraps": 90,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -572,7 +697,7 @@ window.KR_DATA = {
    "start": "2026-11-23",
    "deadline": "2027-01-07",
    "prizeTotal": 1600000,
-   "topPrize": "",
+   "topPrize": "1등 100만원",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -584,9 +709,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1767,
-   "scraps": 105,
+   "views": 1772,
+   "scraps": 106,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -598,7 +726,7 @@ window.KR_DATA = {
    "start": "2026-12-28",
    "deadline": "2027-01-08",
    "prizeTotal": 40000000,
-   "topPrize": "",
+   "topPrize": "1등 1,000만원",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -608,9 +736,12 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 1689,
+   "views": 1712,
    "scraps": 50,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -622,7 +753,7 @@ window.KR_DATA = {
    "start": "2026-12-09",
    "deadline": "2027-01-10",
    "prizeTotal": 4500000,
-   "topPrize": "",
+   "topPrize": "1등 200만원",
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -634,9 +765,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1100,
-   "scraps": 46,
+   "views": 1103,
+   "scraps": 45,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -660,7 +794,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2211,
+   "views": 2220,
    "scraps": 93,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -685,8 +819,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 2384,
-   "scraps": 64,
+   "views": 2385,
+   "scraps": 65,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -699,7 +833,7 @@ window.KR_DATA = {
    "start": "2026-12-16",
    "deadline": "2027-01-10",
    "prizeTotal": 7300000,
-   "topPrize": "",
+   "topPrize": "1등 300만원",
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -711,9 +845,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 838,
+   "views": 845,
    "scraps": 52,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -740,7 +877,7 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1239,
+   "views": 1241,
    "scraps": 52,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -754,7 +891,7 @@ window.KR_DATA = {
    "start": "2026-12-10",
    "deadline": "2027-01-10",
    "prizeTotal": 1000000,
-   "topPrize": "",
+   "topPrize": "1등 50만원",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -767,8 +904,11 @@ window.KR_DATA = {
    ],
    "verify": [],
    "views": 548,
-   "scraps": 20,
+   "scraps": 19,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -794,9 +934,13 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 358,
+   "views": 368,
    "scraps": 32,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity",
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -808,7 +952,7 @@ window.KR_DATA = {
    "start": "2026-12-15",
    "deadline": "2027-01-11",
    "prizeTotal": 2000000,
-   "topPrize": "",
+   "topPrize": "1등 100만원",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -822,9 +966,12 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1347,
+   "views": 1358,
    "scraps": 69,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -848,9 +995,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 193,
+   "views": 197,
    "scraps": 15,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -862,7 +1012,7 @@ window.KR_DATA = {
    "start": "2026-12-14",
    "deadline": "2027-01-15",
    "prizeTotal": 3500000,
-   "topPrize": "",
+   "topPrize": "1등 200만원",
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
@@ -874,9 +1024,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1700,
+   "views": 1716,
    "scraps": 130,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -888,7 +1041,7 @@ window.KR_DATA = {
    "start": "2026-12-21",
    "deadline": "2027-01-17",
    "prizeTotal": 20000000,
-   "topPrize": "",
+   "topPrize": "1등 1,000만원",
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -900,9 +1053,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 463,
+   "views": 481,
    "scraps": 37,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -927,8 +1083,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 7450,
-   "scraps": 278,
+   "views": 7550,
+   "scraps": 279,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -957,9 +1113,12 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1275,
+   "views": 1277,
    "scraps": 4,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -983,9 +1142,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2452,
+   "views": 2455,
    "scraps": 137,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -1013,9 +1175,12 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 847,
+   "views": 861,
    "scraps": 64,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -1038,7 +1203,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1251,
+   "views": 1259,
    "scraps": 42,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -1077,7 +1242,7 @@ window.KR_DATA = {
    "start": "2026-12-09",
    "deadline": "2027-02-28",
    "prizeTotal": 5000000,
-   "topPrize": "",
+   "topPrize": "1등 150만원",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -1089,9 +1254,12 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 442,
-   "scraps": 19,
+   "views": 446,
+   "scraps": 20,
    "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-23"
   },
   {

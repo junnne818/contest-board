@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T09:07:58+00:00",
+ "updatedAt": "2026-12-23T11:18:19+00:00",
  "trackedSince": "2026-12-23",
  "sources": {
   "aifactory": {
@@ -19,6 +19,10 @@
    "lastOk": "2026-12-23"
   },
   "melies": {
+   "fails": 0,
+   "lastOk": "2026-12-23"
+  },
+  "wevity": {
    "fails": 0,
    "lastOk": "2026-12-23"
   }
@@ -533,6 +537,26 @@
    "lastSeen": "2026-12-23"
   },
   "mel-world-ai-film-festival-waiff-cannes-2027": {
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  "wv-111065": {
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  "wv-111222": {
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  "wv-111713": {
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  "wv-112696": {
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23"
+  },
+  "wv-112817": {
    "firstSeen": "2026-12-23",
    "lastSeen": "2026-12-23"
   }
