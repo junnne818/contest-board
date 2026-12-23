@@ -1,13 +1,13 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.GLOBAL_DATA = {
- "generatedAt": "2026-12-23T08:26:16+00:00",
+ "generatedAt": "2026-12-23T09:07:58+00:00",
  "_meta": {
-  "autoCount": 91,
-  "finalCount": 85,
+  "autoCount": 92,
+  "finalCount": 86,
   "manualCount": 0,
   "bySource": {
-   "aifilmcontests": 74,
+   "aifilmcontests": 75,
    "melies": 11
   },
   "warnings": [],
@@ -586,6 +586,34 @@ window.GLOBAL_DATA = {
    "note": "행사 · 발표일 2027-02-13. AI Film Contests 디렉터리에 등재된 정보입니다. 출품 규정은 공식 페이지에서 확인하세요.",
    "url": "https://filmfreeway.com/HollywoodAIShortFilmAwards",
    "listing": "https://aifilmcontests.com/contests/hollywood-ai-short-film-awards-2027",
+   "tags": [],
+   "verify": [],
+   "source": "aifilmcontests",
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "afc-ai-action-alibaba-cloud-ai-film-competition",
+   "title": "AI Action | Alibaba Cloud AI Film Competition",
+   "org": "Alibaba Cloud",
+   "orgType": "영화제",
+   "orgTier": "major",
+   "cat": "AI 필름",
+   "deadline": "2027-01-14",
+   "tz": "현지",
+   "recur": "once",
+   "cash": null,
+   "credit": 0,
+   "prizeText": "상금 정보는 공고 확인",
+   "who": "전 세계 창작자 누구나",
+   "whoType": "전세계 누구나",
+   "fee": "free",
+   "feeText": "무료",
+   "entry": "영화제 접수 폼",
+   "career": "festival",
+   "bonus": [],
+   "note": "행사 · 발표일 2027-01-14. AI Film Contests 디렉터리에 등재된 정보입니다. 출품 규정은 공식 페이지에서 확인하세요.",
+   "url": "https://app.tapnow.ai/event/87",
+   "listing": "https://aifilmcontests.com/contests/ai-action-alibaba-cloud-ai-film-competition",
    "tags": [],
    "verify": [],
    "source": "aifilmcontests",
