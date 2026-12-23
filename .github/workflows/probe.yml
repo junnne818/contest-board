@@ -4,6 +4,11 @@ name: 소스 점검
 # 데이터는 바꾸지 않는다.
 on:
   workflow_dispatch:
+    inputs:
+      scout:
+        description: '새 소스 후보 주소 (공백으로 구분). 넣으면 그 주소들만 점검한다'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -21,9 +26,15 @@ jobs:
           cache-dependency-path: scripts/requirements.txt
       - run: pip install -r scripts/requirements.txt
       - name: 점검
+        env:
+          SCOUT: ${{ inputs.scout }}
         run: |
           set -o pipefail
-          python scripts/probe.py | tee probe.log
+          if [ -n "$SCOUT" ]; then
+            python scripts/scout.py $SCOUT | tee probe.log     # 주소 여러 개를 낱말로 나눈다
+          else
+            python scripts/probe.py | tee probe.log
+          fi
       - name: 결과 요약
         if: ${{ !cancelled() }}
         run: |
