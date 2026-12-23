@@ -2,7 +2,7 @@
 
 'AI' 검색 결과에서 접수 중 · 마감 임박 · 접수 예정 목록을 읽고, 접수기간 · 상금 ·
 대상 · 홈페이지는 상세 페이지의 정보 표에서 읽는다. 제목 검색으로 AI 공모전을,
-본문 검색으로 AI 부문을 따로 둔 창작 공모전을 찾는다.
+본문 검색으로 AI 부문을 두었거나 AI 작품도 받는 창작 공모전을 찾는다.
 """
 from __future__ import annotations
 
@@ -102,8 +102,11 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     is_ai, reason = classify.ai_contest(text)
     if not is_ai:
         return None, reason if candidate["ai_in_title"] else ""
+    welcome = False
     if not candidate["ai_in_title"] and not classify.has_ai_track(text):
-        return None, ""                                # 본문에 AI가 스쳐 지나갈 뿐이다
+        if not classify.ai_welcome(text):
+            return None, ""                            # 본문에 AI가 스쳐 지나갈 뿐이다
+        welcome = True                                 # AI 전용은 아니지만 AI 작품도 받는다
 
     period = dates.find_dates(info["접수기간"])
     if not period:
@@ -141,10 +144,11 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "bonus": [],
         "note": " ".join(filter(None, [
             f"접수 {start} ~ {deadline}." if start else f"마감 {deadline}.",
+            "AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다." if welcome else "",
             "위비티 공고에서 수집했습니다.",
         ])),
         "url": info.get("홈페이지:link") or page_url,
-        "tags": [],
+        "tags": [classify.AI_WELCOME_TAG] if welcome else [],
         "verify": [] if "prizeTotal" in prize else ["prize"],
         "source": NAME,
     }, ""

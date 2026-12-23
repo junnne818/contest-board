@@ -15,10 +15,10 @@ _AI = r"(?<![A-Za-z])A\.?I\.?(?![A-Za-z])"
 _AI_WORD = re.compile(
     _AI + r"|(?<![A-Za-z])(?:AX|LLM)(?![A-Za-z])|GPT|인공지능|생성형|머신러닝|딥러닝|챗봇|데이터|알고리즘")
 
-# 제목에 AI가 없어도 본문에 AI 부문이 있을 법한 창작 공모전
+# 제목에 AI가 없어도 본문에서 AI 부문을 두거나 AI 작품을 받을 법한 창작 공모전
 CREATIVE_TITLE = re.compile(
-    "영상|숏폼|UCC|애니|이미지|그림|일러스트|삽화|캐릭터|포스터|웹툰|만화|사진|"
-    "디자인|이모티콘|굿즈|로고|아트|드로잉|창작")
+    "영상|숏폼|UCC|영화|필름|애니|이미지|그림|일러스트|삽화|캐릭터|포스터|웹툰|만화|사진|"
+    "디자인|이모티콘|굿즈|로고|아트|드로잉|창작|게임")
 
 # 로마자 약칭은 앞뒤에 다른 알파벳이 없을 때만 인정한다 ('KTX' 는 KT 가 아니다).
 _CORPORATE = re.compile(
@@ -146,7 +146,18 @@ _AI_BANNED = re.compile(
     + r"|" + _AI + r"\s*(?:생성물|제작물|창작물|생성\s*이미지|생성\s*작품)" + _NO_DISCLOSURE + r"{0,22}?" + _BAN_WORD)
 # AI 로 만든 작품을 따로 받는다는 분명한 표시
 _AI_TRACK = re.compile(
-    _AI + r"\s*(?:생성\s*|활용\s*|창작\s*)?(?:이미지\s*|영상\s*|콘텐츠\s*|작품\s*)?(?:부문|분야|트랙|세션|특별상)")
+    _AI + r"\s*(?:생성\s*|활용\s*|창작\s*)?(?:이미지\s*|영상\s*|영화\s*|음악\s*|게임\s*|콘텐츠\s*|작품\s*)?"
+    r"(?:부문|분야|트랙|세션|특별상)")
+# AI 전용 공모전은 아니지만 AI 로 만든 작품도 받는다고 밝힌 경우.
+# 'AI 활용 가능 여부를 적어 주세요' 는 허용이 아니라 표기 요구다.
+_WORK = r"(?:영상|이미지|작품|콘텐츠|결과물)"
+_OK = r"(?:가능|허용|환영|인정)(?!\s*여부)"
+_AI_WELCOME = re.compile(
+    r"(?:생성형\s*)?" + _AI + r"\s*(?:도구|툴|기술|프로그램|서비스)?(?:를|을)?\s*(?:자유롭게\s*)?"
+    r"(?:활용|사용|생성|제작)\s*(?:모두\s*|도\s*)?(?:" + _OK + r"|할\s*수\s*있)"
+    r"|" + _AI + r"(?:로|를\s*(?:활용|이용)(?:해|하여))\s*(?:만든|제작한|생성한)\s*" + _WORK + r"[^.\n]{0,14}" + _OK
+    + r"|" + _AI + r"(?:를|을)?\s*(?:활용|사용)한\s*" + _WORK + r"[^.\n]{0,14}" + _OK
+    + r"|" + _AI + r"\s*(?:활용|사용)\s*(?:여부\s*)?(?:무관|제한\s*없)")
 # 'PSD, AI' · 'AI 파일' 은 일러스트레이터 확장자다.
 _AI_FILE = re.compile(r"(?:PSD|EPS|PDF)\s*[,·/]\s*AI|AI\s*[,·/]\s*(?:PSD|EPS|PDF)|AI\s*(?:원본|파일|형식)|\.ai\b",
                       re.I)
@@ -168,6 +179,25 @@ def ai_contest(text: str) -> tuple[bool, str]:
 
 def has_ai_track(text: str) -> bool:
     return bool(_AI_TRACK.search(text or ""))
+
+
+AI_WELCOME_TAG = "AI 활용 가능"                       # 화면 배지 · 검색어로 쓰인다
+
+
+def ai_welcome(text: str) -> bool:
+    """본문이 'AI 로 만든 작품도 받는다'고 밝히는가.
+
+    금지 문구가 함께 있거나, '보조 수단으로만' 허용하는 문장은 받는 것으로 보지 않는다.
+    """
+    text = text or ""
+    if _AI_BANNED.search(text):
+        return False
+    for match in _AI_WELCOME.finditer(text):
+        start = text.rfind("\n", 0, match.start()) + 1
+        end = text.find("\n", match.end())
+        if "보조" not in text[start:len(text) if end < 0 else end]:
+            return True
+    return False
 
 
 

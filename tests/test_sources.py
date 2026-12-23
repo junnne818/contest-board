@@ -60,8 +60,22 @@ class ClassifyTests(unittest.TestCase):
         for text in allowed:
             self.assertTrue(classify.ai_contest(text)[0], text)
 
+    def test_ai_welcome_means_ai_made_works_are_accepted(self):
+        welcome = ("AI 도구를 자유롭게 활용할 수 있어 전공과 관계없이 누구나 참여할 수 있습니다",
+                   "직접 촬영·편집 또는 AI 활용 모두 가능합니다", "직접 촬영한 영상과 AI로 만든 영상 모두 환영합니다",
+                   "생성형 AI 사용 가능", "AI를 활용한 작품도 응모 가능합니다", "AI 활용 여부 무관")
+        for text in welcome:
+            self.assertTrue(classify.ai_welcome(text), text)
+        not_welcome = ("AI 활용 가능 여부를 기재해 주세요", "생성형 AI는 창작 과정에서의 보조 수단으로 활용 가능하며",
+                       "AI 활용 가능 (단, 보조 수단에 한함)", "AI 활용 가능.\nAI로 생성한 이미지는 접수받지 않습니다",
+                       "영상의 최대 30%까지 AI 기반 요소를 포함할 수 있습니다", "심사위원: AI 전문가", "DAILY 사용 가능", "")
+        for text in not_welcome:
+            self.assertFalse(classify.ai_welcome(text), text)
+
     def test_ai_track_needs_an_explicit_section(self):
         self.assertTrue(classify.has_ai_track("· AI 생성 이미지 부문\n- AI 특별상 (3명)"))
+        self.assertTrue(classify.has_ai_track("- AI 게임 부문 : AI와의 상호작용을 핵심 요소로 활용한 창작 게임"))
+        self.assertFalse(classify.has_ai_track("일반 게임 부문"))
         self.assertFalse(classify.has_ai_track("생성형 AI는 보조 수단으로 활용 가능"))
         self.assertFalse(classify.has_ai_track("DAILY 부문"))
 
@@ -187,10 +201,17 @@ class LinkareerTests(unittest.TestCase):
         self.assertIsNone(record)
         self.assertEqual(reason, "AI 생성물 응모 금지")
 
-    def test_detail_needs_an_ai_track_when_title_has_no_ai(self):
+    def test_detail_without_ai_in_the_title_needs_a_track_or_a_welcome(self):
         plain = self.candidate(title="달력 일러스트 공모전", ai_in_title=False)
-        self.assertIsNone(linkareer.parse_detail(self.detail_html("AI 활용 가능"), plain, "u")[0])
-        self.assertIsNotNone(linkareer.parse_detail(self.detail_html("올해는 AI 부문을 신설했습니다"), plain, "u")[0])
+        self.assertIsNone(linkareer.parse_detail(self.detail_html("심사위원: AI 전문가"), plain, "u")[0])
+        self.assertIsNone(linkareer.parse_detail(self.detail_html("생성형 AI는 보조 수단으로 활용 가능"), plain, "u")[0])
+        track, _ = linkareer.parse_detail(self.detail_html("올해는 AI 부문을 신설했습니다"), plain, "u")
+        self.assertNotIn("AI 활용 가능", track["tags"])
+        welcome, _ = linkareer.parse_detail(self.detail_html("직접 그린 그림과 AI 활용 모두 가능합니다"), plain, "u")
+        self.assertEqual(welcome["tags"][0], "AI 활용 가능")
+        self.assertIn("AI 전용 공모전은 아니지만", welcome["note"])
+        titled, _ = linkareer.parse_detail(self.detail_html("AI 활용 모두 가능합니다"), self.candidate(), "u")
+        self.assertNotIn("AI 활용 가능", titled["tags"])          # 제목이 AI 공모전이면 표시하지 않는다
 
 
 class WevityTests(unittest.TestCase):
@@ -234,6 +255,9 @@ class WevityTests(unittest.TestCase):
     def test_pick_drops_recruiting_posts_and_adverts(self):
         picked = wevity.pick(wevity.parse_list(self.LIST))
         self.assertEqual([(c["id"], c["ai_in_title"]) for c in picked], [("112589", True), ("400", False)])
+        game = [{"id": "9", "title": "제3회 글로벌 게임개발 공모전", "host": ""}, {"id": "10", "title": "단편영화 공모전", "host": ""},
+                {"id": "11", "title": "대학생 논문 공모전", "host": ""}]
+        self.assertEqual([c["id"] for c in wevity.pick(game)], ["9", "10"])    # 게임 · 영화도 본문을 확인해 본다
 
     def test_detail_builds_a_record(self):
         url = wevity.VIEW_URL.format(id="112589")
@@ -264,11 +288,14 @@ class WevityTests(unittest.TestCase):
         record, _ = wevity.parse_detail(html, self.candidate(), "https://www.wevity.com/?ix=1")
         self.assertEqual(record["url"], "https://www.wevity.com/?ix=1")
 
-    def test_detail_without_ai_in_the_title_needs_an_ai_track(self):
+    def test_detail_without_ai_in_the_title_needs_a_track_or_a_welcome(self):
         plain = self.candidate(id="400", title="우리 동네 홍보영상 공모전", ai_in_title=False)
-        self.assertEqual(wevity.parse_detail(self.detail_html(body="AI 활용 모두 가능합니다."), plain, "u"), (None, ""))
-        record, _ = wevity.parse_detail(self.detail_html(body="올해는 AI 영상 부문을 신설했습니다."), plain, "u")
-        self.assertEqual(record["id"], "wv-400")
+        self.assertEqual(wevity.parse_detail(self.detail_html(body="심사위원: AI 전문가"), plain, "u"), (None, ""))
+        track, _ = wevity.parse_detail(self.detail_html(body="올해는 AI 영상 부문을 신설했습니다."), plain, "u")
+        self.assertEqual((track["id"], track["tags"]), ("wv-400", []))
+        welcome, _ = wevity.parse_detail(self.detail_html(body="직접 촬영한 영상과 AI로 만든 영상 모두 환영합니다."), plain, "u")
+        self.assertEqual(welcome["tags"], ["AI 활용 가능"])
+        self.assertIn("AI 전용 공모전은 아니지만", welcome["note"])
 
     def test_detail_rejects_banned_ai_and_missing_dates(self):
         banned = wevity.parse_detail(self.detail_html(body="생성형 AI로 제작한 작품은 응모 불가"), self.candidate(), "u")

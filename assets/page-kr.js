@@ -142,7 +142,7 @@
       ['마감', esc(ui.dateLabel(c.deadline) || '일정 미정')]
     ].concat(reach(c) ? [['관심', esc(reach(c))]] : []),
     badges: c => (c.tags || []).map(tag =>
-      `<span class="badge${/채용|고액/.test(tag) ? ' badge--key' : ''}">${esc(tag)}</span>`).join(''),
+      `<span class="badge${/채용|고액|AI 활용/.test(tag) ? ' badge--key' : ''}">${esc(tag)}</span>`).join(''),
 
     columns: [
       { head: 'D-day', cell: (c, ui) => ui.dueCell(c) },
