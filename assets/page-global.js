@@ -85,7 +85,7 @@
     filters: items => [
       { id: 'due', label: 'D-day', single: true, options: [
         { key: 'open', label: '접수중 전체', test: c => (c.left === null ? recurring(c) : c.left >= 0) },
-        { key: 'd7', label: '7일 이내 🔥', test: within(7) },
+        { key: 'd7', label: '7일 이내', test: within(7) },
         { key: 'd14', label: '14일 이내', test: within(14) },
         { key: 'd30', label: '30일 이내', test: within(30) },
         { key: 'd90', label: '90일 이내', test: within(90) },
@@ -101,9 +101,9 @@
         { key: 'none', label: '현금 없음·미공개', test: c => !c.cash }
       ] },
       { id: 'kind', label: '상금 유형', options: [
-        { key: 'cash', label: '💵 현금 상금', test: c => c.cash > 0 },
-        { key: 'credit', label: '🎟 크레딧·구독', test: c => c.credit > 0 },
-        { key: 'career', label: '🎬 상영·커리어', test: c => c.career === 'top' || c.career === 'festival' }
+        { key: 'cash', label: '현금 상금', test: c => c.cash > 0 },
+        { key: 'credit', label: '크레딧·구독', test: c => c.credit > 0 },
+        { key: 'career', label: '상영·커리어', test: c => c.career === 'top' || c.career === 'festival' }
       ] },
       { id: 'fee', label: '참가 조건', options: [
         { key: 'free', label: '무료 출품', test: c => c.fee === 'free' },
@@ -196,7 +196,7 @@
       ['분야', esc(c.cat)],
       c.bonus && c.bonus.length ? ['부가 가치', esc(c.bonus.join(' · '))] : null,
       c.note ? ['비고', esc(c.note)] : null,
-      c.listing ? ['수집 출처', ui.link(c.listing, '디렉터리 페이지 ↗')] : null
+      c.listing ? ['수집 출처', ui.link(c.listing, '디렉터리 페이지')] : null
     ],
 
     calendar: {

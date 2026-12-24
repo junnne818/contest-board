@@ -84,7 +84,7 @@
     filters: items => [
       { id: 'due', label: 'D-day', single: true, options: [
         { key: 'open', label: '접수중 전체', test: c => c.left !== null && c.left >= 0 },
-        { key: 'd7', label: '7일 이내 🔥', test: within(7) },
+        { key: 'd7', label: '7일 이내', test: within(7) },
         { key: 'd14', label: '14일 이내', test: within(14) },
         { key: 'd30', label: '30일 이내', test: within(30) },
         { key: 'room', label: '2주 이상 여유', test: c => c.left !== null && c.left >= 14 },

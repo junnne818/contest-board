@@ -216,7 +216,7 @@
       filtersOpen: false
     };
     const FLAGS = [
-      { key: 'newOnly', label: '🆕 새로 올라온' },
+      { key: 'newOnly', label: '새로 올라온' },
       { key: 'starOnly', label: '★ 관심만' },
       { key: 'showClosed', label: '마감 포함' },
       { key: 'hideDone', label: '완료 숨김' }
@@ -271,7 +271,7 @@
         <div class="modal__head"><h2 id="rModalTitle"></h2><p id="rModalOwner"></p></div>
         <dl class="modal__body" id="rModalBody"></dl>
         <div class="modal__foot">
-          <a class="btn btn--main" id="rModalLink" target="_blank" rel="noopener noreferrer">공식 페이지 열기 ↗</a>
+          <a class="btn btn--main" id="rModalLink" target="_blank" rel="noopener noreferrer">공식 페이지 열기</a>
           <button class="btn" id="rModalShare" data-act="share">공유</button>
           <button class="btn" data-act="close">닫기</button>
         </div>
@@ -353,12 +353,36 @@
             <div class="badges">${cfg.badges(c, ui)}${verifyBadge(c)}</div>
           </div>
           <div class="entry__foot">
-            <a class="btn btn--main" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+            <a class="btn btn--main" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">공고 보기</a>
             <button class="btn" data-act="detail" data-id="${id}">상세</button>
             <button class="btn btn--icon${done ? ' is-on' : ''}" data-act="done" data-id="${id}"
                     aria-pressed="${done}" aria-label="지원 완료 표시" title="지원 완료 표시">✓</button>
           </div>
         </article>`;
+    }
+
+    /* 마감 임박순일 때는 '언제까지인가'로 묶어 보여준다. 목록을 훑는 기준이 마감일이기 때문이다. */
+    function dueGroup(c) {
+      if (c.left === null) return '일정 미정';
+      if (c.left < 0) return '마감됨';
+      if (c.left <= 1) return '오늘과 내일';
+      if (c.left <= 7) return '7일 안';
+      if (c.left <= 14) return '2주 안';
+      if (c.left <= 30) return '한 달 안';
+      return '한 달 뒤';
+    }
+    function groupedHTML(list) {
+      const groups = new Map();
+      list.forEach(c => {
+        const name = dueGroup(c);
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(c);
+      });
+      return [...groups].map(([name, rows]) => `
+        <section class="group">
+          <h3 class="group__head"><span>${esc(name)}</span><small>${rows.length}건</small></h3>
+          <div class="cards">${rows.map(cardHTML).join('')}</div>
+        </section>`).join('');
     }
 
     function tableHTML(list) {
@@ -477,7 +501,7 @@
       if (!fresh || state.newOnly) { $('rNotice').innerHTML = ''; return; }
       const since = sinceVisit ? `지난 방문(${shortDate(newSince)}) 이후` : `최근 ${NEW_DAYS}일 동안`;
       $('rNotice').innerHTML = `<button class="notice" data-act="shownew">
-        <span>🆕 ${esc(since)} 새로 올라온 ${esc(cfg.text.noun)} <b>${fresh}건</b></span><span class="notice__go">모아 보기 →</span></button>`;
+        <span>${esc(since)} 새로 올라온 ${esc(cfg.text.noun)} <b>${fresh}건</b></span><span class="notice__go">모아 보기</span></button>`;
     }
 
     function paint() {
@@ -510,7 +534,7 @@
       } else if (state.view === 'calendar') {
         view.innerHTML = calendarHTML(list);
       } else {
-        view.innerHTML = `<div class="cards">${list.map(cardHTML).join('')}</div>`;
+        view.innerHTML = state.sort === 'due' ? groupedHTML(list) : `<div class="cards">${list.map(cardHTML).join('')}</div>`;
       }
     }
 
@@ -555,7 +579,7 @@
       if (toDate(c.checkedAt)) rows.push(['최종 확인', esc(dateLabel(c.checkedAt)) + checkedNote(c.checkedAt)]);
       if (toDate(c.deadline) && !isClosed(c)) {
         rows.push(['마감 알림', `<span class="acts">
-          <a class="btn btn--small" href="${esc(googleCalendarUrl(eventOf(c)))}" target="_blank" rel="noopener noreferrer">구글 캘린더에 추가 ↗</a>
+          <a class="btn btn--small" href="${esc(googleCalendarUrl(eventOf(c)))}" target="_blank" rel="noopener noreferrer">구글 캘린더에 추가</a>
           <button class="btn btn--small" data-act="ics">캘린더 파일(.ics)</button></span>
           <span class="hint">마감일을 내 캘린더에 넣어 두면 휴대폰이 알려줍니다. 파일은 사흘 전 · 하루 전 알림이 들어 있습니다.</span>`]);
       }
