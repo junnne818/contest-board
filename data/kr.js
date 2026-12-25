@@ -1,101 +1,21 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-23T11:45:58+00:00",
+ "generatedAt": "2026-12-25T01:28:29+00:00",
  "_meta": {
-  "autoCount": 82,
-  "finalCount": 49,
+  "autoCount": 85,
+  "finalCount": 52,
   "manualCount": 0,
   "bySource": {
    "aifactory": 2,
-   "linkareer": 42,
-   "wevity": 5
+   "linkareer": 41,
+   "wevity": 9
   },
   "warnings": [],
   "staleSources": [],
   "trackedSince": "2026-12-23"
  },
  "contests": [
-  {
-   "id": "lk-362093",
-   "title": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전(~12.23)",
-   "host": "위더스콘텐츠",
-   "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
-   "start": "2026-11-09",
-   "deadline": "2026-12-23",
-   "prizeTotal": 2100000,
-   "topPrize": "1등 1,000,000원",
-   "who": "대상 제한 없음",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "접수 2026-11-09 ~ 2026-12-23. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
-   "url": "https://bit.ly/4A2mJ2J",
-   "tags": [
-    "사진",
-    "영상",
-    "UCC"
-   ],
-   "verify": [],
-   "views": 1400,
-   "scraps": 28,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "lk-350248",
-   "title": "제6회 플라이하이 AI 패션 디자인 고교 콘테스트",
-   "host": "(주)라사라패션교육개발",
-   "hostType": "기타",
-   "cat": "AI 이미지·아트",
-   "start": "2026-10-01",
-   "deadline": "2026-12-23",
-   "prizeTotal": 1000000,
-   "topPrize": "",
-   "who": "청소년",
-   "whoType": "청소년·어린이",
-   "bonus": [],
-   "note": "접수 2026-10-01 ~ 2026-12-23. 공모분야: 디자인/순수미술/공예. 링커리어 공고에서 수집했습니다.",
-   "url": "https://linkareer.com/activity/350248",
-   "tags": [
-    "디자인",
-    "순수미술",
-    "공예"
-   ],
-   "verify": [],
-   "views": 671,
-   "scraps": 13,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "lk-365130",
-   "title": "2027 제 2회 Superb AI X BDAI Vision AI 해커톤",
-   "host": "비디에이아이(BDAI)",
-   "hostType": "기타",
-   "cat": "해커톤·개발",
-   "start": "2026-11-16",
-   "deadline": "2026-12-24",
-   "prizeTotal": 1000000,
-   "topPrize": "1등 50만 원",
-   "who": "대학생",
-   "whoType": "대학생",
-   "bonus": [
-    "수상팀 전원 인재풀 등록"
-   ],
-   "note": "접수 2026-11-16 ~ 2026-12-24. 공모분야: 과학/공학 학술. 링커리어 공고에서 수집했습니다.",
-   "url": "https://bdai.co.kr/dashboard/",
-   "tags": [
-    "과학",
-    "공학",
-    "학술"
-   ],
-   "verify": [],
-   "views": 18156,
-   "scraps": 463,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
   {
    "id": "lk-370823",
    "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
@@ -116,8 +36,8 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 1031,
-   "scraps": 57,
+   "views": 1096,
+   "scraps": 56,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -142,7 +62,7 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 988,
+   "views": 1052,
    "scraps": 3,
    "source": "linkareer",
    "alsoFrom": [
@@ -172,8 +92,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 100,
-   "scraps": 8,
+   "views": 418,
+   "scraps": 30,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -226,8 +146,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1824,
-   "scraps": 104,
+   "views": 1926,
+   "scraps": 107,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -257,8 +177,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 545,
-   "scraps": 25,
+   "views": 592,
+   "scraps": 26,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -285,7 +205,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1938,
+   "views": 1982,
    "scraps": 30,
    "source": "linkareer",
    "alsoFrom": [
@@ -313,10 +233,34 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 644,
+   "views": 664,
    "scraps": 18,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-113042",
+   "title": "2026 한국여성건축가협회 학생공모전 (IMAGINING NEW ARCHITECTURE + AI)",
+   "host": "(사)한국여성건축가협회 (KIFA)",
+   "hostType": "기타",
+   "cat": "아이디어·기획",
+   "start": "2026-11-02",
+   "deadline": "2026-12-31",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 300만원",
+   "who": "대학생",
+   "whoType": "대학생",
+   "bonus": [],
+   "note": "접수 2026-11-02 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "url": "https://drive.google.com/drive/folders/1fRnPzJuRS0-FPrb7AEJIfRncsYx4jADT?usp=drive_link",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "wv-112696",
@@ -341,6 +285,28 @@ window.KR_DATA = {
    ],
    "source": "wevity",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-113030",
+   "title": "Kstory.ai AI 동화책 만들기 공모전",
+   "host": "틸론소프트",
+   "hostType": "기타",
+   "cat": "아이디어·기획",
+   "start": "2026-12-17",
+   "deadline": "2026-12-31",
+   "prizeTotal": null,
+   "topPrize": "공고 확인 필요",
+   "who": "제한없음, 기타",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-17 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "url": "https://kstory.ai/event/challenge",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "wv-111065",
@@ -387,8 +353,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1739,
-   "scraps": 59,
+   "views": 1762,
+   "scraps": 61,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -415,8 +381,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1343,
-   "scraps": 9,
+   "views": 1408,
+   "scraps": 8,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -443,8 +409,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 77,
-   "scraps": 1,
+   "views": 246,
+   "scraps": 4,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -493,8 +459,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 330,
-   "scraps": 23,
+   "views": 371,
+   "scraps": 24,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -521,8 +487,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 3312,
-   "scraps": 74,
+   "views": 3522,
+   "scraps": 75,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -549,8 +515,8 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 3224,
-   "scraps": 144,
+   "views": 3498,
+   "scraps": 146,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -577,8 +543,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1218,
-   "scraps": 43,
+   "views": 1274,
+   "scraps": 45,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -607,8 +573,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 968,
-   "scraps": 14,
+   "views": 1704,
+   "scraps": 27,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -631,8 +597,8 @@ window.KR_DATA = {
     "해외"
    ],
    "verify": [],
-   "views": 1056,
-   "scraps": 66,
+   "views": 1102,
+   "scraps": 68,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -659,8 +625,8 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 1884,
-   "scraps": 132,
+   "views": 1949,
+   "scraps": 135,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -712,8 +678,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2467,
-   "scraps": 90,
+   "views": 2724,
+   "scraps": 98,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -738,8 +704,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1773,
-   "scraps": 106,
+   "views": 1839,
+   "scraps": 104,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -765,8 +731,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 1717,
-   "scraps": 50,
+   "views": 1969,
+   "scraps": 59,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -794,8 +760,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1104,
-   "scraps": 45,
+   "views": 1147,
+   "scraps": 46,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -823,10 +789,64 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2221,
-   "scraps": 93,
+   "views": 2272,
+   "scraps": 97,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "lk-373390",
+   "title": "NEXT PRODUCT : 피지컬 AI 메이커톤",
+   "host": "makeitall",
+   "hostType": "기타",
+   "cat": "아이디어·기획",
+   "start": "2026-12-22",
+   "deadline": "2027-01-10",
+   "prizeTotal": 4500000,
+   "topPrize": "1등 200만원",
+   "who": "대학생",
+   "whoType": "대학생",
+   "bonus": [],
+   "note": "접수 2026-12-22 ~ 2027-01-10. 공모분야: 기획/아이디어. 링커리어 공고에서 수집했습니다.",
+   "url": "https://linkareer.com/activity/373390",
+   "tags": [
+    "기획",
+    "아이디어"
+   ],
+   "verify": [],
+   "views": 523,
+   "scraps": 6,
+   "source": "linkareer",
+   "firstSeen": "2026-12-25"
+  },
+  {
+   "id": "lk-373563",
+   "title": "[중원대학교 지역발전연구소] 2027 괴산축제 상징물 디자인 공모전",
+   "host": "중원대학교 지역발전연구소",
+   "hostType": "기타",
+   "cat": "AI 이미지·아트",
+   "start": "2026-12-24",
+   "deadline": "2027-01-10",
+   "prizeTotal": null,
+   "topPrize": "1등 50만원",
+   "who": "대학생, 직장인/일반인",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-24 ~ 2027-01-10. 공모분야: 디자인/순수미술/공예. AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다. 링커리어 공고에서 수집했습니다.",
+   "url": "https://www.instagram.com/p/DhT5CQ-nx1L/",
+   "tags": [
+    "AI 활용 가능",
+    "디자인",
+    "순수미술",
+    "공예"
+   ],
+   "verify": [
+    "prize"
+   ],
+   "views": 149,
+   "scraps": 5,
+   "source": "linkareer",
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "lk-355997",
@@ -848,7 +868,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 2385,
+   "views": 2430,
    "scraps": 65,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -874,8 +894,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 845,
-   "scraps": 52,
+   "views": 935,
+   "scraps": 56,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -906,7 +926,7 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1242,
+   "views": 1308,
    "scraps": 52,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -932,8 +952,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 548,
-   "scraps": 19,
+   "views": 576,
+   "scraps": 20,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -962,8 +982,8 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 738,
-   "scraps": 30,
+   "views": 814,
+   "scraps": 32,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -993,8 +1013,8 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 369,
-   "scraps": 32,
+   "views": 495,
+   "scraps": 39,
    "source": "linkareer",
    "alsoFrom": [
     "wevity",
@@ -1025,8 +1045,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1361,
-   "scraps": 69,
+   "views": 1521,
+   "scraps": 78,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1054,8 +1074,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 197,
-   "scraps": 15,
+   "views": 247,
+   "scraps": 20,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1083,8 +1103,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1720,
-   "scraps": 130,
+   "views": 1915,
+   "scraps": 137,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1112,8 +1132,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 483,
-   "scraps": 37,
+   "views": 639,
+   "scraps": 52,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1142,10 +1162,34 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 7571,
-   "scraps": 280,
+   "views": 8682,
+   "scraps": 309,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-113091",
+   "title": "감성사운드 AI 작곡 콘테스트 (1등 200만 원+음원 발매)",
+   "host": "감성사운드",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-12-24",
+   "deadline": "2027-01-24",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 200만원",
+   "who": "제한없음",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-24 ~ 2027-01-24. 위비티 공고에서 수집했습니다.",
+   "url": "https://gamsungsound.com/aicontest",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "lk-369701",
@@ -1172,7 +1216,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1279,
+   "views": 1330,
    "scraps": 4,
    "source": "linkareer",
    "alsoFrom": [
@@ -1201,8 +1245,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2458,
-   "scraps": 137,
+   "views": 2519,
+   "scraps": 141,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1234,8 +1278,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 861,
-   "scraps": 64,
+   "views": 959,
+   "scraps": 69,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1262,8 +1306,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1262,
-   "scraps": 42,
+   "views": 1409,
+   "scraps": 45,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -1316,8 +1360,8 @@ window.KR_DATA = {
     "캐릭터"
    ],
    "verify": [],
-   "views": 363,
-   "scraps": 15,
+   "views": 800,
+   "scraps": 26,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1345,7 +1389,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 448,
+   "views": 482,
    "scraps": 20,
    "source": "linkareer",
    "alsoFrom": [
@@ -1377,6 +1421,30 @@ window.KR_DATA = {
    ],
    "source": "aifactory",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-113085",
+   "title": "우분투하우스 AI 영상 공모전",
+   "host": "주식회사 우분투하우스",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-12-21",
+   "deadline": "2027-03-10",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 100만원",
+   "who": "일반인, 대학생",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "접수 2026-12-21 ~ 2027-03-10. 위비티 공고에서 수집했습니다.",
+   "url": "https://주택마련.com",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-25"
   }
  ]
 };
