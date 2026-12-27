@@ -1,14 +1,14 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-25T01:28:29+00:00",
+ "generatedAt": "2026-12-27T00:58:56+00:00",
  "_meta": {
-  "autoCount": 85,
-  "finalCount": 52,
+  "autoCount": 82,
+  "finalCount": 51,
   "manualCount": 0,
   "bySource": {
    "aifactory": 2,
-   "linkareer": 41,
+   "linkareer": 40,
    "wevity": 9
   },
   "warnings": [],
@@ -16,31 +16,6 @@ window.KR_DATA = {
   "trackedSince": "2026-12-23"
  },
  "contests": [
-  {
-   "id": "lk-370823",
-   "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
-   "host": "나인뮤직 아카데미",
-   "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
-   "start": "2026-12-11",
-   "deadline": "2026-12-25",
-   "prizeTotal": 1000000,
-   "topPrize": "",
-   "who": "대상 제한 없음",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "접수 2026-12-11 ~ 2026-12-25. 공모분야: 예체능/패션. 링커리어 공고에서 수집했습니다.",
-   "url": "https://linkareer.com/activity/370823",
-   "tags": [
-    "예체능",
-    "패션"
-   ],
-   "verify": [],
-   "views": 1096,
-   "scraps": 56,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
   {
    "id": "lk-370690",
    "title": "BAGELJAM : CAMPUS — 서울대학교 AI 게임잼",
@@ -50,7 +25,7 @@ window.KR_DATA = {
    "start": "2026-12-07",
    "deadline": "2026-12-27",
    "prizeTotal": 11000000,
-   "topPrize": "1등 500만원",
+   "topPrize": "",
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -62,12 +37,9 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 1052,
+   "views": 1115,
    "scraps": 3,
    "source": "linkareer",
-   "alsoFrom": [
-    "wevity"
-   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -79,7 +51,7 @@ window.KR_DATA = {
    "start": "2026-12-21",
    "deadline": "2026-12-27",
    "prizeTotal": 100000,
-   "topPrize": "공고 확인 필요",
+   "topPrize": "",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -92,12 +64,9 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 418,
-   "scraps": 30,
+   "views": 630,
+   "scraps": 38,
    "source": "linkareer",
-   "alsoFrom": [
-    "wevity"
-   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -146,8 +115,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1926,
-   "scraps": 107,
+   "views": 2107,
+   "scraps": 109,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -177,8 +146,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 592,
-   "scraps": 26,
+   "views": 635,
+   "scraps": 28,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -205,7 +174,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1982,
+   "views": 2019,
    "scraps": 30,
    "source": "linkareer",
    "alsoFrom": [
@@ -233,7 +202,7 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 664,
+   "views": 681,
    "scraps": 18,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -353,8 +322,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1762,
-   "scraps": 61,
+   "views": 1804,
+   "scraps": 62,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -381,7 +350,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1408,
+   "views": 1470,
    "scraps": 8,
    "source": "linkareer",
    "alsoFrom": [
@@ -409,7 +378,7 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 246,
+   "views": 363,
    "scraps": 4,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -459,7 +428,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 371,
+   "views": 399,
    "scraps": 24,
    "source": "linkareer",
    "alsoFrom": [
@@ -487,8 +456,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 3522,
-   "scraps": 75,
+   "views": 3773,
+   "scraps": 83,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -515,8 +484,8 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 3498,
-   "scraps": 146,
+   "views": 4074,
+   "scraps": 168,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -543,8 +512,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1274,
-   "scraps": 45,
+   "views": 1362,
+   "scraps": 51,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -573,8 +542,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1704,
-   "scraps": 27,
+   "views": 2174,
+   "scraps": 39,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -597,8 +566,8 @@ window.KR_DATA = {
     "해외"
    ],
    "verify": [],
-   "views": 1102,
-   "scraps": 68,
+   "views": 1125,
+   "scraps": 69,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -625,8 +594,8 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 1949,
-   "scraps": 135,
+   "views": 2011,
+   "scraps": 140,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -678,8 +647,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2724,
-   "scraps": 98,
+   "views": 3056,
+   "scraps": 109,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -704,8 +673,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1839,
-   "scraps": 104,
+   "views": 1920,
+   "scraps": 106,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -731,8 +700,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 1969,
-   "scraps": 59,
+   "views": 2135,
+   "scraps": 63,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -760,8 +729,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1147,
-   "scraps": 46,
+   "views": 1223,
+   "scraps": 47,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -789,8 +758,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2272,
-   "scraps": 97,
+   "views": 2366,
+   "scraps": 105,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -814,8 +783,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 523,
-   "scraps": 6,
+   "views": 1062,
+   "scraps": 12,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
   },
@@ -843,8 +812,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 149,
-   "scraps": 5,
+   "views": 413,
+   "scraps": 14,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
   },
@@ -868,8 +837,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 2430,
-   "scraps": 65,
+   "views": 2504,
+   "scraps": 66,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -894,8 +863,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 935,
-   "scraps": 56,
+   "views": 1025,
+   "scraps": 64,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -926,8 +895,8 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1308,
-   "scraps": 52,
+   "views": 1379,
+   "scraps": 53,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -952,8 +921,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 576,
-   "scraps": 20,
+   "views": 611,
+   "scraps": 21,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -982,8 +951,8 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 814,
-   "scraps": 32,
+   "views": 913,
+   "scraps": 35,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1013,8 +982,8 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 495,
-   "scraps": 39,
+   "views": 590,
+   "scraps": 43,
    "source": "linkareer",
    "alsoFrom": [
     "wevity",
@@ -1045,8 +1014,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1521,
-   "scraps": 78,
+   "views": 1733,
+   "scraps": 89,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1074,8 +1043,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 247,
-   "scraps": 20,
+   "views": 316,
+   "scraps": 22,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1103,8 +1072,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1915,
-   "scraps": 137,
+   "views": 2086,
+   "scraps": 145,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1132,8 +1101,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 639,
-   "scraps": 52,
+   "views": 799,
+   "scraps": 61,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1162,8 +1131,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 8682,
-   "scraps": 309,
+   "views": 9875,
+   "scraps": 340,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -1216,7 +1185,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1330,
+   "views": 1375,
    "scraps": 4,
    "source": "linkareer",
    "alsoFrom": [
@@ -1245,8 +1214,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2519,
-   "scraps": 141,
+   "views": 2614,
+   "scraps": 145,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1278,8 +1247,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 959,
-   "scraps": 69,
+   "views": 1080,
+   "scraps": 78,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1306,8 +1275,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1409,
-   "scraps": 45,
+   "views": 1550,
+   "scraps": 54,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -1360,8 +1329,8 @@ window.KR_DATA = {
     "캐릭터"
    ],
    "verify": [],
-   "views": 800,
-   "scraps": 26,
+   "views": 1078,
+   "scraps": 36,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1389,8 +1358,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 482,
-   "scraps": 20,
+   "views": 534,
+   "scraps": 19,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
