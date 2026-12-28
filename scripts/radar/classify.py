@@ -106,8 +106,9 @@ _KR_CATEGORIES = (
     ("해커톤·개발", re.compile(r"해커톤|메이커톤|hackathon|게임잼|개발|앱|어플|소프트웨어|임베디드|에이전트|(?<![A-Za-z])SW(?![A-Za-z])", re.I)),
     ("AI 이미지·아트", re.compile(r"이미지|그림|일러스트|삽화|캐릭터|포스터|아트|웹툰|만화|사진|디자인|이모티콘|굿즈|로고|드로잉")),
     ("아이디어·기획", re.compile(r"아이디어|기획|제안|정책")),
-    ("데이터·알고리즘", re.compile(r"경진대회|알고리즘|데이터|분석|예측|챌린지|challenge|모델|올림피아드", re.I)),
-    ("AI영상·콘텐츠", re.compile(r"콘텐츠|광고|예술|마케팅")),
+    ("데이터·알고리즘", re.compile(r"경진대회|알고리즘|데이터|분석|예측|모델|올림피아드", re.I)),
+    ("AI영상·콘텐츠", re.compile(r"콘텐츠|광고|예술|마케팅|marketing", re.I)),
+    ("데이터·알고리즘", re.compile(r"챌린지|challenge", re.I)),
 )
 
 
@@ -354,7 +355,7 @@ def prize_box(text: str) -> dict:
     if re.search(r"per (?:project|film)|production (?:grant|fund)", text[:120], re.I):
         return {"cash": None, "credit": credit or None, "kind": "grant"}
     if not cash:
-        none = re.search(r"no cash", text, re.I)
+        none = re.search(r"no cash(?!(?:\s+\w+){0,4}\s+(?:published|stated|listed|announced|specified|disclosed|unless))", text, re.I)
         return {"cash": 0 if none else None, "credit": credit or None, "kind": "" if none or credit else "unknown"}
     lead = re.match(r"[^$€£₩₹¥]*[$€£₩₹¥]\s?[\d,.]+[^$€£₩₹¥]{0,40}\b(?:top|grand|best|first|1st)\b", text, re.I) and len(cash) > 1
     total = next((amount for amount, whole in cash if whole), None)

@@ -452,7 +452,9 @@ class NoticeBodyTests(unittest.TestCase):
         self.assertEqual(box("$450,000+ in cash and travel perks Genre categories pay $2,000 first"), (450000, None, ""))
         self.assertEqual(box("CNY 1.2 million total")[0], 168000)
         self.assertEqual(box("JPY 1,000,000 grand prize")[0], 6600)
-        self.assertEqual(box("Festival selection (no cash prize published)")[0], 0)
+        self.assertEqual(box("Trophies and laurels only, no cash prize")[0], 0)
+        for text in ("Festival selection (no cash prize published)", "30+ awards (no cash published)", "no cash or sponsored prize unless formally announced"):
+            self.assertIsNone(box(text)[0], text)                 # 공개하지 않은 것이지 없는 것이 아니다
 
     def test_global_eligibility(self):
         for text in ("Residents of India, 18+", "Open only to creators of, or legally residing in: Benin", "Ages 16 and over, creators from Spain and Latin America."):
@@ -465,6 +467,8 @@ class NoticeBodyTests(unittest.TestCase):
         self.assertEqual(classify.kr_category("크리스마스 AI 음악 챌린지"), "음악")
         self.assertEqual(classify.kr_category("피지컬 AI 메이커톤"), "해커톤·개발")
         self.assertEqual(classify.kr_category("AI와 신학 논문 공모전"), "기타")
+        self.assertEqual(classify.kr_category("Global AI Marketing Challenge"), "AI영상·콘텐츠")
+        self.assertEqual(classify.kr_category("NPU Physical AI Challenge"), "데이터·알고리즘")
 
 
 class DevpostTests(unittest.TestCase):
