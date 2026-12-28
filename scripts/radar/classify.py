@@ -145,7 +145,7 @@ def eligibility(text: str) -> tuple[str, str] | None:
         said = [own] if len(own) > 3 else lines[index + 1:index + 4]
         blob = " ".join(said)
         shown = re.sub(r"^[\W_]+", "", " ".join(said[:1] + [s for s in said[1:2] if s[:1] == "(" or len(said[0]) < 8]))[:80]
-        if re.search(r"미취업|졸업\s*예정", blob) and "누구나" not in blob:
+        if re.search(r"미취업|졸업\s*예정", blob) and not re.search(r"누구나|재학|휴학|대학생", blob):
             return shown, "취업준비생"
         if re.search(r"지역\s*무관|전국|제한\s*없", blob):
             continue
@@ -159,32 +159,40 @@ _PERIOD_LABEL = re.compile(r"(?:접수|응모|모집|신청)\s*(?:기간|일정|
 _NOT_MAIN = re.compile(r"얼리|사전|설명회|특강|교육|발표|심사|투표|추가")
 
 
-def body_periods(text: str, start: str | None) -> list[str]:
-    """본문에 적힌 접수기간들의 끝 날짜 (빠른 순). 게시판 칸에는 행사 전체 기간이 적힌 경우가 있다."""
+def body_periods(text: str, start: str | None) -> tuple[list[str], list[str]]:
+    """본문의 접수기간 끝 날짜들. (시작일까지 게시판 칸과 같은 것, 그렇지 않은 것)"""
     lines = [line.strip() for line in (text or "").split("\n") if line.strip()]
-    ends = set()
+    begin = tuple(int(part) for part in start.split("-")[1:]) if start else None
+    sure, unsure = set(), set()
     for index, line in enumerate(lines):
         label = _PERIOD_LABEL.search(line) if len(line) < 120 else None
         if not label or _NOT_MAIN.search(line):
             continue
-        end = dates.period_end(line[label.start():], start)
+        said = line[label.start():]
+        end = dates.period_end(said, start)
         if end is None and len(line) < 16 and index + 1 < len(lines):
-            end = dates.period_end(lines[index + 1], start)
+            said = lines[index + 1]
+            end = dates.period_end(said, start)
         if end and (not start or end >= start):
-            ends.add(end)
-    return sorted(ends)
+            (sure if begin and dates.period_start(said) == begin else unsure).add(end)
+    return sorted(sure), sorted(unsure)
 
 
-def true_deadline(text: str, start: str | None, listed: str | None) -> tuple[str | None, str]:
-    """(마감일, 안내). 본문의 접수 마감이 게시판 칸보다 이르면 본문을 따른다."""
-    ends = [end for end in body_periods(text, start) if not listed or end <= listed]
-    if not ends or ends == [listed]:
-        return listed, ""
+def true_deadline(text: str, start: str | None, listed: str | None) -> tuple[str | None, str, bool]:
+    """(마감일, 안내, 확인 필요). 게시판 칸에는 행사 전체 기간이 적힌 경우가 있어 본문과 견준다.
+
+    시작일까지 같은 접수기간이 본문에 있으면 본문의 끝 날짜를 따른다. 시작일이 다르거나
+    없으면 연장된 공고일 수 있으므로 칸의 값을 두고 확인 표시만 붙인다.
+    """
+    sure, unsure = body_periods(text, start)
+    ends = [end for end in sure if not listed or end <= listed]
+    if not ends or ends == [listed]:                   # 게시판 칸 자체도 본문에 함께 읽힌다
+        return listed, "", bool(listed and any(end < listed for end in unsure))
     if len(ends) == 1:
-        return ends[0], ""
+        return ends[0], "", False
     today = dates.today_kst().isoformat()
     coming = [end for end in ends if end >= today]
-    return (coming[0] if coming else listed), "부문이나 차수마다 마감이 달라요. 가장 빠른 날짜로 표시했어요."
+    return (coming[0] if coming else listed), "부문이나 차수마다 마감이 달라요. 가장 빠른 날짜로 표시했어요.", False
 
 
 _BODY_PRIZE = re.compile(r"총\s*상금\s*(?:은|규모)?\s*[:：]?\s*((?:[\d,.]+\s*(?:억|천만|만)\s*)+원)(?!\s*(?:이하|이상|미만|~))")
@@ -278,8 +286,9 @@ def ai_welcome(text: str) -> bool:
 
 # ── 해외 ─────────────────────────────────────────────────────────────
 
-_TO_USD = {"$": 1.0, "€": 1.08, "£": 1.27, "₩": 1 / 1380, "₹": 0.0118, "¥": 0.0066}          # 달러 환산 참고값
-_MONEY = re.compile(r"(?:US)?([$€£₩₹¥])\s?(\d[\d,]*(?:\.\d+)?)\s*(million|[MK]\b)?", re.I)
+_TO_USD = {"$": 1.0, "€": 1.08, "£": 1.27, "₩": 1 / 1380, "₹": 0.0118, "¥": 0.0066, "元": 0.14}
+_CODES = {"KRW": "₩", "JPY": "¥", "CNY": "元", "RMB": "元", "INR": "₹", "EUR": "€", "GBP": "£", "USD": "$"}          # 달러 환산 참고값
+_MONEY = re.compile(r"(?:US)?([$€£₩₹¥元])\s?(\d[\d,]*(?:\.\d+)?)\s*(million|[MK]\b)?", re.I)
 _UNIT = {"million": 1_000_000, "m": 1_000_000, "k": 1_000}
 _PRIZE_WORD = re.compile(r"prize|cash|award|purse|pool|grant|fund|contest|competition|winn|bounty", re.I)
 _FEE_BEFORE = re.compile(r"fee|entry|entries|submission|ticket|budget|early\s?bird|as low as", re.I)
@@ -327,6 +336,7 @@ def prize_box(text: str) -> dict:
     지난 회차 금액이나 작품마다 다르게 주는 제작지원금은 상금으로 세지 않는다.
     """
     text = re.sub(r"\s+", " ", text or "")
+    text = re.sub(r"\b(KRW|JPY|CNY|RMB|INR|EUR|GBP|USD)\s?(?=\d)", lambda m: _CODES[m.group(1)], text)
     if re.search(r"not (?:yet )?(?:been )?(?:published|announced)|prior \(|previous edition|last edition|20\d\d edition", text, re.I):
         return {"cash": None, "credit": None, "kind": "unknown"}
     cash: list[tuple[int, bool]] = []
@@ -354,7 +364,7 @@ def prize_box(text: str) -> dict:
 def global_who(text: str) -> tuple[str, str]:
     """'Who can enter' 칸 → (설명, 참가 범위). 원문은 옮겨 싣지 않는다."""
     text = text or ""
-    if re.search(r"open only to|residents? of|residing in|citizens of|creators (?:from|in) (?!any|all)|built specifically for", text, re.I) \
+    if re.search(r"open only to|residents? of|residing in|citizens of|creators (?:from|in) (?!any|all|countr)|built specifically for", text, re.I) \
             and not re.search(r"world-?wide|globally|any (?:country|nationality)|all nationalit", text, re.I):
         return "나라나 지역 제한이 있어요. 공고에서 확인하세요", "지역 제한"
     if re.search(r"world-?wide|globally|international|any (?:country|nationality)|all nationalit|open to all", text, re.I):

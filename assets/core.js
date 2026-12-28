@@ -131,7 +131,7 @@
 
   /* 데이터에 실제로 있는 값으로 필터 묶음을 만든다 (분야 · 참가대상 등). */
   function groupByField(items, field, id, label) {
-    const values = [...new Set(items.map(c => c[field]).filter(Boolean))];
+    const values = [...new Set(items.map(c => c[field]).filter(Boolean))].sort((a, b) => (a === '기타') - (b === '기타'));
     return { id, label, options: values.map(v => ({ key: v, label: v, test: c => c[field] === v })) };
   }
   function start(cfg) {

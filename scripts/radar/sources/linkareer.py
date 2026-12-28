@@ -91,7 +91,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     period = dates.find_dates(panel.get("접수기간", ""))
     start = period[0] if period else None
     deadline = period[-1] if len(period) > 1 else candidate["close"]
-    deadline, split = classify.true_deadline(text, start, deadline)
+    deadline, split, doubt = classify.true_deadline(text, start, deadline)
     if not deadline:
         return None, ""
 
@@ -134,7 +134,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "url": net.notice_url(homepage.group(0).rstrip(".,)") if homepage else None, page_url),
         "listing": page_url,
         "tags": ([classify.AI_WELCOME_TAG] if welcome else []) + [word for word in re.split(r"[\s/,]+", field) if word][:3],
-        "verify": [] if prize else ["prize"],
+        "verify": ([] if prize else ["prize"]) + (["deadline"] if doubt else []),
         "views": candidate.get("views"),
         "scraps": candidate.get("scraps"),
         "source": NAME,

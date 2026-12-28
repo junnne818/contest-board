@@ -28,6 +28,13 @@ def iso_from_any(value) -> str | None:
 _END = re.compile(r"[~∼–—-]\s*(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 
 
+def period_start(text: str) -> tuple[int, int] | None:
+    """'~' 앞에 적힌 시작일의 (월, 일). 시작일이 없으면 None."""
+    head = re.split(r"[~∼]", re.sub(r"\([^)]*\)", " ", text or ""))[0]
+    found = re.findall(r"(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)", re.sub(r"20\d{2}\s*[.\-/년]", " ", head))
+    return (int(found[-1][0]), int(found[-1][1])) if found else None
+
+
 def period_end(text: str, start: str | None) -> str | None:
     """'2026. 12. 14.(월) ~ 12. 20.(일)' 의 끝 날짜. 끝에 연도가 없으면 시작일로 채운다."""
     text = re.sub(r"\([^)]*\)", " ", text or "")

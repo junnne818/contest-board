@@ -195,6 +195,10 @@ class LinkareerTests(unittest.TestCase):
         seen, _ = linkareer.parse_detail(self.detail_html(), self.candidate(views=4664, scraps=350), "https://x")
         self.assertEqual((seen["views"], seen["scraps"]), (4664, 350))
 
+    def test_conflicting_deadline_is_flagged_even_with_a_known_prize(self):
+        record, _ = linkareer.parse_detail(self.detail_html("접수 기간 : ~ 2026. 12. 20"), self.candidate(), "u")
+        self.assertEqual((record["deadline"], record["verify"]), ("2027-01-15", ["deadline"]))
+
     def test_detail_rejects_contests_that_ban_ai(self):
         record, reason = linkareer.parse_detail(
             self.detail_html("생성형 AI로 제작한 작품은 응모 불가"), self.candidate(), "u")
@@ -400,22 +404,24 @@ class NoticeBodyTests(unittest.TestCase):
     def test_open_contests_stay_open(self):
         for text in ("참가 자격\n전국 대학생 및 대학원생", "지원 자격\n국내 대학교 재학생 누구나", "대상 : 200만원",
                      "■ 지원 자격\n- 만 19세 이상 누구나", "참가 자격\n4년제 대학교 재학생",
-                     "● 참가 자격\n공통: 국내·외 누구나, 개인 또는 팀\n졸업예정자는 증빙 제출", ""):
+                     "참가 대상\n국내 거주 대학생\n졸업 예정자, 대학원생 포함", "● 참가 자격\n공통: 국내·외 누구나, 개인 또는 팀\n졸업예정자는 증빙 제출", ""):
             self.assertIsNone(classify.eligibility(text), text)
 
     def test_body_deadline_wins_when_earlier(self):
         amt = "참가 접수 :\n2026. 12. 14.(월) ~ 12. 20.(일)\n음원 게시 및 좋아요 집계 :\n2026. 12. 21.(월) ~ 12. 31.(목)"
-        self.assertEqual(classify.true_deadline(amt, "2026-12-14", "2026-12-31"), ("2026-12-20", ""))
+        self.assertEqual(classify.true_deadline(amt, "2026-12-14", "2026-12-31"), ("2026-12-20", "", False))
+        longer = "접수 기간 : ~ 2026. 10. 31"                       # 연장된 공고일 수 있다
+        self.assertEqual(classify.true_deadline(longer, "2026-10-10", "2027-01-10"), ("2027-01-10", "", True))
         same = "접수기간\n2026.12.01 ~ 2027.01.15"
-        self.assertEqual(classify.true_deadline(same, "2026-12-01", "2027-01-15"), ("2027-01-15", ""))
-        self.assertEqual(classify.true_deadline("심사 2027.1.1 ~ 1.5", "2026-12-01", "2027-01-15"), ("2027-01-15", ""))
+        self.assertEqual(classify.true_deadline(same, "2026-12-01", "2027-01-15"), ("2027-01-15", "", False))
+        self.assertEqual(classify.true_deadline("심사 2027.1.1 ~ 1.5", "2026-12-01", "2027-01-15"), ("2027-01-15", "", False))
         self.assertEqual(dates.period_end("접수: ~ 2027. 1. 10.(일)", "2026-12-01"), "2027-01-10")
         self.assertEqual(dates.period_end("모집 기간 : ~ 1/10 (일) 자정까지", "2026-12-01"), "2027-01-10")
 
     def test_split_deadlines_show_the_next_one(self):
         far = "■ 고등부\n- 접수기간: 2998년 12월 14일 (월) ~ 2999년 1월 8일 (금)\n■ 중등부\n- 접수기간: 2998년 12월 14일 ~ 2999년 1월 24일"
         far = far.replace("2998", "2098").replace("2999", "2099")
-        deadline, note = classify.true_deadline(far, "2098-12-14", "2099-01-24")
+        deadline, note, _ = classify.true_deadline(far, "2098-12-14", "2099-01-24")
         self.assertEqual(deadline, "2099-01-08")
         self.assertIn("마감이 달라요", note)
 
@@ -444,6 +450,8 @@ class NoticeBodyTests(unittest.TestCase):
         self.assertEqual(box("$5,000–$1,000,000+ per project Up to $2,000,000 in Runway credits"), (None, 2000000, "grant"))
         self.assertEqual(box("Not yet published for 2027; the prior (4th) edition awarded a €3,000 Jury Prize"), (None, None, "unknown"))
         self.assertEqual(box("$450,000+ in cash and travel perks Genre categories pay $2,000 first"), (450000, None, ""))
+        self.assertEqual(box("CNY 1.2 million total")[0], 168000)
+        self.assertEqual(box("JPY 1,000,000 grand prize")[0], 6600)
         self.assertEqual(box("Festival selection (no cash prize published)")[0], 0)
 
     def test_global_eligibility(self):

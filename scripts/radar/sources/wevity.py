@@ -112,7 +112,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     if not period:
         return None, "접수기간 없음" if candidate["ai_in_title"] else ""
     start = period[0] if len(period) > 1 else None
-    deadline, split = classify.true_deadline(text, start, period[-1])
+    deadline, split, doubt = classify.true_deadline(text, start, period[-1])
 
     prize = read_prize(info.get("총 상금", ""))
     exact = classify.body_prize(text)                  # 표에는 구간만, 본문에는 금액이 적힌 공고가 많다
@@ -152,7 +152,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "url": net.notice_url(info.get("홈페이지:link"), page_url),
         "listing": page_url,
         "tags": [classify.AI_WELCOME_TAG] if welcome else [],
-        "verify": [] if "prizeTotal" in prize else ["prize"],
+        "verify": ([] if "prizeTotal" in prize else ["prize"]) + (["deadline"] if doubt else []),
         "source": NAME,
     }, ""
 
