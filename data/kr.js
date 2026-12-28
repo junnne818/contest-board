@@ -1,13 +1,13 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-28T04:28:52+00:00",
+ "generatedAt": "2026-12-28T04:39:42+00:00",
  "_meta": {
   "autoCount": 82,
-  "finalCount": 47,
+  "finalCount": 48,
   "manualCount": 0,
   "bySource": {
-   "linkareer": 37,
+   "linkareer": 38,
    "wevity": 10
   },
   "warnings": [],
@@ -37,7 +37,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2249,
+   "views": 2250,
    "scraps": 109,
    "source": "linkareer",
    "alsoFrom": [
@@ -272,7 +272,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1844,
+   "views": 1846,
    "scraps": 62,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -298,7 +298,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1550,
+   "views": 1551,
    "scraps": 9,
    "source": "linkareer",
    "alsoFrom": [
@@ -375,7 +375,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 426,
+   "views": 428,
    "scraps": 24,
    "source": "linkareer",
    "alsoFrom": [
@@ -404,7 +404,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 4002,
+   "views": 4006,
    "scraps": 91,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -433,7 +433,7 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 4548,
+   "views": 4554,
    "scraps": 183,
    "source": "linkareer",
    "alsoFrom": [
@@ -446,7 +446,7 @@ window.KR_DATA = {
    "title": "ZENprep Global AI Marketing Challenge",
    "host": "Zentryx",
    "hostType": "기타",
-   "cat": "데이터·알고리즘",
+   "cat": "AI영상·콘텐츠",
    "start": "2026-12-04",
    "deadline": "2027-01-02",
    "prizeTotal": 2000000,
@@ -493,7 +493,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 2551,
+   "views": 2556,
    "scraps": 45,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -518,7 +518,7 @@ window.KR_DATA = {
     "해외"
    ],
    "verify": [],
-   "views": 1147,
+   "views": 1149,
    "scraps": 71,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -602,7 +602,7 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 3472,
+   "views": 3475,
    "scraps": 117,
    "source": "linkareer",
    "alsoFrom": [
@@ -633,7 +633,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1991,
+   "views": 1992,
    "scraps": 108,
    "source": "linkareer",
    "alsoFrom": [
@@ -661,7 +661,7 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2333,
+   "views": 2335,
    "scraps": 67,
    "source": "linkareer",
    "alsoFrom": [
@@ -725,7 +725,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1258,
+   "views": 1259,
    "scraps": 49,
    "source": "linkareer",
    "alsoFrom": [
@@ -781,7 +781,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1543,
+   "views": 1550,
    "scraps": 23,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
@@ -811,10 +811,38 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 630,
+   "views": 634,
    "scraps": 21,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
+  },
+  {
+   "id": "lk-355997",
+   "title": "[청년 콘텐츠 공모전] 《인간인 줄 알았는데, AI였습니다.》",
+   "host": "루프웍스",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-10-10",
+   "deadline": "2027-01-10",
+   "prizeTotal": 800000,
+   "topPrize": "",
+   "who": "만 19~29세 서울/경기 청년 누구나",
+   "whoType": "지역·소속한정",
+   "bonus": [],
+   "note": "",
+   "url": "https://linkareer.com/activity/355997",
+   "listing": "https://linkareer.com/activity/355997",
+   "tags": [
+    "기획",
+    "아이디어"
+   ],
+   "verify": [
+    "deadline"
+   ],
+   "views": 2560,
+   "scraps": 67,
+   "source": "linkareer",
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371727",
@@ -838,7 +866,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1100,
+   "views": 1101,
    "scraps": 65,
    "source": "linkareer",
    "alsoFrom": [
@@ -856,8 +884,8 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 1500000,
    "topPrize": "",
-   "who": "접수할 때 재학 중인 국내 거주 대학생 (전공 무관)",
-   "whoType": "취업준비생",
+   "who": "대학생",
+   "whoType": "대학생",
    "bonus": [
     "실제상용화",
     "멜로이 오리지널 전환 제안"
@@ -871,7 +899,7 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1429,
+   "views": 1430,
    "scraps": 53,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -898,7 +926,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 644,
+   "views": 648,
    "scraps": 20,
    "source": "linkareer",
    "alsoFrom": [
@@ -961,7 +989,7 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 690,
+   "views": 691,
    "scraps": 48,
    "source": "linkareer",
    "alsoFrom": [
@@ -994,7 +1022,7 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1914,
+   "views": 1917,
    "scraps": 93,
    "source": "linkareer",
    "alsoFrom": [
@@ -1084,7 +1112,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 947,
+   "views": 949,
    "scraps": 65,
    "source": "linkareer",
    "alsoFrom": [
@@ -1115,7 +1143,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 10672,
+   "views": 10687,
    "scraps": 361,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -1143,8 +1171,8 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 20,
-   "scraps": 2,
+   "views": 23,
+   "scraps": 3,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1173,7 +1201,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2666,
+   "views": 2667,
    "scraps": 147,
    "source": "linkareer",
    "alsoFrom": [
@@ -1259,7 +1287,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1714,
+   "views": 1717,
    "scraps": 59,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -1280,7 +1308,7 @@ window.KR_DATA = {
     "입사시 가산점",
     "컴투스 '하이브' 플랫폼 제공"
    ],
-   "note": "부문이나 차수마다 마감이 달라요. 가장 빠른 날짜로 표시했어요.",
+   "note": "",
    "url": "https://linkareer.com/activity/369913",
    "listing": "https://linkareer.com/activity/369913",
    "tags": [
@@ -1289,7 +1317,7 @@ window.KR_DATA = {
     "캐릭터"
    ],
    "verify": [],
-   "views": 1355,
+   "views": 1357,
    "scraps": 45,
    "source": "linkareer",
    "alsoFrom": [
@@ -1319,7 +1347,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 559,
+   "views": 561,
    "scraps": 19,
    "source": "linkareer",
    "alsoFrom": [
