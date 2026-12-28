@@ -1,20 +1,43 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-28T04:39:42+00:00",
+ "generatedAt": "2026-12-28T04:43:15+00:00",
  "_meta": {
-  "autoCount": 82,
-  "finalCount": 48,
+  "autoCount": 49,
+  "finalCount": 49,
   "manualCount": 0,
   "bySource": {
    "linkareer": 38,
-   "wevity": 10
+   "wevity": 11
   },
   "warnings": [],
   "staleSources": [],
   "trackedSince": "2026-12-23"
  },
  "contests": [
+  {
+   "id": "wv-111222",
+   "title": "NEXMUSE AI Music Video Contest 2027",
+   "host": "주식회사 에이아이아트",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-09-21",
+   "deadline": "2026-12-28",
+   "prizeTotal": 21000000,
+   "topPrize": "1등 1,000만원",
+   "who": "일반인, 대학생, 청소년",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111222",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111222",
+   "tags": [],
+   "verify": [
+    "deadline"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-23"
+  },
   {
    "id": "lk-368502",
    "title": "한국벤처투자 '스타트업에 날개를!' 대국민 AI 영상 공모전",

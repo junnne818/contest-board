@@ -22,6 +22,14 @@ def rec(id_, title, **fields):
     return {"id": id_, "title": title, "source": "linkareer", **fields}
 
 
+class LastDayTests(unittest.TestCase):
+    def test_contests_closing_today_stay(self):
+        before = {"contests": [rec("a", "오늘 마감", deadline="2026-12-28"), rec("b", "내일 마감", deadline="2026-12-29"),
+                               rec("c", "오늘 마감, 다시 읽힘", deadline="2026-12-28")]}
+        kept = pipeline.keep_last_day([rec("c", "오늘 마감, 다시 읽힘", deadline="2026-12-28")], before, "2026-12-28")
+        self.assertEqual([r["id"] for r in kept], ["a"])          # 마감 전에 내려간 b 는 취소된 공고일 수 있다
+
+
 class MergeTests(unittest.TestCase):
     def test_block_by_id_and_by_title(self):
         auto = [rec("a", "첫 번째 공모전"), rec("b", "[2026] 둘째 공모전!"), rec("c", "셋째")]

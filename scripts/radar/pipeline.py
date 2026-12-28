@@ -370,6 +370,13 @@ def carry_over(auto: list[dict], previous: dict | None, failed: set[str]) -> tup
     return auto + kept, len(kept)
 
 
+def keep_last_day(auto: list[dict], previous: dict | None, today: str) -> list[dict]:
+    """오늘 마감인데 이번 수집에 없는 대회. 마감 당일에 목록에서 먼저 빼는 모음 사이트가 있다(위비티)."""
+    seen = {r["id"] for r in auto}
+    return [r for r in (previous or {}).get("contests", [])
+            if r.get("deadline") == today and r["id"] not in seen and r.get("source") != "manual"]
+
+
 def write_bundle(path: Path, var: str, records: list[dict], meta: dict, generated: str | None = None) -> None:
     payload = {
         "generatedAt": generated or datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -437,6 +444,10 @@ def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path =
     auto, reused = carry_over(auto, before, failed or set())
     if reused:
         print(f"  · 실패한 소스({', '.join(sorted(failed))})의 직전 수집분 {reused}건을 유지")
+    last_day = keep_last_day(auto, before, today)
+    if last_day:
+        print(f"  · 오늘 마감이라 유지 {len(last_day)}건")
+        auto = auto + last_day
     if page.creative_only:
         auto, off_topic = drop_noncreative(auto)
         if off_topic:
