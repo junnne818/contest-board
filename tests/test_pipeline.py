@@ -271,6 +271,18 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(len(bundle["contests"]), 3)
         self.assertEqual(bundle["_meta"]["staleSources"], [])
 
+    def test_guard_lets_go_once_the_old_contests_have_closed(self):
+        """직전 목록이 마감으로 줄어든 만큼은 정상이다. 막힌 채로 굳으면 안 된다."""
+        before = {"contests": [rec(f"a{n}", f"공모전 {n}", deadline="2026-12-05") for n in range(9)] + [rec("z", "남은 것", deadline="2026-12-30")]}
+        self.assertEqual(len(pipeline.still_open(before, "2026-12-01")), 10)
+        self.assertEqual(len(pipeline.still_open(before, "2026-12-10")), 1)
+
+    def test_a_source_that_reads_only_a_part_counts_as_failed(self):
+        before = {"contests": [rec(f"a{n}", f"공모전 {n}", deadline="2026-12-30", source="linkareer") for n in range(10)]}
+        self.assertEqual(pipeline.shrunken(before["contests"][:4], before, "2026-12-01"), {"linkareer"})
+        self.assertEqual(pipeline.shrunken(before["contests"][:5], before, "2026-12-01"), set())
+        self.assertEqual(pipeline.shrunken([], before, "2027-01-05"), set())       # 다 마감됐으면 정상
+
     def test_dry_run_writes_nothing(self):
         self.assertTrue(self.build(self.records(2), dry_run=True))
         self.assertFalse((self.root / "data" / "kr.js").exists())

@@ -1,13 +1,13 @@
 {
-  "name": "AI 공모전 보드",
-  "short_name": "공모전 보드",
-  "description": "국내 AI 공모전과 해외 AI 영화제를 D-day · 상금 · 중요도로 확인합니다.",
+  "name": "준키치 AI 공모전",
+  "short_name": "AI 공모전",
+  "description": "지금 낼 수 있는 AI 공모전과 영화제를 마감 빠른 순으로 보여 줍니다.",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f7f9",
-  "theme_color": "#3b5bfd",
+  "background_color": "#f4f4f6",
+  "theme_color": "#f4f4f6",
   "icons": [
     {
       "src": "assets/icon-192.png",

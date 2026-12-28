@@ -41,7 +41,7 @@ def _fee(offers: dict) -> tuple[str | None, str]:
         return "paid", f"참가비 {offers.get('priceCurrency') or 'USD'} {price}"
     if re.fullmatch(r"free(?: entry)?", price, re.I):
         return "free", "무료"
-    return "paid", f"참가비 있음 · {price[:60]}"
+    return "paid", "참가비 있음 · " + (price if len(price) <= 120 else price[:120].rsplit(" ", 1)[0] + "…")
 
 
 def parse_detail(html: str, page_url: str, today: str) -> dict | None:
@@ -81,16 +81,15 @@ def parse_detail(html: str, page_url: str, today: str) -> dict | None:
     # 디렉터리가 쓴 소개글은 상금 · 참가비를 뽑는 데만 쓰고 옮겨 싣지 않는다 (남의 글이다).
     start, end = dates.iso_from_any(event.get("startDate")), dates.iso_from_any(event.get("endDate"))
     if start and end and start != end:
-        note = f"행사 일정 {start} ~ {end}. "
+        note = f"행사 일정 {start} ~ {end}"
     elif end or start:
-        note = f"행사 · 발표일 {end or start}. "
+        note = f"행사 · 발표일 {end or start}"
     else:
         note = ""
-    note += "AI Film Contests 디렉터리에 등재된 정보입니다. 출품 규정은 공식 페이지에서 확인하세요."
 
     # 금액은 카드에 따로 표시되므로 같은 숫자를 글로 되풀이하지 않는다.
     if cash:
-        prize_text = "소개글에서 어림한 금액입니다." if prize["rough"] else ""
+        prize_text = "소개글에서 어림한 금액이에요" if prize["rough"] else ""
     elif credit:
         prize_text = ""
     else:

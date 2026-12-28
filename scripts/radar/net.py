@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from urllib.parse import urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -22,10 +23,12 @@ HEADERS = {
     "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
 }
 TIMEOUT = 30          # 초
+MAX_DEAD = 3          # 한 사이트가 이만큼 연달아 응답이 없으면 이번 실행에서는 더 묻지 않는다
 PAUSE = 0.4           # 같은 사이트에 연달아 요청할 때 쉬는 시간(초)
 
 # 실행 중 쌓인 경고. 번들의 _meta.warnings 로 나가 페이지 배너에 표시된다.
 warnings: list[str] = []
+_dead: dict[str, int] = {}      # 사이트별 연속 실패 횟수
 
 
 def warn(message: str) -> None:
@@ -38,6 +41,9 @@ def pause(seconds: float = PAUSE) -> None:
 
 
 def _request(url: str, params: dict | None, attempts: int) -> requests.Response | None:
+    host = urlsplit(url).netloc
+    if _dead.get(host, 0) >= MAX_DEAD:                 # 멈춘 사이트를 기다리다 전체 작업이 시간 초과로 끊기지 않게
+        return None
     last = ""
     for attempt in range(1, attempts + 1):
         try:
@@ -46,6 +52,7 @@ def _request(url: str, params: dict | None, attempts: int) -> requests.Response 
             last = type(error).__name__
         else:
             if response.ok:
+                _dead[host] = 0
                 return response
             last = f"HTTP {response.status_code}"
             if response.status_code in (401, 403, 404, 410):
@@ -53,6 +60,10 @@ def _request(url: str, params: dict | None, attempts: int) -> requests.Response 
         if attempt < attempts:
             time.sleep(1.5 * attempt)
     warn(f"요청 실패 {url} ({last})")
+    if last not in ("HTTP 404", "HTTP 410"):           # 글 하나가 지워진 것은 사이트 장애가 아니다
+        _dead[host] = _dead.get(host, 0) + 1
+        if _dead[host] == MAX_DEAD:
+            warn(f"{host} 이(가) 연달아 {MAX_DEAD}번 응답하지 않아 이번에는 더 요청하지 않습니다")
     return None
 
 

@@ -4,6 +4,7 @@
   python scripts/update.py                 수집 → data/kr.js, data/global.js 갱신
   python scripts/update.py --dry-run       파일을 쓰지 않고 결과만 출력
   python scripts/update.py --manual-only   수집 없이 data/manual.*.json 만 다시 반영
+  python scripts/update.py --stamp-only    화면 파일을 고친 뒤 HTML 의 캐시 버전만 다시 찍기
   python scripts/update.py --only kr       한 페이지만
   python scripts/update.py --skip devpost  특정 소스 제외 (여러 번 쓸 수 있음)
 
@@ -27,6 +28,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않는다")
     parser.add_argument("--manual-only", action="store_true", help="수집하지 않고 보정 파일만 다시 반영한다")
+    parser.add_argument("--stamp-only", action="store_true", help="css · js 주소의 캐시 버전만 다시 찍는다")
     parser.add_argument("--only", choices=sorted(pipeline.PAGES), help="한 페이지만 갱신한다")
     parser.add_argument("--skip", action="append", default=[], metavar="SOURCE", help="건너뛸 소스 이름")
     parser.add_argument("--force", action="store_true", help="건수가 절반 아래로 줄어도 기록한다")
@@ -36,6 +38,11 @@ def main() -> int:
     parser.add_argument("--devpost-min-cash", type=int, default=sources.devpost.MIN_CASH,
                         help="이 금액(USD) 미만 상금의 해커톤은 제외한다")
     args = parser.parse_args()
+
+    if args.stamp_only:
+        for page in pipeline.PAGES.values():
+            pipeline.stamp_assets(pipeline.ROOT / page.html)
+        return 0
 
     today = dates.today_kst().isoformat()
     options = {
@@ -58,16 +65,26 @@ def main() -> int:
         if args.only and args.only != key:
             continue
         page_failed: set[str] = set()
+        all_failed = False
         if args.manual_only:
             previous = pipeline.read_bundle(data / page.bundle) or {}
             auto = [r for r in previous.get("contests", []) if r.get("source") != "manual"]
         else:
             print(f"\n── {page.label} 수집 ──")
             auto, page_failed = sources.collect(modules[key], options, set(args.skip))
-            ran |= {m.NAME for m in modules[key] if m.NAME not in args.skip}
+            names = {m.NAME for m in modules[key] if m.NAME not in args.skip}
+            thin = set() if args.force else pipeline.shrunken(
+                auto, pipeline.read_bundle(data / page.bundle), today, page.grace_days) & names - page_failed
+            if thin:                                   # 일부만 읽힌 소스는 버리고 직전 수집분을 쓴다
+                net.warn(f"{', '.join(sorted(thin))} 에서 읽은 건수가 직전의 절반에 못 미칩니다 — 직전 수집분을 씁니다")
+                auto = [r for r in auto if r.get("source") not in thin]
+                page_failed |= thin
+            ran |= names
+            all_failed = bool(names) and names <= page_failed
             failed |= page_failed
         written = pipeline.build(page, auto, today=today, state=state, dry_run=args.dry_run, force=args.force,
-                                 failed=page_failed, tracked_since=tracked_since)
+                                 failed=page_failed, tracked_since=tracked_since,
+                                 all_failed=all_failed)
         if not written:
             held.append(page.label)
         ok &= written

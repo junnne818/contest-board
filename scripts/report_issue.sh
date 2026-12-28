@@ -22,14 +22,20 @@ elif [ -s update-report.md ]; then
 else                                   # 보고서도 못 쓰고 멈춘 경우
   { echo "수집 스크립트가 끝까지 실행되지 못했습니다."; echo; echo '```'; tail -n 30 update.log 2>/dev/null; echo '```'; } > "$body_file"
 fi
-printf '\n실행 기록: %s\n' "$RUN_URL" >> "$body_file"
+# 같은 문제로 이틀마다 댓글이 쌓이지 않게, 무슨 문제인지 지문을 남기고 달라졌을 때만 다시 알린다.
+print_of="$(grep -E '^- \*\*' "$body_file" | sort | sha256sum | cut -c1-12)-${OUTCOME:-}"
+printf '\n실행 기록: %s\n<!-- problem:%s -->\n' "$RUN_URL" "$print_of" >> "$body_file"
 
 open_issue="$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)"
 
 if [ "${ALERT:-false}" = "true" ] || [ "${OUTCOME:-success}" != "success" ]; then
   gh label create "$LABEL" --color D93F0B --description "자동 갱신 문제" --force >/dev/null 2>&1 || true
   if [ -n "$open_issue" ]; then
-    gh issue comment "$open_issue" --body-file "$body_file"
+    if gh issue view "$open_issue" --json body,comments --jq '.body, .comments[].body' 2>/dev/null | grep -q "problem:$print_of"; then
+      echo "이미 알린 문제라 다시 알리지 않습니다."
+    else
+      gh issue comment "$open_issue" --body-file "$body_file"
+    fi
   else
     gh issue create --title "$TITLE" --label "$LABEL" --body-file "$body_file"
   fi

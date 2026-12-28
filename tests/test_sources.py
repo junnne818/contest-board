@@ -209,7 +209,7 @@ class LinkareerTests(unittest.TestCase):
         self.assertNotIn("AI 활용 가능", track["tags"])
         welcome, _ = linkareer.parse_detail(self.detail_html("직접 그린 그림과 AI 활용 모두 가능합니다"), plain, "u")
         self.assertEqual(welcome["tags"][0], "AI 활용 가능")
-        self.assertIn("AI 전용 공모전은 아니지만", welcome["note"])
+        self.assertIn("AI로 만든 작품도 받는다고", welcome["note"])
         titled, _ = linkareer.parse_detail(self.detail_html("AI 활용 모두 가능합니다"), self.candidate(), "u")
         self.assertNotIn("AI 활용 가능", titled["tags"])          # 제목이 AI 공모전이면 표시하지 않는다
 
@@ -295,7 +295,7 @@ class WevityTests(unittest.TestCase):
         self.assertEqual((track["id"], track["tags"]), ("wv-400", []))
         welcome, _ = wevity.parse_detail(self.detail_html(body="직접 촬영한 영상과 AI로 만든 영상 모두 환영합니다."), plain, "u")
         self.assertEqual(welcome["tags"], ["AI 활용 가능"])
-        self.assertIn("AI 전용 공모전은 아니지만", welcome["note"])
+        self.assertIn("AI로 만든 작품도 받는다고", welcome["note"])
 
     def test_detail_rejects_banned_ai_and_missing_dates(self):
         banned = wevity.parse_detail(self.detail_html(body="생성형 AI로 제작한 작품은 응모 불가"), self.candidate(), "u")

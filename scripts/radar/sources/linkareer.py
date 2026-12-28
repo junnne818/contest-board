@@ -127,12 +127,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "who": target or "공고 확인",
         "whoType": classify.who_type(target),
         "bonus": perks,
-        "note": " ".join(filter(None, [
-            f"접수 {start} ~ {deadline}." if start else f"마감 {deadline}.",
-            f"공모분야: {field}." if field else "",
-            "AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다." if welcome else "",
-            "링커리어 공고에서 수집했습니다.",
-        ])),
+        "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요." if welcome else "",
         "url": homepage.group(0).rstrip(".,)") if homepage else page_url,
         "tags": ([classify.AI_WELCOME_TAG] if welcome else []) + [word for word in re.split(r"[\s/,]+", field) if word][:3],
         "verify": [] if prize else ["prize"],

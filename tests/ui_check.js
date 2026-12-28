@@ -100,6 +100,7 @@ function check(label, actual, expected) {
     timezoneId: 'Asia/Seoul', locale: 'ko-KR', colorScheme: 'light', acceptDownloads: true,
     viewport: { width: 1280, height: 900 }, deviceScaleFactor: SHOTS ? 2 : 1
   });
+  context.setDefaultTimeout(4000);          // 화면이 바뀌어 못 찾는 단추를 오래 기다리지 않는다
   const page = await context.newPage();
   const errors = [];
   const external = [];
@@ -109,60 +110,63 @@ function check(label, actual, expected) {
 
   const count = sel => page.locator(sel).count();
   const text = sel => page.locator(sel).first().innerText();
-  const titles = () => page.locator('.entry h2').allInnerTexts();
+  const titles = () => page.locator('.entry h3').allInnerTexts();
   const shot = async name => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png'), fullPage: true }); };
 
   /* ── 국내 ───────────────────────────────────────── */
   console.log('국내 페이지');
   await page.goto(url('index.html'));
-  check('마감된 대회를 뺀 카드 수', await count('.entry'), 6);
-  check('기본 정렬은 마감 임박순, 일정 미정은 맨 뒤', (await titles()).map(t => t.slice(0, 5)),
-    ['오늘 마감', '사흘 뒤 ', '열흘 뒤 ', '같은 날 ', '같은 날 ', '일정 미정']);
-  check('D-day 표기', await page.locator('.due b').allInnerTexts(), ['TODAY', 'D-3', 'D-10', 'D-40', 'D-40', '미정']);
-  check('요약 수치', await page.locator('.kpi__value').allInnerTexts(), ['6건', '7,500만원', '2건', '1건', '0건']);
-  check('등급 계산 (40+25+20+15 → S)', await text('.entry .tier'), 'S');
-  check('제목의 HTML 은 글자로만 표시', [await page.evaluate(() => window.__xss), await count('.entry h2 img')], [undefined, 0]);
-  check('수집 경고 표시', await page.locator('#rFresh').innerText().then(t => /수집 경고 1/.test(t)), true);
-  check('기준일 표시', /기준$/.test(await text('#todayLabel')), true);
-  check('읽지 못한 소스 안내', /aifactory 는 예전 수집분/.test(await text('#rFresh')), true);
-  check('새로 올라온 대회 — 최근 7일', [await count('.entry .newtag'), /최근 7일 동안 새로 올라온 공모전 1건/.test(await text('#rNotice'))], [1, true]);
-  check('조회수 표시', /조회 1,234 · 스크랩 56/.test(await text('.entry[data-entry="k2"] .facts')), true);
+  check('마감된 대회를 뺀 카드 수', await count('.entry'), 5);
+  check('기본은 마감 빠른순, 마감일을 모르는 것은 따로', (await titles()).map(t => t.slice(0, 5)),
+    ['오늘 마감', '사흘 뒤 ', '열흘 뒤 ', '같은 날 ', '같은 날 ']);
+  check('D-day 표기', await page.locator('.due b').allInnerTexts(), ['오늘', 'D-3', 'D-10', 'D-40', 'D-40']);
+  check('제목의 건수는 지금 낼 수 있는 것만', await text('#total'), '5개');
+  const tab = key => page.click(`[data-quick="${key}"]`);
+  await tab('tbd');
+  check('마감일을 모르는 것 모아 보기', await titles(), ['일정 미정 공모전']);
+  await tab('all');
+  await page.fill('#rQuery', '미정 일정');
+  check('검색은 낱말 순서와 상관없이, 마감일을 모르는 것까지', await titles(), ['일정 미정 공모전']);
+  await page.fill('#rQuery', '');
+  check('제목의 HTML 은 글자로만 표시', [await page.evaluate(() => window.__xss), await count('.entry h3 img')], [undefined, 0]);
+  check('갱신일 표시', await text('#lead'), '오늘 업데이트 · 로그인 없이 무료');
+  check('수집 내부 사정은 방문자에게 보이지 않음', await page.locator('#rFresh').innerText(), '');
+  check('새로 올라온 대회 — 최근 7일', [await count('.entry .newtag'), await text('[data-quick="new"] small')], [1, '1']);
   await shot('kr-card');
 
-  await page.click('#rNotice .notice');
-  check('새 대회만 모아 보기', [await titles(), await page.getAttribute('.chip[data-flag="newOnly"]', 'aria-pressed'), await count('#rNotice .notice')],
-    [['사흘 뒤 마감 해커톤'], 'true', 0]);
-  check('적용 중인 조건 안내', /조건 1개 적용 중/.test(await text('#rCount')), true);
+  await tab('new');
+  check('새 공고만 모아 보기', [await titles(), await page.getAttribute('[data-quick="new"]', 'aria-pressed')], [['사흘 뒤 마감 해커톤'], 'true']);
   await page.click('#rCount [data-act="reset"]');
-  check('안내 줄의 초기화', [await count('.entry'), await count('.count__active')], [6, 0]);
+  check('안내 줄의 초기화', [await count('.entry'), await count('#rCount [data-act]')], [5, 0]);
 
   // 오랜만에 열면 지난 방문 이후 올라온 것까지 새 대회로 본다
   await page.evaluate(([last, prev]) => localStorage.setItem('radar_kr_visit', JSON.stringify({ last, prev })), [day(-20), day(-25)]);
   await page.reload();
-  check('새로 올라온 대회 — 지난 방문 이후', [await count('.entry .newtag'), /지난 방문\(.+\) 이후 새로 올라온 공모전 2건/.test(await text('#rNotice'))], [2, true]);
+  check('새로 올라온 대회 — 지난 방문 이후', [await count('.entry .newtag'), await text('[data-quick="new"] small')], [2, '2']);
   check('방문일은 하루에 한 번만 갱신', await page.evaluate(() => JSON.parse(localStorage.getItem('radar_kr_visit'))), { last: day(0), prev: day(-20) });
   await page.reload();
   check('같은 날 다시 열어도 표시 유지', await count('.entry .newtag'), 2);
   await page.evaluate(() => localStorage.removeItem('radar_kr_visit'));
   await page.reload();
 
+  await page.click('#rFilterBtn');
   await page.click('.chip[data-group="due"][data-key="d7"]');
   check('7일 이내 필터', await count('.entry'), 2);
-  await page.click('.chip[data-group="due"][data-key="tbd"]');
-  check('D-day 묶음은 하나만 선택', [await count('.entry'), await count('.chip[data-group="due"][aria-pressed="true"]')], [1, 1]);
-  await page.click('[data-act="reset"]');
+  await page.click('.chip[data-group="due"][data-key="d14"]');
+  check('마감 묶음은 하나만 선택', [await count('.entry'), await count('.chip[data-group="due"][aria-pressed="true"]')], [3, 1]);
+  await page.click('#rCount [data-act="reset"]');
   await page.click('.chip[data-group="cat"][data-key="해커톤·개발"]');
   await page.click('.chip[data-group="cat"][data-key="AI 이미지·아트"]');
   check('같은 묶음 안에서는 OR', await count('.entry'), 2);
   await page.click('.chip[data-group="who"][data-key="대학생"]');
   check('묶음끼리는 AND', await titles(), ['사흘 뒤 마감 해커톤']);
-  await page.click('[data-act="reset"]');
+  await page.click('#rCount [data-act="reset"]');
   await page.fill('#rQuery', '가상전자');
   check('주최 이름으로 검색', await titles(), ['사흘 뒤 마감 해커톤']);
   await page.fill('#rQuery', '없는 낱말 zzz');
   check('결과가 없을 때 안내', await count('.blank'), 1);
-  await page.click('[data-act="reset"]');
-  check('초기화하면 검색어도 지움', [await page.inputValue('#rQuery'), await count('.entry')], ['', 6]);
+  await page.click('#rCount [data-act="reset"]');
+  check('초기화하면 검색어도 지움', [await page.inputValue('#rQuery'), await count('.entry')], ['', 5]);
 
   await page.selectOption('#rSort', 'prize');
   check('상금순 — 구간은 중간값으로', (await titles()).slice(0, 3).map(t => t.slice(0, 7)), ['오늘 마감 A', '같은 날 마감', '사흘 뒤 마감']);
@@ -176,56 +180,68 @@ function check(label, actual, expected) {
   await page.click('#rViews [data-view="table"]');
   await page.reload();
   check('필터 · 정렬 · 보기 방식 기억', [await count('.sheet tbody tr'), await page.inputValue('#rSort'),
-    await page.getAttribute('.chip[data-group="prize"][data-key="1000"]', 'aria-pressed'), /조건 1개 적용 중/.test(await text('#rCount'))],
+    await page.getAttribute('.chip[data-group="prize"][data-key="1000"]', 'aria-pressed'), (await text('#rActive')) === '1'],
     [3, 'new', 'true', true]);
   await page.click('#rViews [data-view="card"]');
-  await page.click('[data-act="reset"]');
+  await page.click('#rCount [data-act="reset"]');
   await page.selectOption('#rSort', 'due');
   await page.reload();
-  check('초기화한 것도 기억', [await count('.entry'), await page.inputValue('#rSort')], [6, 'due']);
+  check('초기화한 것도 기억', [await count('.entry'), await page.inputValue('#rSort')], [5, 'due']);
+  await page.fill('#rQuery', '마감');
+  await tab('week');
+  await page.goto('about:blank');
+  await page.goBack();
+  check('공고를 보고 뒤로 오면 조건 그대로', [await page.inputValue('#rQuery'), await page.getAttribute('[data-quick="week"]', 'aria-pressed'), await count('.entry')], ['마감', 'true', 2]);
+  await page.click('#rCount [data-act="reset"]');
+  await page.click('#rFilterBtn');
 
   const whoCount = () => page.locator('.chip[data-group="who"][data-key="전국민"] small').innerText();
   check('칩의 건수는 마감분을 빼고 셈', await whoCount(), '5');
   await page.click('.chip[data-flag="showClosed"]');
-  check('마감 포함', [await count('.entry'), await count('.entry.is-closed'), await whoCount()], [7, 1, '6']);
+  check('마감 포함', [await count('.entry'), await count('.entry.is-closed'), await whoCount()], [6, 1, '6']);
   await page.click('.chip[data-flag="showClosed"]');
 
   await page.click('.entry[data-entry="k2"] [data-act="star"]');
-  await page.click('.entry[data-entry="k1"] [data-act="done"]');
-  check('관심 · 완료 표시', [await count('.entry__star.is-on'), await count('.entry.is-done'),
-    (await page.locator('.kpi__value').allInnerTexts())[4]], [1, 1, '1건']);
+  check('누른 뒤에도 초점이 그 자리에', await page.evaluate(() => document.activeElement.dataset.id), 'k2');
+  await page.click('.entry[data-entry="k1"] h3 button');
+  await page.click('#rModalDone');
+  await page.click('#rModal [data-act="close"]');
+  await page.waitForFunction(() => location.hash === '');
+  check('찜 · 지원 표시', [await count('.entry__star.is-on'), await count('.entry.is-done'), await text('[data-quick="star"] small')], [1, 1, '1']);
   await page.reload();
   check('새로 고쳐도 기록 유지', [await count('.entry__star.is-on'), await count('.entry.is-done')], [1, 1]);
-  await page.click('.chip[data-flag="starOnly"]');
-  check('관심만 보기', await titles(), ['사흘 뒤 마감 해커톤']);
-  await page.click('.chip[data-flag="starOnly"]');
+  await tab('star');
+  check('찜만 보기', await titles(), ['사흘 뒤 마감 해커톤']);
+  await tab('all');
+  await page.click('#rFilterBtn');
   await page.click('.chip[data-flag="hideDone"]');
-  check('완료 숨김', await count('.entry'), 5);
+  check('지원한 것 숨기기', await count('.entry'), 4);
   await page.click('.chip[data-flag="hideDone"]');
 
   await page.click('#rViews [data-view="table"]');
-  check('표 보기', [await count('.sheet tbody tr'), await count('.sheet thead th'), await count('.sheet tr.is-done')], [6, 10, 1]);
-  check('표의 확인 필요 표시', await count('.sheet .warnmark'), 2);
+  check('표 보기', [await count('.sheet tbody tr'), await count('.sheet thead th'), await count('.sheet tr.is-done')], [5, 8, 1]);
+  check('표의 확인 필요 표시', await count('.sheet .warnmark'), 1);
   const oneLine = async sel => (await page.locator(sel).first().boundingBox()).height < 34;
   const noWrap = sel => page.locator(sel).first().evaluate(el => getComputedStyle(el).whiteSpace);
-  check('표의 버튼 · 분야 칸이 줄바꿈되지 않음', [await oneLine('.sheet .btn--small'), await noWrap('.sheet td:nth-child(6)')], [true, 'nowrap']);
+  check('표의 버튼 · 분야 칸이 줄바꿈되지 않음', [await oneLine('.sheet .btn--small'), await noWrap('.sheet td:first-child .duecell')], [true, 'nowrap']);
   await shot('kr-table');
 
   await page.click('#rViews [data-view="calendar"]');
   check('캘린더 — 마감 있는 날', await count('.day--has'), 4);
   check('캘린더 — 오늘 표시', await count('.day--today'), 1);
-  check('캘린더 — 일정 미정 안내', /일정 미정 1건/.test(await text('.legend')), true);
   await shot('kr-calendar');
   await page.click(`.day[data-day="${day(3)}"]`);
   check('하루 한 건이면 상세 창', [await page.locator('#rModal').evaluate(d => d.open), await text('#rModalTitle')], [true, '사흘 뒤 마감 해커톤']);
-  check('상세 창 점수 막대', await count('#rModal .bar'), 5);
+  check('상세 창을 열면 맨 위부터 · 초점은 제목', [await page.locator('#rModal').evaluate(d => d.scrollTop), await page.evaluate(() => document.activeElement.id)], [0, 'rModalTitle']);
+  check('조회수 표시', /조회 1,234 · 스크랩 56/.test(await text('#rModalBody')), true);
   await page.click('#rModal [data-act="close"]');
   await page.click(`.day[data-day="${day(40)}"]`);
-  check('하루 여러 건이면 카드 보기로', [await count('.entry'), await page.getAttribute('#rViews [data-view="card"]', 'aria-pressed')], [6, 'true']);
+  check('하루 여러 건이면 달력 아래에 그날 것만', await count('#rDay .entry'), 2);
+  await page.click('#rViews [data-view="card"]');
 
   await page.click('.entry[data-entry="k1"] [data-act="detail"]');
   const detail = await page.locator('#rModalBody').innerText();
-  check('상세 창 내용', [/입상자 채용 연계/.test(detail), /재확인 필요/.test(detail), await page.getAttribute('#rModalLink', 'href')],
+  check('상세 창 내용', [/입상자 채용 연계/.test(detail), /6,000만원/.test(detail), await page.getAttribute('#rModalLink', 'href')],
     [true, true, 'https://example.org/k1']);
   await shot('kr-detail');
   check('캘린더 추가 링크', /^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE&text=.+&dates=\d{8}\/\d{8}&details=/.test(
@@ -240,30 +256,33 @@ function check(label, actual, expected) {
   check('상세 창을 열면 주소에 대회가 적힘', await page.evaluate(() => location.hash), '#c=k1');
   await page.evaluate(() => { navigator.share = async data => { window.__shared = data; }; });
   await page.click('#rModal [data-act="share"]');
-  check('공유', await page.evaluate(() => [window.__shared.title, /#c=k1$/.test(window.__shared.url), /TODAY · 총상금 6,000만원 · 가상부/.test(window.__shared.text)]),
+  check('공유', await page.evaluate(() => [window.__shared.title, /#c=k1$/.test(window.__shared.url), /오늘 · 총상금 6,000만원 · 가상부/.test(window.__shared.text)]),
     ['오늘 마감 AI 영상 공모전', true, true]);
   await page.keyboard.press('Escape');
   check('Esc 로 닫기', await page.locator('#rModal').evaluate(d => d.open), false);
   await page.click('.entry[data-entry="k4"] [data-act="detail"]');
-  check('구간 상금 · 확인 필요 안내', [/1,000만원~3,000만원/.test(await text('#rModalBody')), /확정되지 않았습니다/.test(await text('#rModalBody'))], [true, true]);
+  check('구간 상금 · 확인 필요 안내', [/1,000만원~3,000만원/.test(await text('#rModalBody')), /공고에 뚜렷하지 않아요/.test(await text('#rModalBody'))], [true, true]);
   check('닫고 바로 다른 대회를 열어도 그 대회가 남음', [await text('#rModalTitle'), await page.waitForFunction(() => location.hash === '#c=k4').then(() => true)], ['같은 날 마감 A', true]);
-  await page.mouse.click(5, 5);
+  await page.mouse.click(5, 300);
   check('바깥을 눌러 닫기', await page.locator('#rModal').evaluate(d => d.open), false);
   await page.waitForFunction(() => location.hash === '');
+  await tab('tbd');
   await page.click('.entry[data-entry="k6"] [data-act="detail"]');
   check('마감일이 없으면 캘린더 추가도 없음', await count('#rModal [data-act="ics"]'), 0);
   await page.goBack();
-  check('뒤로 가기는 창만 닫음', [await page.locator('#rModal').evaluate(d => d.open), await count('.entry'), await page.evaluate(() => location.hash)], [false, 6, '']);
+  check('뒤로 가기는 창만 닫음', [await page.locator('#rModal').evaluate(d => d.open), await count('.entry'), await page.evaluate(() => location.hash)], [false, 1, '']);
+  await tab('all');
   await page.goto(url('index.html') + '#c=k2');
   check('주소로 바로 열기', [await page.locator('#rModal').evaluate(d => d.open), await text('#rModalTitle')], [true, '사흘 뒤 마감 해커톤']);
   await page.click('#rModal [data-act="close"]');
   // dialog 의 close 이벤트는 한 박자 늦게 온다
   check('닫으면 주소에서도 지움', await page.waitForFunction(() => location.hash === '', null, { timeout: 3000 }).then(() => true, () => false), true);
 
+  await page.click('.foot summary');
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-tool="csv"]')]);
   const csv = fs.readFileSync(await download.path(), 'utf8');
   const lines = csv.split('\r\n');
-  check('CSV — BOM · 머리글 · 줄 수', [csv.charCodeAt(0), lines[0].startsWith('\ufeff"D-day","마감일","등급"'), lines.length], [0xFEFF, true, 7]);
+  check('CSV — BOM · 머리글 · 줄 수', [csv.charCodeAt(0), lines[0].startsWith('\ufeff"D-day","마감일"'), lines.length], [0xFEFF, true, 6]);
   check('CSV — 따옴표 처리', lines.find(l => l.includes('onerror')).includes('onerror=""window.__xss=1"">'), true);
   check('CSV — 파일 이름', download.suggestedFilename(), `AI공모전_${day(0)}.csv`);
 
@@ -277,32 +296,23 @@ function check(label, actual, expected) {
   await page.waitForSelector('.entry');
   check('테마가 페이지를 넘어 유지', await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
   await page.click('[data-tool="theme"]');
-  check('카드 수', await count('.entry'), 5);
-  check('D-day 표기 (반복 대회는 주기, 날짜 없는 것끼리는 점수순)', await page.locator('.due b').allInnerTexts(), ['D-5', 'D-20', 'D-200', '미정', '주간']);
-  check('요약 수치', (await page.locator('.kpi__value').allInnerTexts()), ['5건', '$105,000', '$30,500', '1건', '3건']);
-  check('환율 표시', await text('#fxRate'), '1,380');
-  check('기록을 시작한 날 본 대회는 새 대회가 아님', await page.locator('.entry:has(.newtag) h2').allInnerTexts(), ['Credit Challenge']);
-  check('원화 병기', [await text('.entry[data-entry="g1"] .prize__side'), await page.getAttribute('[data-switch="krw"]', 'aria-pressed')], ['약 1.4억원', 'true']);
+  check('카드 수 (상시 접수 포함, 날짜 모르는 것 제외)', await count('.entry'), 4);
+  check('D-day 표기 (반복 대회는 주기)', await page.locator('.entry .due b').allInnerTexts(), ['D-5', 'D-20', 'D-200', '주간']);
+  check('기록을 시작한 날 본 대회는 새 대회가 아님', await page.locator('.entry:has(.newtag) h3').allInnerTexts(), ['Credit Challenge']);
+  check('원화 함께 표시', await text('.entry[data-entry="g1"] .entry__prize'), '$100,000 약 1.4억원');
   await shot('global-card');
-  await page.click('[data-switch="krw"]');
-  check('원화 병기 끄기', [await count('.prize__side'), await page.getAttribute('[data-switch="krw"]', 'aria-pressed')], [0, 'false']);
-  await page.reload();
-  check('원화 설정 유지', await count('.prize__side'), 0);
-  await page.click('[data-switch="krw"]');
-
+  await page.click('#rFilterBtn');
   await page.click('.chip[data-group="fee"][data-key="free"]');
-  check('무료 출품 필터', await count('.entry'), 3);
-  await page.click('[data-act="reset"]');
+  check('무료 출품 필터', await count('.entry'), 2);
+  await page.click('#rCount [data-act="reset"]');
   await page.click('.chip[data-group="due"][data-key="recur"]');
   check('반복·상시 필터', await titles(), ['Weekly Remix']);
-  await page.click('.chip[data-group="due"][data-key="tbd"]');
-  check('일정 미정 필터', await titles(), ['Undated Festival']);
-  await page.click('[data-act="reset"]');
-  await page.selectOption('#rSort', 'total');
-  check('총 상금가치순', (await titles()).slice(0, 3), ['Big Cash Film Prize', 'Credit Challenge', 'Paid Festival']);
+  await page.click('#rCount [data-act="reset"]');
+  await page.selectOption('#rSort', 'cash');
+  check('현금 상금순', (await titles()).slice(0, 2), ['Big Cash Film Prize', 'Paid Festival']);
   await page.click('#rViews [data-view="table"]');
-  check('표 보기', [await count('.sheet tbody tr'), await count('.sheet thead th')], [5, 11]);
-  check('표의 버튼 · 분야 칸이 줄바꿈되지 않음', [await oneLine('.sheet .btn--small'), await noWrap('.sheet td:nth-child(6)')], [true, 'nowrap']);
+  check('표 보기', [await count('.sheet tbody tr'), await count('.sheet thead th')], [4, 9]);
+  check('표의 버튼 · 분야 칸이 줄바꿈되지 않음', [await oneLine('.sheet .btn--small'), await noWrap('.sheet td:first-child .duecell')], [true, 'nowrap']);
   await page.click('#rViews [data-view="calendar"]');
   const months = await count('.month');
   check('캘린더 — 빈 달은 건너뜀', months >= 2 && months <= 4, true);
@@ -332,9 +342,10 @@ function check(label, actual, expected) {
     await small.tap('#rFilterBtn');
     await small.tap('.chip[data-group="due"][data-key="d7"]');
     check(`${name} — 필터를 펴서 고르면 단추에 개수 표시`, [await small.locator('#rFilters').isVisible(), await small.locator('#rActive').innerText()], [true, '1']);
-    await small.tap('#rFilters [data-act="reset"]');
-    await small.tap('#rFilterBtn');
-    for (const view of ['card', 'table', 'calendar']) {
+    await small.tap('#rApply');
+    check(`${name} — 'N개 보기'를 누르면 필터가 접힘`, await small.locator('#rFilters').isVisible(), false);
+    await small.tap('#rCount [data-act="reset"]');
+    for (const view of ['card', 'calendar']) {
       await small.click(`#rViews [data-view="${view}"]`);
       const overflow = await small.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       check(`${name} ${view} — 가로로 넘치지 않음`, overflow <= 0, true);
@@ -351,7 +362,7 @@ function check(label, actual, expected) {
   const bareErrors = [];
   bare.on('pageerror', e => bareErrors.push(e.message));
   await bare.goto(url('index.html'));
-  check('오류 배너를 띄우고 멈추지 않음', [await bare.locator('.fresh--error').count(), await bare.locator('.blank').count(), bareErrors], [1, 1, []]);
+  check('읽지 못했다고 알리고 다시 불러오기만 보여 줌', [await bare.locator('#rFresh [data-act="reload"]').isVisible(), await bare.locator('#rQuery').isVisible(), bareErrors], [true, false, []]);
 
   await browser.close();
   fs.rmSync(site, { recursive: true, force: true });

@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass
@@ -23,6 +24,7 @@ GUARD_RATIO = 0.5        # 최종 건수가 직전의 이 비율 밑이면 소�
 STALE_DAYS = 45          # 마감일 없는 단발 대회를 목록에 두는 최대 기간
 STATE_KEEP_DAYS = 180    # 목록에서 사라진 항목의 기록을 보관하는 기간
 ALERT_AFTER_FAILS = 2    # 소스가 이만큼 연달아 실패하면 사람에게 알린다 (한 번은 일시 장애로 본다)
+SHRINK_MIN = 8           # 소스별 급감 검사는 직전 건수가 이만큼은 될 때만 한다
 EMPTY = (None, "", [], {})
 # 중복을 합칠 때 버려지는 쪽에서 가져오지 않는 필드. verify 가 비어 있다는 것은
 # '확인할 것이 없다'는 뜻이지 빈 칸이 아니므로, 덜 믿을 만한 쪽의 경고로 채우면 안 된다.
@@ -324,6 +326,28 @@ def drop_expired(records: list[dict], state: dict, today: str, grace_days: int =
     return kept, expired, stale
 
 
+def still_open(previous: dict | None, today: str, grace_days: int = 0) -> list[dict]:
+    """직전 목록 중 오늘도 마감 전인 대회. 건수 비교는 이것과 해야 한다.
+
+    직전 '전체' 건수와 비교하면, 연말처럼 한꺼번에 마감될 때 정상인데도 막히고
+    기준이 그대로라 영영 풀리지 않는다.
+    """
+    return drop_expired((previous or {}).get("contests", []), {}, today, grace_days)[0]
+
+
+def shrunken(auto: list[dict], previous: dict | None, today: str, grace_days: int = 0) -> set[str]:
+    """오류 없이 끝났지만 직전의 절반도 못 읽은 소스. 페이지 구조가 일부 바뀌면 이렇게 된다."""
+    def tally(records):
+        count: dict[str, int] = {}
+        for record in records:
+            for name in [record.get("source", "?"), *record.get("alsoFrom", [])]:
+                count[name] = count.get(name, 0) + 1
+        return count
+    before, now = tally(still_open(previous, today, grace_days)), tally(auto)
+    return {name for name, n in before.items()
+            if name != "manual" and n >= SHRINK_MIN and now.get(name, 0) < n * GUARD_RATIO}
+
+
 # ── 쓰기 ─────────────────────────────────────────────────────────────
 
 def carry_over(auto: list[dict], previous: dict | None, failed: set[str]) -> tuple[list[dict], int]:
@@ -338,9 +362,9 @@ def carry_over(auto: list[dict], previous: dict | None, failed: set[str]) -> tup
     return auto + kept, len(kept)
 
 
-def write_bundle(path: Path, var: str, records: list[dict], meta: dict) -> None:
+def write_bundle(path: Path, var: str, records: list[dict], meta: dict, generated: str | None = None) -> None:
     payload = {
-        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generatedAt": generated or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "_meta": meta,
         "contests": records,
     }
@@ -367,6 +391,23 @@ def stamp_html(path: Path, data_src: str, version: str) -> bool:
     return bool(count)
 
 
+def stamp_assets(path: Path) -> bool:
+    """화면 파일(css · js) 주소에 내용 해시를 붙인다. 배포 직후 옛 파일과 새 HTML 이 섞이지 않게 한다."""
+    if not path.exists():
+        return False
+    html = path.read_text(encoding="utf-8")
+
+    def tag(match: re.Match) -> str:
+        file = path.parent / match.group(2)
+        if not file.exists():
+            return match.group(0)
+        return f'{match.group(1)}{match.group(2)}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:8]}"'
+    stamped = re.sub(r'((?:href|src)=")(assets/[^"?]+\.(?:css|js))(?:\?v=[^"]*)?"', tag, html)
+    if stamped != html:
+        path.write_text(stamped, encoding="utf-8")
+    return stamped != html
+
+
 def save_state(path: Path, state: dict, health: dict | None = None) -> None:
     health = health or {}
     payload = {"updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -380,7 +421,7 @@ def save_state(path: Path, state: dict, health: dict | None = None) -> None:
 
 def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path = ROOT,
           dry_run: bool = False, force: bool = False,
-          failed: set[str] | None = None, tracked_since: str | None = None) -> bool:
+          failed: set[str] | None = None, tracked_since: str | None = None, all_failed: bool = False) -> bool:
     """한 페이지의 번들을 만든다. 건수 확인에 걸려 쓰지 않았으면 False."""
     data = root / "data"
     before = read_bundle(data / page.bundle)
@@ -418,7 +459,7 @@ def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path =
 
     # 보조 소스 하나가 막힌 정도로는 통과하고, 주 소스가 무너졌을 때만 걸리도록
     # 자동 수집량이 아니라 최종 건수로 비교한다.
-    previous = ((before or {}).get("_meta") or {}).get("finalCount") or 0
+    previous = len(still_open(before, today, page.grace_days))
     if previous and len(records) < previous * GUARD_RATIO and not force:
         print(f"  !! 최종 {len(records)}건이 직전 {previous}건의 {int(GUARD_RATIO * 100)}% 에 못 미칩니다. "
               "소스가 깨졌을 가능성이 커서 파일을 갱신하지 않습니다. (의도한 감소라면 --force)")
@@ -438,9 +479,11 @@ def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path =
     if dry_run:
         print(f"  (dry-run) {page.bundle} 을 쓰지 않았습니다")
         return True
-    write_bundle(data / page.bundle, page.var, records, meta)
+    # 한 곳도 못 읽었으면 새 목록이 아니다. '오늘 업데이트'라고 적지 않는다.
+    write_bundle(data / page.bundle, page.var, records, meta, (before or {}).get("generatedAt") if all_failed else None)
     version = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
     if not stamp_html(root / page.html, f"data/{page.bundle}", version):
         print(f"  ! {page.html} 에서 data/{page.bundle} 스크립트 태그를 찾지 못했습니다")
+    stamp_assets(root / page.html)
     print(f"  → data/{page.bundle} 기록, {page.html} 캐시 버전 {version}")
     return True

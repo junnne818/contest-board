@@ -9,7 +9,6 @@
 
   const DAY_MS = 86400000;
   const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
-  const TIERS = ['S', 'A', 'B', 'C'];
   const MAX_MONTHS = 18;
   const VIEWS = ['card', 'table', 'calendar'];
   const NEW_DAYS = 7;        // 처음 수집된 지 이만큼 안 지났으면 '새로 올라옴'
@@ -99,15 +98,20 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
 
-  function tierOf(total) {
-    return total >= 80 ? 'S' : total >= 65 ? 'A' : total >= 50 ? 'B' : 'C';
-  }
   function dueTone(left) {
     if (left === null || left < 0) return 'none';
     if (left <= 7) return 'hot';
     if (left <= 21) return 'warm';
     return 'cool';
   }
+
+  const svg = body => `<svg viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+  const ICON = {
+    close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+    star: svg('<path class="fill" d="M12 20.3S3.6 15.4 3.6 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.6c0 6.1-8.4 11-8.4 11z"/>')
+  };
+  /* 인스타그램 · 페이스북 · 카카오톡 안의 브라우저는 파일 내려받기를 무시한다. */
+  const IN_APP = /Instagram|FBAN|FBAV|KAKAOTALK|Line\//i.test(navigator.userAgent);
 
   function makeStore(prefix) {
     return {
@@ -130,10 +134,6 @@
     const values = [...new Set(items.map(c => c[field]).filter(Boolean))];
     return { id, label, options: values.map(v => ({ key: v, label: v, test: c => c[field] === v })) };
   }
-  function tierGroup() {
-    return { id: 'tier', label: '중요도', options: TIERS.map(t => ({ key: t, label: `${t}급`, test: c => c.tier === t })) };
-  }
-
   function start(cfg) {
     const root = document.getElementById('app');
     const bundle = window[cfg.dataVar] || null;
@@ -158,15 +158,8 @@
     const isNew = c => Boolean(c.firstSeen) && c.firstSeen > newSince && c.firstSeen !== meta.trackedSince;
     const starred = new Set(store.read('star', []));
     const applied = new Set(store.read('done', []));
-    const switches = {};
-    (cfg.switches || []).forEach(s => { switches[s.key] = store.read(s.key, s.initial); });
-
     const items = records.map(rec => {
-      const parts = cfg.score(rec);
-      const total = parts.reduce((sum, p) => sum + p.value, 0);
-      const item = Object.assign({}, rec, {
-        left: daysLeft(rec.deadline), parts, score: total, tier: tierOf(total), isNew: isNew(rec)
-      });
+      const item = Object.assign({}, rec, { left: daysLeft(rec.deadline), weight: cfg.weight(rec), isNew: isNew(rec) });
       item.haystack = cfg.searchFields(item).filter(Boolean).join(' ').toLowerCase();
       return item;
     });
@@ -179,22 +172,20 @@
     function dueText(c) {
       if (c.left === null) return cfg.undatedText ? cfg.undatedText(c) : '미정';
       if (c.left < 0) return '마감';
-      if (c.left === 0) return 'TODAY';
+      if (c.left === 0) return '오늘';
       return 'D-' + c.left;
     }
 
     /* 페이지 설정이 HTML 조각을 만들 때 쓰는 도구 모음 */
     const ui = {
-      esc, dateLabel, shortDate, switches, dueText,
-      starCount: () => starred.size,
+      esc, dateLabel, shortDate, dueText,
       tone: c => dueTone(c.left),
-      tierBadge: c => `<span class="tier tier--${c.tier}">${c.tier}</span>`,
-      newTag: c => (c.isNew ? '<span class="newtag" title="최근에 새로 올라온 대회">NEW</span>' : ''),
+      newTag: c => (c.isNew ? '<span class="newtag">새 공고</span>' : ''),
       dueCell: c => `<span class="duecell due--${dueTone(c.left)}">${esc(dueText(c))}</span>`,
       titleLink: c =>
         `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>` +
         (c.isNew ? ' ' + ui.newTag(c) : '') +
-        (needsCheck(c) ? ' <span class="warnmark" title="확인 필요">⚠</span>' : ''),
+        (needsCheck(c) ? ' <span class="warnmark">확인 필요</span>' : ''),
       link: (url, label) =>
         `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`,
       detailButton: c => `<button class="btn btn--small" data-act="detail" data-id="${esc(c.id)}">상세</button>`
@@ -203,28 +194,44 @@
     const groups = cfg.filters(items);
     /* 고른 필터 · 정렬 · 보기 방식은 이 브라우저에 기억해 두고 다음에 그대로 연다.
        '내 조건'을 한 번 맞춰 두면 매번 다시 고르지 않아도 된다. 지금은 없는 선택지는 버린다. */
-    const saved = store.read('ui', {}) || {};
+    let back = null;                                  // 공고를 보고 뒤로 온 경우: 떠나기 전 조건 그대로
+    try { back = history.state && history.state.ui; } catch (e) { /* 주소 기록을 못 쓰는 환경 */ }
+    const saved = back || store.read('ui', {}) || {};
     const savedPicks = g => (saved.picks && Array.isArray(saved.picks[g.id]) ? saved.picks[g.id] : [])
       .map(String).filter(key => g.options.some(o => String(o.key) === key));
+    /* 마감일도 없고 상시 접수도 아니면 지금 낼 수 있는지 알 수 없다. 따로 모아 둔다. */
+    const hasTerm = c => c.left !== null || Boolean(cfg.openEnded && cfg.openEnded(c));
+    /* 맨 위 한 줄 단추. 주소에 ?tab=week 처럼 적으면 그 단추가 눌린 채 열린다 (스토리 링크용). */
+    const quick = [{ key: 'all', label: '접수 중', test: hasTerm }].concat(cfg.quick, [
+      { key: 'new', label: '새 공고', test: c => c.isNew },
+      { key: 'star', label: '찜', test: c => starred.has(c.id) },
+      { key: 'tbd', label: '마감일 확인 필요', test: c => !hasTerm(c) }
+    ]);
+    const asked = new URLSearchParams(location.search).get('tab');
     const state = {
-      query: '',
+      query: back ? String(back.query || '') : '',
+      quick: [back && back.quick, asked, 'all'].find(k => quick.some(q => q.key === k)),
+      day: null,
       sort: cfg.sorts.some(s => s.key === saved.sort) ? saved.sort : cfg.sorts[0].key,
       view: VIEWS.includes(saved.view) ? saved.view : 'card',
       picks: Object.fromEntries(groups.map(g => [g.id, new Set(g.single ? savedPicks(g).slice(0, 1) : savedPicks(g))])),
-      starOnly: false, showClosed: false, newOnly: false,
+      showClosed: Boolean(back && back.showClosed),
       hideDone: Boolean(saved.hideDone),
       filtersOpen: false
     };
     const FLAGS = [
-      { key: 'newOnly', label: '새로 올라온' },
-      { key: 'starOnly', label: '★ 관심만' },
-      { key: 'showClosed', label: '마감 포함' },
-      { key: 'hideDone', label: '완료 숨김' }
+      { key: 'showClosed', label: '마감된 것도 보기' },
+      { key: 'hideDone', label: '지원한 것 숨기기' }
     ];
-    const remember = () => store.write('ui', {
-      sort: state.sort, view: state.view, hideDone: state.hideDone,
-      picks: Object.fromEntries(groups.map(g => [g.id, [...state.picks[g.id]]]))
-    });
+    const setHistory = (extra, url) => {
+      try { history.replaceState(Object.assign({}, history.state, extra), '', url); } catch (e) { /* 없어도 화면은 쓴다 */ }
+    };
+    const remember = () => {
+      const ui = { sort: state.sort, view: state.view, hideDone: state.hideDone,
+        picks: Object.fromEntries(groups.map(g => [g.id, [...state.picks[g.id]]])) };
+      store.write('ui', ui);
+      setHistory({ ui: Object.assign({ query: state.query, quick: state.quick, showClosed: state.showClosed }, ui) });
+    };
     const activeCount = () =>
       groups.reduce((n, g) => n + state.picks[g.id].size, 0) + FLAGS.filter(f => state[f.key]).length;
 
@@ -238,42 +245,46 @@
       const tail = index === groups.length - 1
         ? `<span class="panel__gap"></span>
            <div class="chips">${FLAGS.map(f => chip(`data-flag="${f.key}"`, f.label)).join('')}</div>
-           <button class="reset" data-act="reset">필터 초기화</button>`
+           <div class="panel__end"><button class="reset" data-act="reset">조건 지우기</button>
+             <button class="btn btn--main" id="rApply" data-act="apply"></button></div>`
         : '';
       return `<div class="panel__row"><span class="panel__label">${esc(g.label)}</span>
-        <div class="chips">${chips}</div>${tail}</div>`;
+        <div class="chips" data-role="picks">${chips}</div>${tail}</div>`;
     }).join('');
 
     root.innerHTML = `
-      <div class="fresh" id="rFresh"></div>
-      <div id="rNotice"></div>
-      <section class="kpis" id="rKpis" aria-label="요약"></section>
+      <div id="rFresh"></div>
+      <div class="quick" id="rQuick" role="group" aria-label="자주 찾는 조건">
+        ${quick.map(q => `<button class="tab" data-quick="${q.key}" aria-pressed="false">${esc(q.label)} <small></small></button>`).join('')}
+      </div>
       <section class="panel" id="rPanel" aria-label="검색과 필터">
-        <div class="panel__row panel__row--main">
-          <input class="field" id="rQuery" type="search" autocomplete="off"
+        <div class="panel__main">
+          <input class="field" id="rQuery" type="search" autocomplete="off" enterkeyhint="search"
                  aria-label="검색" placeholder="${esc(cfg.text.search)}">
-          <select class="pick" id="rSort" aria-label="정렬">
-            ${cfg.sorts.map(s => `<option value="${esc(s.key)}">${esc(s.label)}</option>`).join('')}
-          </select>
-          <div class="views" id="rViews" role="group" aria-label="보기 방식">
-            <button data-view="card" aria-pressed="true">카드</button>
-            <button data-view="table" aria-pressed="false">표</button>
-            <button data-view="calendar" aria-pressed="false">캘린더</button>
-          </div>
           <button class="filterbtn" id="rFilterBtn" data-act="filters" aria-expanded="false" aria-controls="rFilters">
-            필터 <small id="rActive"></small></button>
+            필터<small id="rActive"></small></button>
         </div>
         <div class="panel__filters" id="rFilters">${groupRows}</div>
       </section>
-      <div class="count" id="rCount" aria-live="polite"></div>
+      <div class="bar">
+        <div class="count" id="rCount" tabindex="-1"></div><p class="sr" id="rSay" role="status"></p>
+        <select class="pick" id="rSort" aria-label="정렬">
+          ${cfg.sorts.map(s => `<option value="${esc(s.key)}">${esc(s.label)}</option>`).join('')}
+        </select>
+        <div class="views" id="rViews" role="group" aria-label="보기 방식">
+          <button data-view="card" aria-pressed="true">목록</button>
+          <button data-view="calendar" aria-pressed="false">달력</button>
+          <button data-view="table" aria-pressed="false">표</button>
+        </div>
+      </div>
       <div id="rView"></div>
       <dialog class="modal" id="rModal" aria-labelledby="rModalTitle">
-        <div class="modal__head"><h2 id="rModalTitle"></h2><p id="rModalOwner"></p></div>
-        <dl class="modal__body" id="rModalBody"></dl>
+        <button class="modal__x" data-act="close" aria-label="닫기">${ICON.close}</button>
+        <div class="modal__head"><span class="due" id="rModalDue"></span><h2 id="rModalTitle" tabindex="-1" autofocus></h2><p id="rModalOwner"></p></div>
+        <div class="modal__body" id="rModalBody"></div>
         <div class="modal__foot">
-          <a class="btn btn--main" id="rModalLink" target="_blank" rel="noopener noreferrer">공식 페이지 열기</a>
-          <button class="btn" id="rModalShare" data-act="share">공유</button>
-          <button class="btn" data-act="close">닫기</button>
+          <button class="btn btn--icon" id="rModalStar" data-act="star" aria-label="찜하기"></button>
+          <a class="btn btn--main" id="rModalLink" target="_blank" rel="noopener noreferrer">공고 보러 가기</a>
         </div>
       </dialog>`;
 
@@ -282,17 +293,17 @@
 
     /* ── 필터 · 정렬 ──────────────────────────────── */
     function visible() {
-      const query = state.query.trim().toLowerCase();
+      const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+      const everywhere = words.length && state.quick === 'all';      // 검색은 마감일을 모르는 것까지 찾는다
       const list = items.filter(c => {
         if (!state.showClosed && isClosed(c)) return false;
         if (state.hideDone && applied.has(c.id)) return false;
-        if (state.starOnly && !starred.has(c.id)) return false;
-        if (state.newOnly && !c.isNew) return false;
+        if (!everywhere && !quick.find(q => q.key === state.quick).test(c)) return false;
         for (const g of groups) {                      // 묶음끼리는 AND, 묶음 안에서는 OR
           const picked = state.picks[g.id];
           if (picked.size && !g.options.some(o => picked.has(o.key) && o.test(c))) return false;
         }
-        return !query || c.haystack.includes(query);
+        return words.every(word => c.haystack.includes(word));
       });
       const sorter = cfg.sorts.find(s => s.key === state.sort) || cfg.sorts[0];
       return list.sort(sorter.compare);
@@ -305,8 +316,8 @@
         b.setAttribute('aria-pressed', String(state[b.dataset.flag])));
       root.querySelectorAll('#rViews button').forEach(b =>
         b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
-      document.querySelectorAll('[data-switch]').forEach(b =>
-        b.setAttribute('aria-pressed', String(Boolean(switches[b.dataset.switch]))));
+      root.querySelectorAll('[data-quick]').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.quick === state.quick)));
       $('rSort').value = state.sort;
       $('rPanel').classList.toggle('is-open', state.filtersOpen);
       $('rFilterBtn').setAttribute('aria-expanded', String(state.filtersOpen));
@@ -318,70 +329,73 @@
       root.querySelectorAll('.chip[data-group]').forEach(b => {
         const group = groups.find(g => g.id === b.dataset.group);
         const option = group.options.find(o => String(o.key) === b.dataset.key);
-        b.querySelector('small').textContent = pool.filter(option.test).length;
+        const n = pool.filter(option.test).length;
+        b.querySelector('small').textContent = n;
+        // 눌러도 달라지는 것이 없는 단추는 숨긴다
+        b.hidden = (!n || n === pool.length) && b.getAttribute('aria-pressed') !== 'true';
+      });
+      root.querySelectorAll('.panel__row').forEach(row => {
+        const pick = row.querySelector('[data-role="picks"]');
+        const off = [...pick.children].filter(b => !b.hidden).length < 1;
+        pick.hidden = off;
+        row.querySelector('.panel__label').hidden = off;
+      });
+      root.querySelectorAll('[data-quick]').forEach(b => {
+        const n = pool.filter(quick.find(q => q.key === b.dataset.quick).test).length;
+        b.querySelector('small').textContent = n;
+        b.hidden = !n && b.dataset.quick !== state.quick && b.dataset.quick !== 'all';
       });
     }
 
     /* ── 그리기 ───────────────────────────────────── */
     const blank = (title, body) => `<div class="blank"><b>${esc(title)}</b>${esc(body)}</div>`;
 
-    function verifyBadge(c) {
-      return needsCheck(c)
-        ? `<span class="badge badge--warn" title="공식 공고에서 확인이 필요합니다">⚠ ${esc(verifyText(c))} 확인필요</span>`
-        : '';
-    }
+    const starButton = c => {
+      const on = starred.has(c.id);
+      return `<button class="entry__star${on ? ' is-on' : ''}" data-act="star" data-id="${esc(c.id)}"
+        aria-pressed="${on}" aria-label="${esc(c.title)} 찜하기">${ICON.star}</button>`;
+    };
 
+    /* 한 줄 = 언제까지 · 무엇 · 얼마. 줄 전체가 상세를 여는 단추다. */
     function cardHTML(c) {
       const id = esc(c.id);
-      const star = starred.has(c.id);
       const done = applied.has(c.id);
       const classes = ['entry', done ? 'is-done' : '', isClosed(c) ? 'is-closed' : ''].filter(Boolean).join(' ');
+      const notes = ui.newTag(c) + cfg.badges(c, ui) + (done ? '<span class="badge">지원함</span>' : '');
       return `
-        <article class="${classes}" data-entry="${id}">
-          <button class="entry__star${star ? ' is-on' : ''}" data-act="star" data-id="${id}"
-                  aria-pressed="${star}" aria-label="관심 등록" title="관심 등록">${star ? '★' : '☆'}</button>
-          <div class="entry__top">
-            <div class="due due--${dueTone(c.left)}"><b>${esc(dueText(c))}</b><span>${cfg.dueNote(c, ui) || '&nbsp;'}</span></div>
-            <div class="entry__head">
-              <h2>${esc(c.title)}</h2>
-              <p>${ui.tierBadge(c)}${ui.newTag(c)} ${esc(cfg.owner(c))}</p>
-            </div>
+        <li class="${classes}" data-entry="${id}">
+          <div class="due due--${dueTone(c.left)}"><b>${esc(dueText(c))}</b><span>${cfg.dueNote(c, ui)}</span></div>
+          <div class="entry__main">
+            <h3><button data-act="detail" data-id="${id}">${esc(c.title)}</button></h3>
+            <p class="entry__by">${esc(cfg.byline(c))}</p>
+            <p class="entry__prize">${cfg.prizeLine(c, ui)}</p>
+            ${notes ? `<p class="badges">${notes}</p>` : ''}
           </div>
-          <div class="entry__body">
-            ${cfg.prizeBlock(c, ui)}
-            <dl class="facts">${cfg.facts(c, ui).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
-            <div class="badges">${cfg.badges(c, ui)}${verifyBadge(c)}</div>
-          </div>
-          <div class="entry__foot">
-            <a class="btn btn--main" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">공고 보기</a>
-            <button class="btn" data-act="detail" data-id="${id}">상세</button>
-            <button class="btn btn--icon${done ? ' is-on' : ''}" data-act="done" data-id="${id}"
-                    aria-pressed="${done}" aria-label="지원 완료 표시" title="지원 완료 표시">✓</button>
-          </div>
-        </article>`;
+          ${starButton(c)}
+        </li>`;
     }
 
     /* 마감 임박순일 때는 '언제까지인가'로 묶어 보여준다. 목록을 훑는 기준이 마감일이기 때문이다. */
     function dueGroup(c) {
-      if (c.left === null) return '일정 미정';
+      if (c.left === null) return cfg.undatedGroup || '마감일 확인 필요';
       if (c.left < 0) return '마감됨';
-      if (c.left <= 1) return '오늘과 내일';
-      if (c.left <= 7) return '7일 안';
-      if (c.left <= 14) return '2주 안';
-      if (c.left <= 30) return '한 달 안';
-      return '한 달 뒤';
+      if (c.left <= 1) return '오늘 · 내일 마감';
+      if (c.left <= 7) return '7일 안에 마감';
+      if (c.left <= 14) return '2주 안에 마감';
+      if (c.left <= 30) return '한 달 안에 마감';
+      return '아직 여유 있어요';
     }
-    function groupedHTML(list) {
-      const groups = new Map();
+    function listHTML(list) {
+      const sections = new Map();
       list.forEach(c => {
-        const name = dueGroup(c);
-        if (!groups.has(name)) groups.set(name, []);
-        groups.get(name).push(c);
+        const name = state.sort === 'due' ? dueGroup(c) : cfg.sorts.find(s => s.key === state.sort).label;
+        if (!sections.has(name)) sections.set(name, []);
+        sections.get(name).push(c);
       });
-      return [...groups].map(([name, rows]) => `
+      return [...sections].map(([name, rows]) => `
         <section class="group">
-          <h3 class="group__head"><span>${esc(name)}</span><small>${rows.length}건</small></h3>
-          <div class="cards">${rows.map(cardHTML).join('')}</div>
+          <h2 class="group__head">${esc(name)} <small>${rows.length}</small></h2>
+          <ul class="cards">${rows.map(cardHTML).join('')}</ul>
         </section>`).join('');
     }
 
@@ -404,7 +418,7 @@
         if (!byDay.has(key)) byDay.set(key, []);
         byDay.get(key).push(c);
       });
-      if (!byDay.size) return blank('표시할 마감일이 없습니다', '필터를 완화해 보세요.');
+      if (!byDay.size) return blank('달력에 표시할 마감일이 없어요', '조건을 줄이면 더 볼 수 있어요.');
 
       const days = [...byDay.keys()].sort();
       const thisMonth = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
@@ -437,13 +451,13 @@
             cells.push(`<span class="day${today}"><span>${d}</span><span class="day__dots"></span></span>`);
             continue;
           }
-          const dots = here.slice(0, 4).map(c => `<i style="background:var(--tier-${c.tier.toLowerCase()})"></i>`).join('');
+          const dots = here.slice(0, 3).map(() => '<i></i>').join('');
           const tip = here.map(c => cfg.calendar.tip(c, ui)).join(' / ');
           cells.push(`<button class="day day--has${today}" data-day="${iso}" title="${esc(tip)}"
             aria-label="${esc(`${m + 1}월 ${d}일 마감 ${here.length}건`)}"><span>${d}</span><span class="day__dots">${dots}</span></button>`);
         }
         return `<section class="month">
-          <h3>${y}년 ${m + 1}월 <small>· 마감 ${count}건</small></h3>
+          <h2>${y}년 ${m + 1}월 <small>마감 ${count}건</small></h2>
           <div class="month__grid">
             ${WEEKDAYS.map(w => `<span class="month__dow">${w}</span>`).join('')}${cells.join('')}
           </div></section>`;
@@ -451,102 +465,77 @@
 
       const undated = list.filter(c => !toDate(c.deadline)).length;
       return `<div class="months">${blocks}</div>
-        <div class="legend">
-          ${TIERS.map(t => `<span><i style="background:var(--tier-${t.toLowerCase()})"></i>${t}급</span>`).join('')}
-          <span>· ${cfg.calendar.note}</span>
-          ${undated ? `<span>· ${esc(cfg.calendar.undated(undated))}</span>` : ''}
-          ${cut ? `<span>· ${MAX_MONTHS}개월 이후 마감은 표에서 확인하세요.</span>` : ''}
-        </div>`;
+        <p class="legend">${esc([cfg.calendar.note, undated ? cfg.calendar.undated(undated) : '',
+          cut ? `${MAX_MONTHS}개월 뒤 마감은 목록에서 볼 수 있어요.` : ''].filter(Boolean).join(' '))}</p>`;
     }
 
+    /* 평소에는 제목 아래 한 줄로만 알리고, 갱신이 오래 멈췄을 때만 눈에 띄게 알린다. */
     function paintFresh() {
       const el = $('rFresh');
+      const lead = document.getElementById('lead');
       if (!bundle) {
-        el.className = 'fresh fresh--error';
-        el.innerHTML = `<i></i><span><b>데이터 파일을 읽지 못했습니다.</b>
-          <code>${esc(cfg.dataFile)}</code> 이 있는지 확인하거나 <code>python scripts/update.py</code> 를 실행하세요.</span>`;
+        el.innerHTML = `<div class="alert" role="alert"><b>목록을 불러오지 못했어요</b>
+          인터넷 연결을 확인하고 다시 열어 주세요. <button class="reset" data-act="reload">다시 불러오기</button></div>`;
         return;
       }
-      const made = new Date(bundle.generatedAt);
-      const sources = Object.entries(meta.bySource || {}).map(([name, n]) => `${name} ${n}`).join(' · ');
-      const warnings = Array.isArray(meta.warnings) ? meta.warnings : [];
-      let tone = '', message;
-      if (isNaN(made)) {
-        tone = ' fresh--aging';
-        message = '수집 시각이 기록되지 않았습니다.';
-      } else {
-        const age = Math.max(0, Math.floor((Date.now() - made.getTime()) / DAY_MS));
-        const stamp = `${made.getFullYear()}.${pad2(made.getMonth() + 1)}.${pad2(made.getDate())}`;
-        if (age <= 9) {
-          message = `목록은 <b>${stamp}</b> 수집분입니다 (${age}일 전). D-day는 지금 이 순간 기준으로 계산됩니다.`;
-        } else if (age <= 20) {
-          tone = ' fresh--aging';
-          message = `목록을 수집한 지 <b>${age}일</b> 지났습니다. 새로 열린 ${esc(cfg.text.noun)}이 빠져 있을 수 있습니다.`;
-        } else {
-          tone = ' fresh--stale';
-          message = `목록이 <b>${age}일</b>째 갱신되지 않았습니다. 자동 갱신이 멈췄는지 확인해 주세요.`;
-        }
-      }
-      el.className = 'fresh' + tone;
-      const stale = Array.isArray(meta.staleSources) ? meta.staleSources : [];
-      el.innerHTML = `<i></i><span>${message}</span>` +
-        (sources ? `<code class="fresh__src">${esc(sources)}</code>` : '') +
-        (stale.length ? `<code title="이 소스는 이번에 읽지 못해 직전 수집분을 보여줍니다">⚠ ${esc(stale.join(', '))} 는 예전 수집분</code>` : '') +
-        (warnings.length ? `<code title="${esc(warnings.join(' / '))}">⚠ 수집 경고 ${warnings.length}</code>` : '');
+      const made = toDate(isoOf(new Date(bundle.generatedAt)));
+      const age = made ? Math.max(0, Math.round((TODAY - made) / DAY_MS)) : null;
+      if (lead && age !== null) lead.textContent = `${age === 0 ? '오늘' : age === 1 ? '어제' : `${age}일 전`} 업데이트 · 로그인 없이 무료`;
+      el.innerHTML = age !== null && age <= 7 ? '' : `<div class="alert"><b>목록이 ${age === null ? '언제 것인지 알 수 없어요' : `${age}일 전 것이에요`}</b>
+        새로 열린 ${esc(cfg.text.noun)}가 빠져 있을 수 있어요. 마감일은 공고에서 한 번 더 확인해 주세요.</div>`;
     }
 
-    /* 열자마자 '그동안 새로 올라온 것'부터 보이게 한다. */
-    function paintNotice() {
-      const fresh = items.filter(c => c.isNew && !isClosed(c)).length;
-      if (!fresh || state.newOnly) { $('rNotice').innerHTML = ''; return; }
-      const since = sinceVisit ? `지난 방문(${shortDate(newSince)}) 이후` : `최근 ${NEW_DAYS}일 동안`;
-      $('rNotice').innerHTML = `<button class="notice" data-act="shownew">
-        <span>${esc(since)} 새로 올라온 ${esc(cfg.text.noun)} <b>${fresh}건</b></span><span class="notice__go">모아 보기</span></button>`;
+    let sayTimer = 0;
+    function say(text) {                               // 화면을 못 보는 사람에게는 고르기가 끝난 뒤 한 번만 읽어 준다
+      clearTimeout(sayTimer);
+      sayTimer = setTimeout(() => { if ($('rSay').textContent !== text) $('rSay').textContent = text; }, 500);
     }
 
     function paint() {
       const list = visible();
-      paintCounts();
-      const open = items.filter(c => !isClosed(c));
+      const was = document.activeElement;
+      const held = was && was.dataset && was.dataset.act && ($('rView').contains(was) || $('rCount').contains(was))
+        ? { act: was.dataset.act, id: was.dataset.id } : null;
+      draw(list);
+      say(`${list.length}개`);
+      if (held) {                                      // 줄을 다시 그려도 초점은 누른 자리에 둔다
+        const same = [...root.querySelectorAll('#rView [data-act], #rCount [data-act]')]
+          .find(n => n.dataset.act === held.act && n.dataset.id === held.id);
+        (same || $('rCount')).focus({ preventScroll: true });
+      }
+    }
 
-      $('rKpis').innerHTML = cfg.kpis(open, ui).map(k => `
-        <div class="kpi${k.tone ? ` kpi--${k.tone}` : ''}">
-          <div class="kpi__label">${esc(k.label)}${k.hint ? ` · ${esc(k.hint)}` : ''}</div>
-          <div class="kpi__value">${esc(k.value)}${k.unit ? `<small>${esc(k.unit)}</small>` : ''}</div>
-        </div>`).join('');
+    function draw(list) {
+      paintCounts();
+      const total = document.getElementById('total');
+      if (total && bundle) total.textContent = `${items.filter(c => !isClosed(c) && hasTerm(c)).length}개`;
 
       const active = activeCount();
+      const narrowed = active || state.query.trim() || state.quick !== 'all';
       $('rActive').textContent = active || '';
-      $('rCount').innerHTML = `<span><b>${list.length}</b>건 표시 · 전체 ${items.length}건 중</span>` +
-        (list.length ? cfg.tally(list, ui) : '') +
-        (active || state.query.trim()
-          ? ` <span class="count__active">· ${active ? `조건 ${active}개 적용 중` : '검색 중'}
-              <button class="reset" data-act="reset">초기화</button></span>`
-          : '');
-      paintNotice();
+      $('rApply').textContent = `${list.length}개 보기`;
+      root.classList.toggle('is-broken', !bundle);
+      $('rCount').innerHTML = `<b>${list.length}개</b>` +
+        (narrowed ? ` <button class="reset" data-act="reset">조건 지우기</button>` : '');
       remember();
 
       const view = $('rView');
-      if (!list.length) {
-        view.innerHTML = blank(cfg.text.empty, '필터를 초기화하거나 검색어를 지워 보세요.');
+      if (!bundle) view.innerHTML = '';
+      else if (!list.length) {
+        view.innerHTML = `<div class="blank"><b>${esc(cfg.text.empty)}</b>조건을 줄이면 더 볼 수 있어요.
+          <button class="btn" data-act="reset">전체 보기</button></div>`;
       } else if (state.view === 'table') {
         view.innerHTML = tableHTML(list);
       } else if (state.view === 'calendar') {
-        view.innerHTML = calendarHTML(list);
+        const picked = state.day ? list.filter(c => c.deadline === state.day) : [];
+        view.innerHTML = calendarHTML(list) + `<section class="group" id="rDay">${picked.length
+          ? `<h2 class="group__head">${esc(dateLabel(state.day))} 마감 <small>${picked.length}</small></h2><ul class="cards">${picked.map(cardHTML).join('')}</ul>` : ''}</section>`;
       } else {
-        view.innerHTML = state.sort === 'due' ? groupedHTML(list) : `<div class="cards">${list.map(cardHTML).join('')}</div>`;
+        view.innerHTML = listHTML(list);
       }
     }
 
     /* ── 상세 창 ──────────────────────────────────── */
-    function checkedNote(iso) {
-      const days = -daysLeft(iso);
-      if (!(days > 0)) return ' <span class="muted">(오늘 확인)</span>';
-      return days > 14
-        ? ` <span class="warnmark">(${days}일 전 · 재확인 필요)</span>`
-        : ` <span class="muted">(${days}일 전)</span>`;
-    }
-
     const eventOf = c => ({
       id: c.id, date: c.deadline, title: `[마감] ${c.title}`, url: safeUrl(c.url),
       note: cfg.summary ? cfg.summary(c, ui) : ''
@@ -559,7 +548,7 @@
     let leaving = false;      // 창을 닫으며 부른 history.back() 이 아직 끝나지 않았다
     let queued = null;        // 그 사이에 연 대회 (뒤로 가기가 끝난 뒤 주소에 적는다)
     function pushDetail(c) {
-      try { history.pushState({ detail: c.id }, '', '#c=' + encodeURIComponent(c.id)); } catch (e) { /* file:// 일부 브라우저 */ }
+      try { history.pushState(Object.assign({}, history.state, { detail: c.id }), '', '#c=' + encodeURIComponent(c.id)); } catch (e) { /* file:// 일부 브라우저 */ }
     }
 
     /* 상세 창을 열면 주소에 #c=… 를 붙인다. 그 주소를 보내면 같은 대회가 바로 열리고,
@@ -570,43 +559,50 @@
         if (leaving) queued = c; else pushDetail(c);
       }
       $('rModalTitle').textContent = c.title;
-      $('rModalOwner').innerHTML = `${ui.tierBadge(c)} ${esc(cfg.ownerLine(c))} · 중요도 ${c.score}/100`;
-
+      $('rModalOwner').textContent = cfg.ownerLine(c);
+      $('rModalDue').className = 'due due--' + dueTone(c.left);
+      $('rModalDue').innerHTML = `<b>${esc(dueText(c))}</b>`;
+      const dated = toDate(c.deadline) && !isClosed(c);
       const rows = cfg.detailRows(c, ui).filter(Boolean);
-      if (needsCheck(c)) {
-        rows.push(['⚠ 주의', `<span class="warnmark">${esc(verifyText(c).replace(/·/g, ' · '))} 정보가 확정되지 않았습니다. 공식 페이지에서 반드시 확인하세요.</span>`]);
-      }
-      if (toDate(c.checkedAt)) rows.push(['최종 확인', esc(dateLabel(c.checkedAt)) + checkedNote(c.checkedAt)]);
-      if (toDate(c.deadline) && !isClosed(c)) {
-        rows.push(['마감 알림', `<span class="acts">
-          <a class="btn btn--small" href="${esc(googleCalendarUrl(eventOf(c)))}" target="_blank" rel="noopener noreferrer">구글 캘린더에 추가</a>
-          <button class="btn btn--small" data-act="ics">캘린더 파일(.ics)</button></span>
-          <span class="hint">마감일을 내 캘린더에 넣어 두면 휴대폰이 알려줍니다. 파일은 사흘 전 · 하루 전 알림이 들어 있습니다.</span>`]);
-      }
-
-      const bar = (label, value, max, strong) => `
-        <div class="bar"><span class="bar__label">${strong ? `<b>${esc(label)}</b>` : esc(label)}</span>
-          <span class="bar__track"><span class="bar__fill" style="width:${Math.min(100, value / max * 100)}%"></span></span>
-          <span class="bar__num">${strong ? `<b>${value}</b>` : `${value}/${max}`}</span></div>`;
-      rows.push(['중요도 산정', `<div class="bars">${
-        c.parts.map(p => bar(p.label, p.value, p.max)).join('')}${bar('합계', c.score, 100, true)}</div>`]);
-
-      $('rModalBody').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('');
+      $('rModalBody').innerHTML =
+        (needsCheck(c) ? `<p class="caution">${esc(verifyText(c))} 정보가 공고에 뚜렷하지 않아요. 지원 전에 공고에서 꼭 확인하세요.</p>` : '') +
+        `<dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        <div class="acts">
+          ${dated ? `<a class="btn" href="${esc(googleCalendarUrl(eventOf(c)))}" target="_blank" rel="noopener noreferrer">구글 캘린더에 저장</a>` : ''}
+          ${dated && !IN_APP ? '<button class="btn" data-act="ics">다른 캘린더에 저장</button>' : ''}
+          <button class="btn" id="rModalShare" data-act="share">공유하기</button>
+          <button class="btn" id="rModalDone" data-act="done"></button>
+        </div>`;
       $('rModalLink').href = safeUrl(c.url);
-      $('rModalShare').textContent = '공유';
+      paintMine();
+      modal.scrollTop = 0;
       if (!modal.open) modal.showModal();
     }
 
+    /* 상세 창의 찜 · 지원 단추 */
+    function paintMine() {
+      if (!shown) return;
+      const star = $('rModalStar'), done = $('rModalDone');
+      star.dataset.id = done.dataset.id = shown.id;
+      star.innerHTML = ICON.star;
+      star.classList.toggle('is-on', starred.has(shown.id));
+      star.setAttribute('aria-pressed', String(starred.has(shown.id)));
+      done.textContent = applied.has(shown.id) ? '지원 완료 ✓' : '지원했어요';
+      done.classList.toggle('is-on', applied.has(shown.id));
+      done.setAttribute('aria-pressed', String(applied.has(shown.id)));
+    }
+
     async function share(c) {
-      const url = location.href.split('#')[0] + '#c=' + encodeURIComponent(c.id);
+      const url = location.href.split(/[?#]/)[0] + '#c=' + encodeURIComponent(c.id);
       const text = [c.title, cfg.summary ? cfg.summary(c, ui) : ''].filter(Boolean).join(' — ');
       try {
         if (navigator.share) { await navigator.share({ title: c.title, text, url }); return; }
         await navigator.clipboard.writeText(`${text}\n${url}`);
-        $('rModalShare').textContent = '복사했습니다';
+        $('rModalShare').textContent = '주소를 복사했어요';
       } catch (e) {
         if (e && e.name === 'AbortError') return;        // 공유 창을 그냥 닫았다
-        window.prompt('아래 주소를 복사하세요', url);
+        $('rModalShare').outerHTML = `<input class="field" id="rModalShare" readonly aria-label="공유 주소" value="${esc(url)}">`;
+        $('rModalShare').select();                       // 복사가 막힌 앱에서는 주소를 보여 주고 고르게 한다
       }
     }
 
@@ -616,10 +612,13 @@
     }
 
     root.addEventListener('click', event => {
-      const el = event.target.closest('[data-act], [data-group], [data-flag], [data-view], [data-day]');
+      const el = event.target.closest('[data-act], [data-quick], [data-group], [data-flag], [data-view], [data-day]');
       if (!el || !root.contains(el)) return;
 
-      if (el.dataset.group) {
+      if (el.dataset.quick) {
+        state.quick = el.dataset.quick;
+        el.scrollIntoView({ block: 'nearest', inline: 'center' });
+      } else if (el.dataset.group) {
         const group = groups.find(g => g.id === el.dataset.group);
         const picked = state.picks[group.id];
         const key = el.dataset.key;
@@ -638,11 +637,9 @@
         const sameDay = visible().filter(c => c.deadline && c.deadline.startsWith(el.dataset.day));
         if (sameDay.length === 1) { openDetail(sameDay[0]); return; }
         if (!sameDay.length) return;
-        state.view = 'card';
-        syncControls();
+        state.day = el.dataset.day;
         paint();
-        const target = [...root.querySelectorAll('[data-entry]')].find(n => n.dataset.entry === String(sameDay[0].id));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('rDay').scrollIntoView({ block: 'start' });
         return;
       } else {
         const act = el.dataset.act;
@@ -655,20 +652,16 @@
           return;
         }
         if (act === 'filters') state.filtersOpen = !state.filtersOpen;
-        if (act === 'shownew') {
-          state.newOnly = true;
-          syncControls();
-          paint();
-          $('rCount').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
+        if (act === 'reload') { location.reload(); return; }
         if (act === 'star' && item) { toggle(starred, item.id); store.write('star', [...starred]); }
         if (act === 'done' && item) { toggle(applied, item.id); store.write('done', [...applied]); }
+        if (act === 'star' || act === 'done') paintMine();
+        if (act === 'apply') { state.filtersOpen = false; syncControls(); $('rCount').focus({ preventScroll: true }); $('rPanel').scrollIntoView({ block: 'start' }); return; }
         if (act === 'reset') {
           state.query = '';
           $('rQuery').value = '';
           Object.values(state.picks).forEach(set => set.clear());
-          state.starOnly = false; state.showClosed = false; state.hideDone = false; state.newOnly = false;
+          state.quick = 'all'; state.showClosed = false; state.hideDone = false;
         }
       }
       syncControls();
@@ -682,7 +675,7 @@
       shown = null;
       try {
         if (history.state && history.state.detail) { leaving = true; history.back(); }
-        else if (detailId()) history.replaceState(null, '', location.pathname + location.search);
+        else if (detailId()) setHistory({ detail: null }, location.pathname + location.search);
       } catch (e) { leaving = false; }                // 주소를 못 바꿔도 화면은 그대로 쓴다
     });
     window.addEventListener('popstate', () => {       // 뒤로 · 앞으로 가기
@@ -701,15 +694,9 @@
     $('rSort').addEventListener('change', event => { state.sort = event.target.value; paint(); });
 
     document.addEventListener('click', event => {     // 상단 바 버튼은 #app 밖에 있다
-      const el = event.target.closest('[data-tool], [data-switch]');
+      const el = event.target.closest('[data-tool]');
       if (!el) return;
-      if (el.dataset.switch) {
-        const key = el.dataset.switch;
-        switches[key] = !switches[key];
-        store.write(key, switches[key]);
-        syncControls();
-        paint();
-      } else if (el.dataset.tool === 'theme') {
+      if (el.dataset.tool === 'theme') {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = next;
         makeStore('radar_').write('theme', next);
@@ -726,9 +713,13 @@
       saveFile(`${cfg.csv.name}_${isoOf(new Date())}.csv`, '\ufeff' + text, 'text/csv;charset=utf-8');
     }
 
-    const todayLabel = document.getElementById('todayLabel');
-    if (todayLabel) todayLabel.textContent = `${dateLabel(isoOf(TODAY))} 기준`;
+    /* 열어 둔 채 날짜가 바뀌면 D-day 가 틀려진다. 다시 볼 때 새로 읽는다. */
+    const checkDay = () => { if (!document.hidden && isoOf(new Date()) !== todayIso) location.reload(); };
+    document.addEventListener('visibilitychange', checkDay);
+    window.addEventListener('pageshow', checkDay);
 
+    $('rQuery').value = state.query;
+    $('rSort').value = state.sort;
     syncControls();
     paintFresh();
     paint();
@@ -737,5 +728,5 @@
     if (linked) openDetail(linked, false);
   }
 
-  window.Radar = { start, esc, groupByField, tierGroup };
+  window.Radar = { start, esc, groupByField };
 })();
