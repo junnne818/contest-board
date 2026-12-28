@@ -1,99 +1,20 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-27T00:58:56+00:00",
+ "generatedAt": "2026-12-28T04:28:52+00:00",
  "_meta": {
   "autoCount": 82,
-  "finalCount": 51,
+  "finalCount": 47,
   "manualCount": 0,
   "bySource": {
-   "aifactory": 2,
-   "linkareer": 40,
-   "wevity": 9
+   "linkareer": 37,
+   "wevity": 10
   },
   "warnings": [],
   "staleSources": [],
   "trackedSince": "2026-12-23"
  },
  "contests": [
-  {
-   "id": "lk-370690",
-   "title": "BAGELJAM : CAMPUS — 서울대학교 AI 게임잼",
-   "host": "베이글코드",
-   "hostType": "기타",
-   "cat": "해커톤·개발",
-   "start": "2026-12-07",
-   "deadline": "2026-12-27",
-   "prizeTotal": 11000000,
-   "topPrize": "",
-   "who": "대학생, 직장인/일반인",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "접수 2026-12-07 ~ 2026-12-27. 공모분야: 캐릭터/만화/게임. 링커리어 공고에서 수집했습니다.",
-   "url": "https://linkareer.com/activity/370690",
-   "tags": [
-    "캐릭터",
-    "만화",
-    "게임"
-   ],
-   "verify": [],
-   "views": 1115,
-   "scraps": 3,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "lk-373223",
-   "title": "[또봉이통닭] AI 굿즈 인스타그램 공모전",
-   "host": "(주)애드플래닛커뮤니케이션",
-   "hostType": "기타",
-   "cat": "AI 이미지·아트",
-   "start": "2026-12-21",
-   "deadline": "2026-12-27",
-   "prizeTotal": 100000,
-   "topPrize": "",
-   "who": "대상 제한 없음",
-   "whoType": "전국민",
-   "bonus": [
-    "실제상용화"
-   ],
-   "note": "접수 2026-12-21 ~ 2026-12-27. 공모분야: 기획/아이디어. 링커리어 공고에서 수집했습니다.",
-   "url": "https://www.instagram.com/ttobongee_official",
-   "tags": [
-    "기획",
-    "아이디어"
-   ],
-   "verify": [],
-   "views": 630,
-   "scraps": 38,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "wv-111222",
-   "title": "NEXMUSE AI Music Video Contest 2027",
-   "host": "주식회사 에이아이아트",
-   "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
-   "start": "2026-09-21",
-   "deadline": "2026-12-28",
-   "prizeTotal": null,
-   "prizeMin": 10000000,
-   "prizeMax": 30000000,
-   "prizeApprox": true,
-   "topPrize": "1등 1,000만원",
-   "who": "일반인, 대학생, 청소년",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "접수 2026-09-21 ~ 2026-12-28. 위비티 공고에서 수집했습니다.",
-   "url": "https://nexmuse.kr/",
-   "tags": [],
-   "verify": [
-    "prize"
-   ],
-   "source": "wevity",
-   "firstSeen": "2026-12-23"
-  },
   {
    "id": "lk-368502",
    "title": "한국벤처투자 '스타트업에 날개를!' 대국민 AI 영상 공모전",
@@ -107,15 +28,16 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-02 ~ 2026-12-29. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/368502",
+   "listing": "https://linkareer.com/activity/368502",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 2107,
+   "views": 2249,
    "scraps": 109,
    "source": "linkareer",
    "alsoFrom": [
@@ -138,21 +60,47 @@ window.KR_DATA = {
    "bonus": [
     "총상금 30,000달러"
    ],
-   "note": "접수 2026-12-16 ~ 2026-12-30. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/371712",
+   "listing": "https://linkareer.com/activity/371712",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 635,
+   "views": 667,
    "scraps": 28,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "wv-113051",
+   "title": "제 1회 AI 숏폼 페스타",
+   "host": "전남광주통합특별시",
+   "hostType": "지자체",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-12-21",
+   "deadline": "2026-12-30",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 200만원",
+   "who": "1~3인 이내 팀 구성",
+   "whoType": "지역·소속한정",
+   "bonus": [],
+   "note": "",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113051",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113051",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "lk-358358",
@@ -167,15 +115,16 @@ window.KR_DATA = {
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
-   "note": "접수 2026-10-20 ~ 2026-12-31. 공모분야: 과학/공학. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://docs.google.com/forms/d/e/1FAIpQLScWtz2RsHfM6Q5ehhUcYiSG-ccZP31SBEki84mZafwRE9bmlQ/viewform",
+   "listing": "https://linkareer.com/activity/358358",
    "tags": [
     "과학",
     "공학"
    ],
    "verify": [],
-   "views": 2019,
-   "scraps": 30,
+   "views": 2063,
+   "scraps": 31,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -183,36 +132,36 @@ window.KR_DATA = {
    "firstSeen": "2026-12-23"
   },
   {
-   "id": "lk-368880",
-   "title": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
-   "host": "프롬프트뱅크",
+   "id": "wv-112319",
+   "title": "2026 SCENE AI·실사 숏드라마 공모전 (내용 수정)",
+   "host": "씬(SCENE)",
    "hostType": "기타",
    "cat": "AI영상·콘텐츠",
-   "start": "2026-12-14",
+   "start": "2026-11-01",
    "deadline": "2026-12-31",
-   "prizeTotal": 300000,
-   "topPrize": "",
-   "who": "대상 제한 없음",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 300만원",
+   "who": "제한없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-14 ~ 2026-12-31. 공모분야: 예체능/패션. 링커리어 공고에서 수집했습니다.",
-   "url": "https://www.aimusictown.com/",
-   "tags": [
-    "예체능",
-    "패션"
+   "note": "",
+   "url": "https://scenedramas.com/competition",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112319",
+   "tags": [],
+   "verify": [
+    "prize"
    ],
-   "verify": [],
-   "views": 681,
-   "scraps": 18,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "source": "wevity",
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "wv-113042",
    "title": "2026 한국여성건축가협회 학생공모전 (IMAGINING NEW ARCHITECTURE + AI)",
    "host": "(사)한국여성건축가협회 (KIFA)",
    "hostType": "기타",
-   "cat": "아이디어·기획",
+   "cat": "기타",
    "start": "2026-11-02",
    "deadline": "2026-12-31",
    "prizeTotal": null,
@@ -222,8 +171,9 @@ window.KR_DATA = {
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
-   "note": "접수 2026-11-02 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://drive.google.com/drive/folders/1fRnPzJuRS0-FPrb7AEJIfRncsYx4jADT?usp=drive_link",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113042",
    "tags": [],
    "verify": [
     "prize"
@@ -236,22 +186,19 @@ window.KR_DATA = {
    "title": "CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전",
    "host": "커넥츠",
    "hostType": "기타",
-   "cat": "아이디어·기획",
+   "cat": "기타",
    "start": "2026-12-01",
    "deadline": "2026-12-31",
-   "prizeTotal": null,
-   "prizeMax": 10000000,
-   "prizeApprox": true,
+   "prizeTotal": 5000000,
    "topPrize": "1등 300만원",
    "who": "공고 확인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-01 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://tech.curieus.net/cube2027",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112696",
    "tags": [],
-   "verify": [
-    "prize"
-   ],
+   "verify": [],
    "source": "wevity",
    "firstSeen": "2026-12-23"
   },
@@ -260,7 +207,7 @@ window.KR_DATA = {
    "title": "Kstory.ai AI 동화책 만들기 공모전",
    "host": "틸론소프트",
    "hostType": "기타",
-   "cat": "아이디어·기획",
+   "cat": "기타",
    "start": "2026-12-17",
    "deadline": "2026-12-31",
    "prizeTotal": null,
@@ -268,8 +215,9 @@ window.KR_DATA = {
    "who": "제한없음, 기타",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-17 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://kstory.ai/event/challenge",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113030",
    "tags": [],
    "verify": [
     "prize"
@@ -282,7 +230,7 @@ window.KR_DATA = {
    "title": "[CPU AI 설교연구소 x 미주복음방송(KGBC)] AI와 신학 논문 공모전",
    "host": "CPU AI 설교연구소 x 미주복음방송(KGBC)",
    "hostType": "기타",
-   "cat": "아이디어·기획",
+   "cat": "기타",
    "start": "2026-09-01",
    "deadline": "2026-12-31",
    "prizeTotal": null,
@@ -292,8 +240,9 @@ window.KR_DATA = {
    "who": "기타",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-09-01 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
-   "url": "https://cpuai.org/",
+   "note": "",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111065",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111065",
    "tags": [],
    "verify": [
     "prize"
@@ -314,20 +263,18 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-11-01 ~ 2026-12-31. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
-   "url": "https://scenedramas.com/",
+   "note": "",
+   "url": "https://linkareer.com/activity/363354",
+   "listing": "https://linkareer.com/activity/363354",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 1804,
+   "views": 1844,
    "scraps": 62,
    "source": "linkareer",
-   "alsoFrom": [
-    "wevity"
-   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -343,15 +290,16 @@ window.KR_DATA = {
    "who": "청소년",
    "whoType": "청소년·어린이",
    "bonus": [],
-   "note": "접수 2026-11-24 ~ 2026-12-31. 공모분야: 기획/아이디어. 링커리어 공고에서 수집했습니다.",
-   "url": "https://www.moe.go.kr",
+   "note": "",
+   "url": "https://linkareer.com/activity/371007",
+   "listing": "https://linkareer.com/activity/371007",
    "tags": [
     "기획",
     "아이디어"
    ],
    "verify": [],
-   "views": 1470,
-   "scraps": 8,
+   "views": 1550,
+   "scraps": 9,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -368,18 +316,19 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 900000,
    "topPrize": "",
-   "who": "대학생",
-   "whoType": "대학생",
+   "who": "남서울대학교 재학생 (대학생, 대학원생, 공고일 기준)",
+   "whoType": "지역·소속한정",
    "bonus": [],
-   "note": "접수 2026-12-08 ~ 2026-12-31. 공모분야: 광고/마케팅. 링커리어 공고에서 수집했습니다.",
-   "url": "https://www.nsu.ac.kr",
+   "note": "",
+   "url": "https://linkareer.com/activity/373174",
+   "listing": "https://linkareer.com/activity/373174",
    "tags": [
     "광고",
     "마케팅"
    ],
    "verify": [],
-   "views": 363,
-   "scraps": 4,
+   "views": 463,
+   "scraps": 6,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -391,19 +340,16 @@ window.KR_DATA = {
    "cat": "AI영상·콘텐츠",
    "start": "2026-12-10",
    "deadline": "2026-12-31",
-   "prizeTotal": null,
-   "prizeMax": 10000000,
-   "prizeApprox": true,
+   "prizeTotal": 10000000,
    "topPrize": "1등 300만원",
    "who": "일반인, 대학생, 기타",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-10 ~ 2026-12-31. 위비티 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://zeus.com2us.com/events/aidea-awards",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112817",
    "tags": [],
-   "verify": [
-    "prize"
-   ],
+   "verify": [],
    "source": "wevity",
    "firstSeen": "2026-12-23"
   },
@@ -420,15 +366,16 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-13 ~ 2026-12-31. 공모분야: 기획/아이디어. AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다. 링커리어 공고에서 수집했습니다.",
+   "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요.",
    "url": "https://woholmate.com/contest",
+   "listing": "https://linkareer.com/activity/371669",
    "tags": [
     "AI 활용 가능",
     "기획",
     "아이디어"
    ],
    "verify": [],
-   "views": 399,
+   "views": 426,
    "scraps": 24,
    "source": "linkareer",
    "alsoFrom": [
@@ -446,18 +393,19 @@ window.KR_DATA = {
    "deadline": "2027-01-01",
    "prizeTotal": 1400000,
    "topPrize": "",
-   "who": "대학생, 직장인/일반인",
-   "whoType": "전국민",
+   "who": "졸업예정자 졸업생",
+   "whoType": "취업준비생",
    "bonus": [],
-   "note": "접수 2026-12-14 ~ 2027-01-01. 공모분야: 기획/아이디어. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://naver.me/GrgiTsSM",
+   "listing": "https://linkareer.com/activity/370697",
    "tags": [
     "기획",
     "아이디어"
    ],
    "verify": [],
-   "views": 3773,
-   "scraps": 83,
+   "views": 4002,
+   "scraps": 91,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -476,16 +424,17 @@ window.KR_DATA = {
    "bonus": [
     "본선팀 리빙랩 멘토링 2회"
    ],
-   "note": "접수 2026-12-08 ~ 2027-01-02. 공모분야: 기획/아이디어 과학/공학. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/370190",
+   "listing": "https://linkareer.com/activity/370190",
    "tags": [
     "기획",
     "아이디어",
     "과학"
    ],
    "verify": [],
-   "views": 4074,
-   "scraps": 168,
+   "views": 4548,
+   "scraps": 183,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -497,7 +446,7 @@ window.KR_DATA = {
    "title": "ZENprep Global AI Marketing Challenge",
    "host": "Zentryx",
    "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
+   "cat": "데이터·알고리즘",
    "start": "2026-12-04",
    "deadline": "2027-01-02",
    "prizeTotal": 2000000,
@@ -505,15 +454,16 @@ window.KR_DATA = {
    "who": "청소년, 대학생",
    "whoType": "청소년·어린이",
    "bonus": [],
-   "note": "접수 2026-12-04 ~ 2027-01-02. 공모분야: 광고/마케팅. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/369260",
+   "listing": "https://linkareer.com/activity/369260",
    "tags": [
     "광고",
     "마케팅"
    ],
    "verify": [],
-   "views": 1362,
-   "scraps": 51,
+   "views": 1399,
+   "scraps": 50,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -533,8 +483,9 @@ window.KR_DATA = {
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-22 ~ 2027-01-03. 공모분야: 기획/아이디어. 링커리어 공고에서 수집했습니다.",
-   "url": "http://www.startrun.co.kr/",
+   "note": "",
+   "url": "https://linkareer.com/activity/372944",
+   "listing": "https://linkareer.com/activity/372944",
    "tags": [
     "기획",
     "아이디어"
@@ -542,8 +493,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 2174,
-   "scraps": 39,
+   "views": 2551,
+   "scraps": 45,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -560,14 +511,15 @@ window.KR_DATA = {
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-11-25 ~ 2027-01-04. 공모분야: 해외. 링커리어 공고에서 수집했습니다.",
-   "url": "https://www.tcs-asia.org/ko/main/",
+   "note": "",
+   "url": "https://linkareer.com/activity/367252",
+   "listing": "https://linkareer.com/activity/367252",
    "tags": [
     "해외"
    ],
    "verify": [],
-   "views": 1125,
-   "scraps": 69,
+   "views": 1147,
+   "scraps": 71,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -586,16 +538,17 @@ window.KR_DATA = {
    "bonus": [
     "수상자 인터뷰,  인턴십 연계"
    ],
-   "note": "접수 2026-12-07 ~ 2027-01-05. 공모분야: 광고/마케팅 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
-   "url": "https://aikive.com/",
+   "note": "",
+   "url": "https://linkareer.com/activity/367347",
+   "listing": "https://linkareer.com/activity/367347",
    "tags": [
     "광고",
     "마케팅",
     "사진"
    ],
    "verify": [],
-   "views": 2011,
-   "scraps": 140,
+   "views": 2061,
+   "scraps": 141,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -615,8 +568,9 @@ window.KR_DATA = {
    "who": "청소년, 어린이, 기타",
    "whoType": "청소년·어린이",
    "bonus": [],
-   "note": "접수 2026-10-12 ~ 2027-01-06. 위비티 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://sotong.go.kr/front/epilogue/epilogueNewViewPage.do?menu_id=527&bbs_id=adc1f1357b9341c29b608ef08f46cc4e&pagetype=bbs",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111713",
    "tags": [],
    "verify": [
     "prize"
@@ -633,23 +587,28 @@ window.KR_DATA = {
    "start": "2026-12-11",
    "deadline": "2027-01-07",
    "prizeTotal": 32000000,
-   "topPrize": "",
+   "topPrize": "총 1,200만원",
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
     "후속 R&D 연 3억×3년"
    ],
-   "note": "접수 2026-12-11 ~ 2027-01-07. 공모분야: 과학/공학 학술. 링커리어 공고에서 수집했습니다.",
-   "url": "https://aifactory.space/ko",
+   "note": "대회 전체 기간은 2027-02-22 까지예요.",
+   "url": "https://linkareer.com/activity/371415",
+   "listing": "https://linkareer.com/activity/371415",
    "tags": [
     "과학",
     "공학",
     "학술"
    ],
    "verify": [],
-   "views": 3056,
-   "scraps": 109,
+   "views": 3472,
+   "scraps": 117,
    "source": "linkareer",
+   "alsoFrom": [
+    "aifactory",
+    "aifactory"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -665,16 +624,17 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-11-23 ~ 2027-01-07. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/366445",
+   "listing": "https://linkareer.com/activity/366445",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 1920,
-   "scraps": 106,
+   "views": 1991,
+   "scraps": 108,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -686,7 +646,7 @@ window.KR_DATA = {
    "title": "DEEPX NPU Physical AI Challenge 2027 (Make it Real)",
    "host": "과학기술정보통신부, NC AI, KTNF, 메가존, AiMX, 스카이칩스, 스마트인재개발원",
    "hostType": "정부·공공",
-   "cat": "아이디어·기획",
+   "cat": "데이터·알고리즘",
    "start": "2026-12-28",
    "deadline": "2027-01-08",
    "prizeTotal": 40000000,
@@ -694,14 +654,49 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-28 ~ 2027-01-08. 공모분야: 학술. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://challenge.deepx.ai/2027/",
+   "listing": "https://linkareer.com/activity/372277",
    "tags": [
     "학술"
    ],
    "verify": [],
-   "views": 2135,
-   "scraps": 63,
+   "views": 2333,
+   "scraps": 67,
+   "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "lk-369701",
+   "title": "한국인공지능올림피아드 (KOAI) 2027",
+   "host": "한국정보기술진흥원",
+   "hostType": "정부·공공",
+   "cat": "데이터·알고리즘",
+   "start": "2026-12-14",
+   "deadline": "2027-01-08",
+   "prizeTotal": null,
+   "topPrize": "공고 확인 필요",
+   "who": "청소년",
+   "whoType": "청소년·어린이",
+   "bonus": [
+    "해외연수",
+    "전시기회"
+   ],
+   "note": "부문이나 차수마다 마감이 달라요. 가장 빠른 날짜로 표시했어요.",
+   "url": "https://linkareer.com/activity/369701",
+   "listing": "https://linkareer.com/activity/369701",
+   "tags": [
+    "과학",
+    "공학"
+   ],
+   "verify": [
+    "prize"
+   ],
+   "views": 1438,
+   "scraps": 4,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -721,16 +716,17 @@ window.KR_DATA = {
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-09 ~ 2027-01-10. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/369646",
+   "listing": "https://linkareer.com/activity/369646",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 1223,
-   "scraps": 47,
+   "views": 1258,
+   "scraps": 49,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -750,15 +746,16 @@ window.KR_DATA = {
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
-   "note": "접수 2026-11-04 ~ 2027-01-10. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://tinyurl.com/27vls3gh",
+   "listing": "https://linkareer.com/activity/365114",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 2366,
+   "views": 2413,
    "scraps": 105,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -768,23 +765,24 @@ window.KR_DATA = {
    "title": "NEXT PRODUCT : 피지컬 AI 메이커톤",
    "host": "makeitall",
    "hostType": "기타",
-   "cat": "아이디어·기획",
+   "cat": "해커톤·개발",
    "start": "2026-12-22",
    "deadline": "2027-01-10",
    "prizeTotal": 4500000,
    "topPrize": "1등 200만원",
-   "who": "대학생",
-   "whoType": "대학생",
+   "who": "참여대학 재학생 총 40명 (성균관대학교 인문사회과학캠퍼스, 동국대학교, 서울과학기술대학교, 숙명여자대학교, 홍익대학교)",
+   "whoType": "지역·소속한정",
    "bonus": [],
-   "note": "접수 2026-12-22 ~ 2027-01-10. 공모분야: 기획/아이디어. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/373390",
+   "listing": "https://linkareer.com/activity/373390",
    "tags": [
     "기획",
     "아이디어"
    ],
    "verify": [],
-   "views": 1062,
-   "scraps": 12,
+   "views": 1543,
+   "scraps": 23,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
   },
@@ -798,11 +796,12 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": null,
    "topPrize": "1등 50만원",
-   "who": "대학생, 직장인/일반인",
-   "whoType": "전국민",
+   "who": "중원대 학생 및 괴산 지역민 (개인/팀)",
+   "whoType": "지역·소속한정",
    "bonus": [],
-   "note": "접수 2026-12-24 ~ 2027-01-10. 공모분야: 디자인/순수미술/공예. AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다. 링커리어 공고에서 수집했습니다.",
+   "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요.",
    "url": "https://www.instagram.com/p/DhT5CQ-nx1L/",
+   "listing": "https://linkareer.com/activity/373563",
    "tags": [
     "AI 활용 가능",
     "디자인",
@@ -812,35 +811,10 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 413,
-   "scraps": 14,
+   "views": 630,
+   "scraps": 21,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
-  },
-  {
-   "id": "lk-355997",
-   "title": "[청년 콘텐츠 공모전] 《인간인 줄 알았는데, AI였습니다.》",
-   "host": "루프웍스",
-   "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
-   "start": "2026-10-10",
-   "deadline": "2027-01-10",
-   "prizeTotal": 800000,
-   "topPrize": "",
-   "who": "대상 제한 없음",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "접수 2026-10-10 ~ 2027-01-10. 공모분야: 기획/아이디어. 링커리어 공고에서 수집했습니다.",
-   "url": "https://linkareer.com/activity/355997",
-   "tags": [
-    "기획",
-    "아이디어"
-   ],
-   "verify": [],
-   "views": 2504,
-   "scraps": 66,
-   "source": "linkareer",
-   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371727",
@@ -855,16 +829,17 @@ window.KR_DATA = {
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-16 ~ 2027-01-10. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/371727",
+   "listing": "https://linkareer.com/activity/371727",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 1025,
-   "scraps": 64,
+   "views": 1100,
+   "scraps": 65,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -881,21 +856,22 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 1500000,
    "topPrize": "",
-   "who": "대학생",
-   "whoType": "대학생",
+   "who": "접수할 때 재학 중인 국내 거주 대학생 (전공 무관)",
+   "whoType": "취업준비생",
    "bonus": [
     "실제상용화",
     "멜로이 오리지널 전환 제안"
    ],
-   "note": "접수 2026-12-01 ~ 2027-01-10. 공모분야: 문학/시나리오 기획/아이디어. 링커리어 공고에서 수집했습니다.",
-   "url": "https://melloy.io",
+   "note": "",
+   "url": "https://linkareer.com/activity/366078",
+   "listing": "https://linkareer.com/activity/366078",
    "tags": [
     "문학",
     "시나리오",
     "기획"
    ],
    "verify": [],
-   "views": 1379,
+   "views": 1429,
    "scraps": 53,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -905,7 +881,7 @@ window.KR_DATA = {
    "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
    "host": "꽃사자",
    "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
+   "cat": "음악",
    "start": "2026-12-10",
    "deadline": "2027-01-10",
    "prizeTotal": 1000000,
@@ -913,16 +889,17 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-10 ~ 2027-01-10. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
-   "url": "https://45000.co.kr/",
+   "note": "",
+   "url": "https://linkareer.com/activity/369449",
+   "listing": "https://linkareer.com/activity/369449",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 611,
-   "scraps": 21,
+   "views": 644,
+   "scraps": 20,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -934,7 +911,7 @@ window.KR_DATA = {
    "title": "GenRank.com 개발·영상 공모전 2027",
    "host": "주식회사 어크로스",
    "hostType": "기타",
-   "cat": "해커톤·개발",
+   "cat": "AI영상·콘텐츠",
    "start": "2026-12-18",
    "deadline": "2027-01-11",
    "prizeTotal": 10000000,
@@ -942,8 +919,9 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-18 ~ 2027-01-11. 공모분야: 캐릭터/만화/게임. AI 전용 공모전은 아니지만, AI로 만든 작품도 받는다고 공고에 적혀 있습니다. 링커리어 공고에서 수집했습니다.",
+   "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요.",
    "url": "https://linkareer.com/activity/372069",
+   "listing": "https://linkareer.com/activity/372069",
    "tags": [
     "AI 활용 가능",
     "캐릭터",
@@ -951,7 +929,7 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 913,
+   "views": 963,
    "scraps": 35,
    "source": "linkareer",
    "alsoFrom": [
@@ -974,16 +952,17 @@ window.KR_DATA = {
    "bonus": [
     "참여 리워드 2,000 크레딧"
    ],
-   "note": "접수 2026-12-21 ~ 2027-01-11. 공모분야: 기획/아이디어 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
-   "url": "https://vivid.ing",
+   "note": "",
+   "url": "https://linkareer.com/activity/372238",
+   "listing": "https://linkareer.com/activity/372238",
    "tags": [
     "기획",
     "아이디어",
     "사진"
    ],
    "verify": [],
-   "views": 590,
-   "scraps": 43,
+   "views": 690,
+   "scraps": 48,
    "source": "linkareer",
    "alsoFrom": [
     "wevity",
@@ -1007,15 +986,16 @@ window.KR_DATA = {
     "입사시 가산점",
     "인턴/정규직채용"
    ],
-   "note": "접수 2026-12-15 ~ 2027-01-11. 공모분야: 광고/마케팅. 링커리어 공고에서 수집했습니다.",
-   "url": "https://www.instagram.com/wanggeon_curry/",
+   "note": "",
+   "url": "https://linkareer.com/activity/371109",
+   "listing": "https://linkareer.com/activity/371109",
    "tags": [
     "광고",
     "마케팅"
    ],
    "verify": [],
-   "views": 1733,
-   "scraps": 89,
+   "views": 1914,
+   "scraps": 93,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1032,19 +1012,20 @@ window.KR_DATA = {
    "deadline": "2027-01-15",
    "prizeTotal": 8400000,
    "topPrize": "1등 200만 원",
-   "who": "대학생",
-   "whoType": "대학생",
+   "who": "부산 지역 대학 소속 대학생 개인 또는 팀(최대 5인)",
+   "whoType": "지역·소속한정",
    "bonus": [],
-   "note": "접수 2026-12-21 ~ 2027-01-15. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://bs-anchor.re.kr/bbs/104010/1701",
+   "listing": "https://linkareer.com/activity/372551",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 316,
-   "scraps": 22,
+   "views": 373,
+   "scraps": 24,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1064,16 +1045,17 @@ window.KR_DATA = {
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
-   "note": "접수 2026-12-14 ~ 2027-01-15. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/370781",
+   "listing": "https://linkareer.com/activity/370781",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 2086,
-   "scraps": 145,
+   "views": 2263,
+   "scraps": 155,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1093,16 +1075,17 @@ window.KR_DATA = {
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-21 ~ 2027-01-17. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://aimk.ai/contest/4",
+   "listing": "https://linkareer.com/activity/372611",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 799,
-   "scraps": 61,
+   "views": 947,
+   "scraps": 65,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1124,74 +1107,49 @@ window.KR_DATA = {
    "bonus": [
     "인턴/정규직채용"
    ],
-   "note": "접수 2026-12-17 ~ 2027-01-22. 공모분야: 과학/공학. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0",
+   "listing": "https://linkareer.com/activity/371394",
    "tags": [
     "과학",
     "공학"
    ],
    "verify": [],
-   "views": 9875,
-   "scraps": 340,
+   "views": 10672,
+   "scraps": 361,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
   {
-   "id": "wv-113091",
+   "id": "lk-373868",
    "title": "감성사운드 AI 작곡 콘테스트 (1등 200만 원+음원 발매)",
    "host": "감성사운드",
    "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
+   "cat": "음악",
    "start": "2026-12-24",
    "deadline": "2027-01-24",
-   "prizeTotal": null,
-   "prizeMax": 10000000,
-   "prizeApprox": true,
-   "topPrize": "1등 200만원",
-   "who": "제한없음",
+   "prizeTotal": 3000000,
+   "topPrize": "1등 200만 원",
+   "who": "대상 제한 없음",
    "whoType": "전국민",
-   "bonus": [],
-   "note": "접수 2026-12-24 ~ 2027-01-24. 위비티 공고에서 수집했습니다.",
-   "url": "https://gamsungsound.com/aicontest",
-   "tags": [],
-   "verify": [
-    "prize"
-   ],
-   "source": "wevity",
-   "firstSeen": "2026-12-25"
-  },
-  {
-   "id": "lk-369701",
-   "title": "한국인공지능올림피아드 (KOAI) 2027",
-   "host": "한국정보기술진흥원",
-   "hostType": "정부·공공",
-   "cat": "데이터·알고리즘",
-   "start": "2026-12-14",
-   "deadline": "2027-01-24",
-   "prizeTotal": null,
-   "topPrize": "공고 확인 필요",
-   "who": "청소년",
-   "whoType": "청소년·어린이",
    "bonus": [
-    "해외연수",
-    "전시기회"
+    "실제상용화"
    ],
-   "note": "접수 2026-12-14 ~ 2027-01-24. 공모분야: 과학/공학. 링커리어 공고에서 수집했습니다.",
-   "url": "https://linkareer.com/activity/369701",
+   "note": "",
+   "url": "https://linkareer.com/activity/373868",
+   "listing": "https://linkareer.com/activity/373868",
    "tags": [
-    "과학",
-    "공학"
+    "예체능",
+    "패션"
    ],
-   "verify": [
-    "prize"
-   ],
-   "views": 1375,
-   "scraps": 4,
+   "verify": [],
+   "views": 20,
+   "scraps": 2,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "lk-361280",
@@ -1206,16 +1164,17 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-11-30 ~ 2027-01-30. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/361280",
+   "listing": "https://linkareer.com/activity/361280",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 2614,
-   "scraps": 145,
+   "views": 2666,
+   "scraps": 147,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1237,8 +1196,9 @@ window.KR_DATA = {
    "bonus": [
     "호텔숙박권"
    ],
-   "note": "접수 2026-12-18 ~ 2027-01-31. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/372188",
+   "listing": "https://linkareer.com/activity/372188",
    "tags": [
     "사진",
     "영상",
@@ -1247,8 +1207,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1080,
-   "scraps": 78,
+   "views": 1225,
+   "scraps": 82,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1256,11 +1216,34 @@ window.KR_DATA = {
    "firstSeen": "2026-12-23"
   },
   {
+   "id": "wv-113099",
+   "title": "제1회 AI 문해력 경진대회",
+   "host": "국제AI실무자격검정원(IAPQB)",
+   "hostType": "기타",
+   "cat": "데이터·알고리즘",
+   "start": "2027-01-04",
+   "deadline": "2027-01-31",
+   "prizeTotal": null,
+   "topPrize": "공고 확인 필요",
+   "who": "일반인, 대학생",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "",
+   "url": "https://iapqb.org/challenge/?src=wevity",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113099",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-28"
+  },
+  {
    "id": "lk-371144",
    "title": "첫선 — 제1회 AI 창작·메이커 등단전",
    "host": "첫선 by 실속플러스",
    "hostType": "기타",
-   "cat": "아이디어·기획",
+   "cat": "기타",
    "start": "2026-12-14",
    "deadline": "2027-01-31",
    "prizeTotal": 200000,
@@ -1268,41 +1251,17 @@ window.KR_DATA = {
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-14 ~ 2027-01-31. 공모분야: 과학/공학. 링커리어 공고에서 수집했습니다.",
+   "note": "",
    "url": "https://linkareer.com/activity/371144",
+   "listing": "https://linkareer.com/activity/371144",
    "tags": [
     "과학",
     "공학"
    ],
    "verify": [],
-   "views": 1550,
-   "scraps": 54,
+   "views": 1714,
+   "scraps": 59,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "aif-과학기술정보통신부-track-1-ai-co-scientist-challenge-",
-   "title": "과학기술정보통신부 — [Track 1] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
-   "host": "인공지능팩토리",
-   "hostType": "기타",
-   "cat": "데이터·알고리즘",
-   "start": "2026-12-11",
-   "deadline": "2027-02-22",
-   "prizeTotal": 12000000,
-   "topPrize": "총 1,200만원",
-   "who": "공고 확인",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "대회 기간 2026-12-11 ~ 2027-02-22. 표기된 날짜는 대회 기간이며 접수 마감과 다를 수 있습니다. 인공지능팩토리 목록에서 수집했습니다.",
-   "url": "https://aifactory.space/ko/competition",
-   "tags": [
-    "알고리즘",
-    "데이터"
-   ],
-   "verify": [
-    "deadline"
-   ],
-   "source": "aifactory",
    "firstSeen": "2026-12-23"
   },
   {
@@ -1321,16 +1280,17 @@ window.KR_DATA = {
     "입사시 가산점",
     "컴투스 '하이브' 플랫폼 제공"
    ],
-   "note": "접수 2026-12-23 ~ 2027-02-25. 공모분야: 기획/아이디어 캐릭터/만화/게임. 링커리어 공고에서 수집했습니다.",
-   "url": "https://contest.com2us.com",
+   "note": "부문이나 차수마다 마감이 달라요. 가장 빠른 날짜로 표시했어요.",
+   "url": "https://linkareer.com/activity/369913",
+   "listing": "https://linkareer.com/activity/369913",
    "tags": [
     "기획",
     "아이디어",
     "캐릭터"
    ],
    "verify": [],
-   "views": 1078,
-   "scraps": 36,
+   "views": 1355,
+   "scraps": 45,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
@@ -1350,45 +1310,21 @@ window.KR_DATA = {
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-09 ~ 2027-02-28. 공모분야: 사진/영상/UCC. 링커리어 공고에서 수집했습니다.",
-   "url": "https://www.jindo.go.kr",
+   "note": "",
+   "url": "https://linkareer.com/activity/371009",
+   "listing": "https://linkareer.com/activity/371009",
    "tags": [
     "사진",
     "영상",
     "UCC"
    ],
    "verify": [],
-   "views": 534,
+   "views": 559,
    "scraps": 19,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "aif-과학기술정보통신부-track-2-ai-co-scientist-challenge-",
-   "title": "과학기술정보통신부 — [Track 2] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
-   "host": "인공지능팩토리",
-   "hostType": "기타",
-   "cat": "데이터·알고리즘",
-   "start": "2026-12-11",
-   "deadline": "2027-03-05",
-   "prizeTotal": 20000000,
-   "topPrize": "총 2,000만원",
-   "who": "공고 확인",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "대회 기간 2026-12-11 ~ 2027-03-05. 표기된 날짜는 대회 기간이며 접수 마감과 다를 수 있습니다. 인공지능팩토리 목록에서 수집했습니다.",
-   "url": "https://aifactory.space/ko/competition",
-   "tags": [
-    "알고리즘",
-    "데이터"
-   ],
-   "verify": [
-    "deadline"
-   ],
-   "source": "aifactory",
    "firstSeen": "2026-12-23"
   },
   {
@@ -1399,19 +1335,16 @@ window.KR_DATA = {
    "cat": "AI영상·콘텐츠",
    "start": "2026-12-21",
    "deadline": "2027-03-10",
-   "prizeTotal": null,
-   "prizeMax": 10000000,
-   "prizeApprox": true,
+   "prizeTotal": 2000000,
    "topPrize": "1등 100만원",
    "who": "일반인, 대학생",
    "whoType": "전국민",
    "bonus": [],
-   "note": "접수 2026-12-21 ~ 2027-03-10. 위비티 공고에서 수집했습니다.",
-   "url": "https://주택마련.com",
+   "note": "",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113085",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113085",
    "tags": [],
-   "verify": [
-    "prize"
-   ],
+   "verify": [],
    "source": "wevity",
    "firstSeen": "2026-12-25"
   }
