@@ -4,7 +4,7 @@
    내 방문을 빼려면 그 브라우저에서 주소 끝에 #not-me 를 붙여 한 번 연다. 한 번 더 열면 다시 센다. */
 (function () {
   'use strict';
-  var CODE = '';
+  var CODE = 'junkitsch';
   var HOST = 'junnne818.github.io';           // 복사본이나 내 컴퓨터에서 연 것은 세지 않는다
   var SKIP = 'radar_not_me';
 
