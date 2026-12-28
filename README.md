@@ -194,6 +194,16 @@ D-day 는 데이터에 저장하지 않습니다. 마감일만 저장하고 페�
 
 환율은 `page-global.js` 의 `KRW_PER_USD` 고정값입니다.
 
+## 방문 통계
+
+`assets/stats.js` 맨 위의 `CODE` 에 GoatCounter 코드를 적으면 켜지고, 비우면 꺼집니다. 쿠키를 쓰지 않습니다.
+방문 수, 유입 경로와 함께 `상세 보기` `공고 보기` `작업 보기` `제작 문의` `무료 자료` `캘린더 저장` `공유` 를 누른 사람 수를 셉니다(같은 사람이 잇따라 눌러도 한 번).
+브라우저 종류, 화면 크기, 접속 지역도 GoatCounter 가 집계합니다.
+
+- 인스타 프로필 링크: `?utm_source=instagram&utm_campaign=profile`, 스토리 링크: `?tab=video&utm_source=instagram&utm_campaign=story`
+- 내 방문 빼기: 쓰는 브라우저마다 주소 끝에 `#not-me` 를 붙여 한 번 엽니다. 한 번 더 열면 다시 셉니다.
+- 총합에는 단추를 누른 수도 섞입니다. 대시보드 설정의 Totals 에서 `Exclude events` 를 켜야 방문만 보입니다.
+
 ## 배포 (GitHub Pages + Actions)
 
 1. 이 폴더를 **공개(Public)** GitHub 저장소의 `main` 브랜치에 올립니다.

@@ -44,7 +44,7 @@
   <div class="hero">
     <h1>지금 낼 수 있는<br>AI 공모전 <b id="total"></b></h1>
     <p id="lead">로그인 없이 무료</p>
-    <p class="hero__by"><a href="https://www.instagram.com/junkitsch/">준키치가 모았어요 · <b>작업 보기</b></a></p>
+    <p class="hero__by"><a data-stat="작업 보기" href="https://www.instagram.com/junkitsch/">준키치가 모았어요 · <b>작업 보기</b></a></p>
   </div>
   <div id="app"><p class="loading" role="status">목록을 불러오고 있어요</p>
 <!-- 목록:시작 -->
@@ -111,8 +111,8 @@
     <h2>준키치가 만들었어요</h2>
     <p>세상에 없는 걸 AI로 진짜처럼 만들어요. 브랜드·행사 AI 영상 제작 문의는 인스타그램 DM으로 받아요.</p>
     <div class="maker__go">
-      <a class="btn btn--main" href="https://www.instagram.com/junkitsch/">인스타그램 @junkitsch</a>
-      <a class="btn" href="https://junkitsch.pages.dev/">무료 AI 영상 자료</a>
+      <a class="btn btn--main" data-stat="인스타그램 (하단)" href="https://www.instagram.com/junkitsch/">인스타그램 @junkitsch</a>
+      <a class="btn" data-stat="무료 자료" href="https://junkitsch.pages.dev/">무료 AI 영상 자료</a>
     </div>
   </section>
   <p class="foot__ask">틀린 정보를 고치거나 공고를 내려야 한다면 <a href="https://www.instagram.com/junkitsch/">인스타그램 DM</a>으로 알려 주세요.</p>
@@ -120,12 +120,14 @@
     <summary>이 목록은 어떻게 만들어지나요?</summary>
     <p>링커리어, 위비티, 인공지능팩토리에 올라온 공고를 프로그램이 자동으로 모아요. 틀린 내용이 있을 수 있으니 지원 전에 공고를 꼭 확인하세요.</p>
     <p>찜, 지원 표시, 고른 필터는 지금 쓰는 브라우저에만 저장돼요.</p>
+    <p id="statsNote" hidden>방문 수와 유입 경로, 누른 단추를 GoatCounter로 세요. 브라우저 종류, 화면 크기, 접속 지역도 함께 집계돼요. 쿠키는 쓰지 않아요.</p>
     <p><button class="reset" data-tool="csv">지금 보이는 목록을 엑셀 파일로 받기</button></p>
   </details>
 </footer>
 
+<script src="assets/stats.js?v=d133903c"></script>
 <script src="data/kr.js?v=202612280531"></script>
-<script src="assets/core.js?v=2376d9ca"></script>
+<script src="assets/core.js?v=ad2a1b2f"></script>
 <script src="assets/page-kr.js?v=61852dbd"></script>
 <!-- 화면 파일을 받지 못했으면 미리 적어 둔 목록이라도 보여준다 -->
 <script>(function (wait) { if (wait) { wait.remove(); document.documentElement.classList.remove('js'); } })(document.querySelector('#app > .loading'));</script>

@@ -374,6 +374,61 @@ function check(label, actual, expected) {
     check(`${name} — 스크립트 없이도 목록이 보임`, [await still.locator('.plain li a').count() > 5, await still.locator('.plain').isVisible()], [true, true]);
   }
   await plain.close();
+
+  /* ── 방문 통계 ── 진짜 주소인 척 파일을 내주고, 통계 서버로 가는 요청은 가로채서 본다 */
+  console.log('방문 통계');
+  const HOME = 'https://junnne818.github.io/contest-board/';
+  async function statsRun(code) {
+    const ctx = await browser.newContext({ timezoneId: 'Asia/Seoul', locale: 'ko-KR' });
+    await ctx.addInitScript(() => {
+      Object.defineProperty(navigator, 'webdriver', { get: () => false });
+      navigator.sendBeacon = u => { console.log('BEACON ' + u); return true; };
+      window.alert = () => {};
+    });
+    await ctx.route('**/*', route => {
+      const at = route.request().url().split(/[?#]/)[0];
+      if (!at.startsWith(HOME)) return route.abort();
+      const name = at.slice(HOME.length) || 'index.html';
+      let body = fs.readFileSync(path.join(site, name));
+      if (name === 'assets/stats.js') body = String(body).replace(/var CODE = '[^']*'/, `var CODE = '${code}'`);
+      const type = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml' }[name.split('.').pop()] || 'application/octet-stream';
+      return route.fulfill({ body, contentType: type + (type.startsWith('text') ? '; charset=utf-8' : '') });
+    });
+    const tabPage = await ctx.newPage();
+    const sent = [];
+    tabPage.on('console', m => { if (m.text().startsWith('BEACON ')) sent.push(new URL(m.text().slice(7))); });
+    return { ctx, page: tabPage, sent, names: () => sent.map(u => (u.searchParams.get('e') ? '* ' : '') + u.searchParams.get('p')) };
+  }
+  const off = await statsRun('');
+  await off.page.goto(HOME);
+  await off.page.click('.entry[data-entry="k2"] [data-act="detail"]');
+  check('코드가 비어 있으면 아무것도 보내지 않고 안내도 없음', [off.sent.length, await off.page.locator('#statsNote').getAttribute('hidden')], [0, '']);
+  await off.ctx.close();
+  const on = await statsRun('testcode');
+  await on.page.goto(HOME + '?tab=week&utm_source=instagram&utm_campaign=story');
+  await on.page.click('.entry[data-entry="k2"] [data-act="detail"]');
+  await on.page.evaluate(() => document.querySelectorAll('#rModal a').forEach(a => a.addEventListener('click', e => e.preventDefault())));
+  await on.page.click('#rModalLink');
+  await on.page.click('.modal__ask a');
+  check('방문과 누른 단추를 셈', on.names(), ['/contest-board/', '* 상세 보기/k2', '* 공고 보기/k2', '* 제작 문의']);
+  check('유입 이름과 보내는 곳', [on.sent[0].hostname, on.sent[0].searchParams.get('q'), await on.page.locator('#statsNote').getAttribute('hidden')],
+    ['testcode.goatcounter.com', '?tab=week&utm_source=instagram&utm_campaign=story', null]);
+  await on.page.goto('about:blank');
+  on.sent.length = 0;
+  await on.page.goto(HOME + '#c=k2');
+  await on.page.waitForSelector('#rModal[open]');
+  check('공유 주소로 열린 상세는 누른 것으로 세지 않음', on.names(), ['/contest-board/']);
+  await on.page.goto('about:blank');
+  await on.page.goto(HOME);
+  on.sent.length = 0;
+  await on.page.goto(HOME + '#not-me');            // 이미 열린 화면에서 주소만 바꿔도 된다
+  await on.page.waitForFunction(() => !location.hash);
+  await on.page.reload();
+  await on.page.goto('about:blank');
+  await on.page.goto(HOME);
+  check('내 방문 빼기', on.names(), []);
+  await on.ctx.close();
+
   const lossy = await context.newPage();
   await lossy.route('**/core.js*', route => route.abort());
   await lossy.goto(url('index.html'));

@@ -193,7 +193,7 @@
       newTag: c => (c.isNew ? '<span class="newtag">새 공고</span>' : ''),
       dueCell: c => `<span class="duecell due--${dueTone(c.left)}">${esc(dueText(c))}</span>`,
       titleLink: c =>
-        `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>` +
+        `<a data-stat="공고 보기" data-id="${esc(c.id)}" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>` +
         (c.isNew ? ' ' + ui.newTag(c) : '') +
         (needsCheck(c) ? ' <span class="warnmark">확인 필요</span>' : ''),
       link: (url, label) =>
@@ -294,7 +294,7 @@
         <div class="modal__body" id="rModalBody"></div>
         <div class="modal__foot">
           <button class="btn btn--icon" id="rModalStar" data-act="star" aria-label="찜하기"></button>
-          <a class="btn btn--main" id="rModalLink" target="_blank" rel="noopener noreferrer">공고 보러 가기</a>
+          <a class="btn btn--main" id="rModalLink" data-stat="공고 보기" target="_blank" rel="noopener noreferrer">공고 보러 가기</a>
         </div>
       </dialog>`;
 
@@ -566,6 +566,7 @@
        휴대폰의 뒤로 가기는 페이지를 떠나는 대신 창을 닫는다. */
     function openDetail(c, push = true) {
       shown = c;
+      document.dispatchEvent(new CustomEvent('radar:detail', { detail: { id: c.id, title: c.title, push } }));   // stats.js 가 센다
       if (push) {
         if (leaving) queued = c; else pushDetail(c);
       }
@@ -581,12 +582,12 @@
         (c.deadlineAlt ? `<p class="caution">모음 사이트마다 마감일이 달라요. 다른 곳에는 ${esc(dateLabel(c.deadlineAlt))}로 적혀 있으니 지원 전에 공고에서 꼭 확인하세요.</p>` : '') +
         `<dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
         <div class="acts">
-          ${dated ? `<a class="btn" href="${esc(googleCalendarUrl(eventOf(c)))}" target="_blank" rel="noopener noreferrer">구글 캘린더에 저장</a>` : ''}
-          ${dated && !IN_APP ? '<button class="btn" data-act="ics">다른 캘린더에 저장</button>' : ''}
-          <button class="btn" id="rModalShare" data-act="share">공유하기</button>
+          ${dated ? `<a class="btn" data-stat="캘린더 저장" href="${esc(googleCalendarUrl(eventOf(c)))}" target="_blank" rel="noopener noreferrer">구글 캘린더에 저장</a>` : ''}
+          ${dated && !IN_APP ? '<button class="btn" data-act="ics" data-stat="캘린더 저장">다른 캘린더에 저장</button>' : ''}
+          <button class="btn" id="rModalShare" data-act="share" data-stat="공유">공유하기</button>
           <button class="btn" id="rModalDone" data-act="done"></button>
         </div>
-        <p class="modal__ask"><a href="https://www.instagram.com/junkitsch/" target="_blank" rel="noopener">브랜드·행사 AI 영상 제작 문의</a></p>`;
+        <p class="modal__ask"><a data-stat="제작 문의" href="https://www.instagram.com/junkitsch/" target="_blank" rel="noopener">브랜드·행사 AI 영상 제작 문의</a></p>`;
       $('rModalLink').href = safeUrl(c.url);
       paintMine();
       modal.scrollTop = 0;
