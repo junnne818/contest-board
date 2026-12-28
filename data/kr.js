@@ -1,14 +1,14 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-28T04:43:15+00:00",
+ "generatedAt": "2026-12-28T05:31:22+00:00",
  "_meta": {
-  "autoCount": 49,
-  "finalCount": 49,
+  "autoCount": 86,
+  "finalCount": 51,
   "manualCount": 0,
   "bySource": {
-   "linkareer": 38,
-   "wevity": 11
+   "linkareer": 41,
+   "wevity": 10
   },
   "warnings": [],
   "staleSources": [],
@@ -53,6 +53,8 @@ window.KR_DATA = {
    "deadline": "2026-12-29",
    "prizeTotal": 5000000,
    "topPrize": "1등 100만원",
+   "prizeNote": "시상규모: 총 상금 500만원(2개 부문 총 10편, 온누리상품권 지급)",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -65,15 +67,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2250,
-   "scraps": 109,
+   "views": 2252,
+   "scraps": 108,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": "시상규모: 총 상금 500만원(2개 부문 총 10편, 온누리상품권 지급)"
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371712",
@@ -85,6 +85,12 @@ window.KR_DATA = {
    "deadline": "2026-12-30",
    "prizeTotal": 40000000,
    "topPrize": "1등 15,000달러",
+   "prizeNote": "",
+   "rights": [
+    "저작권은 디렉터에게 있고 출품 영상을 AI 학습에 쓰지 않습니다.",
+    "본선 30팀 작품은 Dobogo 독점 공개(수익 발생)라 다른 플랫폼의 본편은 그때 내려야 합니다. 60초 이내 예고편은 계속 올릴 수 있습니다.",
+    "모든 출품작은 2027년 1월 4일 Dobogo 앱 출시와 함께 공개됩니다."
+   ],
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [
@@ -99,19 +105,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 667,
-   "scraps": 28,
+   "views": 670,
+   "scraps": 27,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "저작권은 디렉터에게 있고 출품 영상을 AI 학습에 쓰지 않습니다.",
-    "본선 30팀 작품은 Dobogo 독점 공개(수익 발생)라 다른 플랫폼의 본편은 그때 내려야 합니다. 60초 이내 예고편은 계속 올릴 수 있습니다.",
-    "모든 출품작은 2027년 1월 4일 Dobogo 앱 출시와 함께 공개됩니다."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "wv-113051",
@@ -125,6 +125,8 @@ window.KR_DATA = {
    "prizeMax": 10000000,
    "prizeApprox": true,
    "topPrize": "1등 200만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "1~3인 이내 팀 구성",
    "whoType": "지역·소속한정",
    "bonus": [],
@@ -136,9 +138,7 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-28",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "lk-358358",
@@ -150,6 +150,8 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 1000000,
    "topPrize": "1등 30만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
@@ -161,15 +163,13 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 2063,
+   "views": 2065,
    "scraps": 31,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "wv-112319",
@@ -183,6 +183,12 @@ window.KR_DATA = {
    "prizeMax": 10000000,
    "prizeApprox": true,
    "topPrize": "1등 300만원",
+   "prizeNote": "",
+   "rights": [
+    "작품 저작권은 제작자에게 남으며 비독점 출품입니다. 영상 재편집·외부 광고용 발췌 등 추가 이용은 별도 동의로 진행합니다.",
+    "제작자의 작품 저작권을 존중하며 비독점을 기본으로 운영합니다.",
+    "작품 저작권은 제작자에게 남으며 유튜브 등 다른 플랫폼 활동도 병행할 수 있습니다. 상세 요강을 확인하고 공모전에 별도로 신청해 주세요."
+   ],
    "who": "제한없음",
    "whoType": "전국민",
    "bonus": [],
@@ -194,13 +200,7 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-28",
-   "rights": [
-    "작품 저작권은 제작자에게 남으며 비독점 출품입니다. 영상 재편집·외부 광고용 발췌 등 추가 이용은 별도 동의로 진행합니다.",
-    "제작자의 작품 저작권을 존중하며 비독점을 기본으로 운영합니다.",
-    "작품 저작권은 제작자에게 남으며 유튜브 등 다른 플랫폼 활동도 병행할 수 있습니다. 상세 요강을 확인하고 공모전에 별도로 신청해 주세요."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "wv-113042",
@@ -214,6 +214,8 @@ window.KR_DATA = {
    "prizeMax": 10000000,
    "prizeApprox": true,
    "topPrize": "1등 300만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
@@ -225,9 +227,7 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-25",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "wv-112696",
@@ -239,6 +239,8 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 5000000,
    "topPrize": "1등 300만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "공고 확인",
    "whoType": "전국민",
    "bonus": [],
@@ -248,9 +250,7 @@ window.KR_DATA = {
    "tags": [],
    "verify": [],
    "source": "wevity",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "wv-113030",
@@ -262,6 +262,8 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": null,
    "topPrize": "공고 확인 필요",
+   "prizeNote": "",
+   "rights": [],
    "who": "제한없음, 기타",
    "whoType": "전국민",
    "bonus": [],
@@ -273,9 +275,7 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-25",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "wv-111065",
@@ -289,6 +289,8 @@ window.KR_DATA = {
    "prizeMax": 10000000,
    "prizeApprox": true,
    "topPrize": "1등 USD 1,000",
+   "prizeNote": "",
+   "rights": [],
    "who": "기타",
    "whoType": "전국민",
    "bonus": [],
@@ -300,9 +302,7 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-363354",
@@ -314,6 +314,8 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 3000000,
    "topPrize": "1등 300만 원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -326,12 +328,10 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1846,
+   "views": 1847,
    "scraps": 62,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371007",
@@ -343,6 +343,8 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 30000000,
    "topPrize": "1등 500만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "청소년",
    "whoType": "청소년·어린이",
    "bonus": [],
@@ -354,15 +356,42 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1551,
+   "views": 1559,
    "scraps": 9,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
+   "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "lk-373896",
+   "title": "[국립경국대학교] 2027 AI 활용 융합인문 연구캠프 참가자 모집",
+   "host": "국립경국대학교",
+   "hostType": "기타",
+   "cat": "기타",
+   "start": "2026-12-28",
+   "deadline": "2026-12-31",
+   "prizeTotal": null,
+   "topPrize": "공고 확인 필요",
+   "prizeNote": "",
    "rights": [],
-   "prizeNote": ""
+   "who": "대상 제한 없음",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "",
+   "url": "https://linkareer.com/activity/373896",
+   "listing": "https://linkareer.com/activity/373896",
+   "tags": [
+    "학술"
+   ],
+   "verify": [
+    "prize"
+   ],
+   "views": 15,
+   "scraps": 1,
+   "source": "linkareer",
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "lk-373174",
@@ -374,6 +403,8 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 900000,
    "topPrize": "",
+   "prizeNote": "",
+   "rights": [],
    "who": "남서울대학교 재학생 (대학생, 대학원생, 공고일 기준)",
    "whoType": "지역·소속한정",
    "bonus": [],
@@ -385,12 +416,10 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 463,
+   "views": 471,
    "scraps": 6,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "wv-112817",
@@ -402,6 +431,8 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 10000000,
    "topPrize": "1등 300만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "일반인, 대학생, 기타",
    "whoType": "전국민",
    "bonus": [],
@@ -411,9 +442,7 @@ window.KR_DATA = {
    "tags": [],
    "verify": [],
    "source": "wevity",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371669",
@@ -425,6 +454,10 @@ window.KR_DATA = {
    "deadline": "2026-12-31",
    "prizeTotal": 750000,
    "topPrize": "1등 30만원",
+   "prizeNote": "",
+   "rights": [
+    "수상작의 공식 채널 게시와 광고 활용 범위는 수상자와 별도로 협의"
+   ],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -437,17 +470,13 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 428,
+   "views": 429,
    "scraps": 24,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "수상작의 공식 채널 게시와 광고 활용 범위는 수상자와 별도로 협의"
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-370697",
@@ -459,6 +488,8 @@ window.KR_DATA = {
    "deadline": "2027-01-01",
    "prizeTotal": 1400000,
    "topPrize": "",
+   "prizeNote": "",
+   "rights": [],
    "who": "졸업예정자 졸업생",
    "whoType": "취업준비생",
    "bonus": [],
@@ -470,12 +501,10 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 4006,
+   "views": 4026,
    "scraps": 91,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-370190",
@@ -487,6 +516,8 @@ window.KR_DATA = {
    "deadline": "2027-01-02",
    "prizeTotal": 3000000,
    "topPrize": "1등 150만 원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [
@@ -501,15 +532,13 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 4554,
+   "views": 4573,
    "scraps": 183,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-369260",
@@ -521,6 +550,8 @@ window.KR_DATA = {
    "deadline": "2027-01-02",
    "prizeTotal": 2000000,
    "topPrize": "1등 100만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "청소년, 대학생",
    "whoType": "청소년·어린이",
    "bonus": [],
@@ -532,15 +563,13 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1399,
+   "views": 1405,
    "scraps": 50,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-372944",
@@ -552,6 +581,8 @@ window.KR_DATA = {
    "deadline": "2027-01-03",
    "prizeTotal": null,
    "topPrize": "공고 확인 필요",
+   "prizeNote": "",
+   "rights": [],
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -565,12 +596,10 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 2556,
+   "views": 2572,
    "scraps": 45,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-367252",
@@ -582,6 +611,10 @@ window.KR_DATA = {
    "deadline": "2027-01-04",
    "prizeTotal": 2200000,
    "topPrize": "",
+   "prizeNote": "",
+   "rights": [
+    "TCS는 비영리적 전시 및 온·오프라인 홍보(SNS, 유튜브, 관련 행사 등) 목적으로 수상작(추첨상 포함)을 복제, 편집, 2차적 저작물 작성, 배포 및 전시할 수 있는 포괄적 이용 권한을 보유하며, 출품작은 반환하지 않습니다. 자세한 내용은 참가 신청서의 동의서를 참고해 주세요."
+   ],
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -592,14 +625,10 @@ window.KR_DATA = {
     "해외"
    ],
    "verify": [],
-   "views": 1149,
+   "views": 1151,
    "scraps": 71,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "TCS는 비영리적 전시 및 온·오프라인 홍보(SNS, 유튜브, 관련 행사 등) 목적으로 수상작(추첨상 포함)을 복제, 편집, 2차적 저작물 작성, 배포 및 전시할 수 있는 포괄적 이용 권한을 보유하며, 출품작은 반환하지 않습니다. 자세한 내용은 참가 신청서의 동의서를 참고해 주세요."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-367347",
@@ -611,6 +640,11 @@ window.KR_DATA = {
    "deadline": "2027-01-05",
    "prizeTotal": 50240000,
    "topPrize": "1등 현금 1,000만 원과 뉴테이크 크레딧 1,000만 원 상당",
+   "prizeNote": "현금 2,200만 원과 뉴테이크 크레딧·플랜 2,824만 원 상당으로 구성됩니다.",
+   "rights": [
+    "출품 후에도 참가자가 보유한 작품 권리는 참가자에게 남습니다.",
+    "종합 대상·부문상 수상작의 소개와 홍보에 필요한 이용 조건은 수상자와 별도 계약으로 정합니다."
+   ],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -625,18 +659,13 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 2061,
-   "scraps": 141,
+   "views": 2065,
+   "scraps": 142,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "출품 후에도 참가자가 보유한 작품 권리는 참가자에게 남습니다.",
-    "종합 대상·부문상 수상작의 소개와 홍보에 필요한 이용 조건은 수상자와 별도 계약으로 정합니다."
-   ],
-   "prizeNote": "현금 2,200만 원과 뉴테이크 크레딧·플랜 2,824만 원 상당으로 구성됩니다."
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "wv-111713",
@@ -648,6 +677,8 @@ window.KR_DATA = {
    "deadline": "2027-01-06",
    "prizeTotal": null,
    "topPrize": "공고 확인 필요",
+   "prizeNote": "",
+   "rights": [],
    "who": "청소년, 어린이, 기타",
    "whoType": "청소년·어린이",
    "bonus": [],
@@ -659,9 +690,7 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371415",
@@ -673,6 +702,10 @@ window.KR_DATA = {
    "deadline": "2027-01-07",
    "prizeTotal": 32000000,
    "topPrize": "총 1,200만원",
+   "prizeNote": "",
+   "rights": [
+    "제출물의 지식재산권 등 권리와 이에 따른 책임은 참가팀에 귀속"
+   ],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -687,18 +720,14 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 3475,
+   "views": 3489,
    "scraps": 117,
    "source": "linkareer",
    "alsoFrom": [
     "aifactory",
     "aifactory"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "제출물의 지식재산권 등 권리와 이에 따른 책임은 참가팀에 귀속"
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-366445",
@@ -710,6 +739,10 @@ window.KR_DATA = {
    "deadline": "2027-01-07",
    "prizeTotal": 1600000,
    "topPrize": "1등 100만원",
+   "prizeNote": "",
+   "rights": [
+    "수상작은 시상식에서 발표하고 공식 홈페이지와 SNS, 언론 보도를 통해 소개합니다."
+   ],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -722,17 +755,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1992,
+   "views": 1998,
    "scraps": 108,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "수상작은 시상식에서 발표하고 공식 홈페이지와 SNS, 언론 보도를 통해 소개합니다."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-372277",
@@ -744,6 +773,8 @@ window.KR_DATA = {
    "deadline": "2027-01-08",
    "prizeTotal": 40000000,
    "topPrize": "1등 1,000만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -754,15 +785,13 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2335,
+   "views": 2350,
    "scraps": 67,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-369701",
@@ -774,6 +803,8 @@ window.KR_DATA = {
    "deadline": "2027-01-08",
    "prizeTotal": null,
    "topPrize": "공고 확인 필요",
+   "prizeNote": "",
+   "rights": [],
    "who": "청소년",
    "whoType": "청소년·어린이",
    "bonus": [
@@ -790,15 +821,13 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1438,
+   "views": 1441,
    "scraps": 4,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-369646",
@@ -810,6 +839,10 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 4500000,
    "topPrize": "1등 200만원",
+   "prizeNote": "대상(1명) : 상금 200만원 + AIGC Studio 30만 크레딧",
+   "rights": [
+    "수상작은 공모전 및 서비스 홍보를 위한 콘텐츠로 활용될 수 있습니다."
+   ],
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -822,17 +855,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1259,
+   "views": 1262,
    "scraps": 49,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "수상작은 공모전 및 서비스 홍보를 위한 콘텐츠로 활용될 수 있습니다."
-   ],
-   "prizeNote": "대상(1명) : 상금 200만원 + AIGC Studio 30만 크레딧"
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-365114",
@@ -844,6 +873,8 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 3500000,
    "topPrize": "",
+   "prizeNote": "",
+   "rights": [],
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
@@ -856,12 +887,10 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2413,
+   "views": 2415,
    "scraps": 105,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-373390",
@@ -873,6 +902,8 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 4500000,
    "topPrize": "1등 200만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "참여대학 재학생 총 40명 (성균관대학교 인문사회과학캠퍼스, 동국대학교, 서울과학기술대학교, 숙명여자대학교, 홍익대학교)",
    "whoType": "지역·소속한정",
    "bonus": [],
@@ -884,12 +915,10 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1550,
+   "views": 1582,
    "scraps": 23,
    "source": "linkareer",
-   "firstSeen": "2026-12-25",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "lk-373563",
@@ -901,6 +930,8 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": null,
    "topPrize": "1등 50만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "중원대 학생 및 괴산 지역민 (개인/팀)",
    "whoType": "지역·소속한정",
    "bonus": [],
@@ -916,12 +947,10 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 634,
+   "views": 646,
    "scraps": 21,
    "source": "linkareer",
-   "firstSeen": "2026-12-25",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-25"
   },
   {
    "id": "lk-355997",
@@ -933,6 +962,10 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 800000,
    "topPrize": "",
+   "prizeNote": "",
+   "rights": [
+    "수상 캐릭터는 웹툰, 숏폼 드라마로 재탄생해 공식 SNS 채널에 게시될 수 있습니다"
+   ],
    "who": "만 19~29세 서울/경기 청년 누구나",
    "whoType": "지역·소속한정",
    "bonus": [],
@@ -946,14 +979,10 @@ window.KR_DATA = {
    "verify": [
     "deadline"
    ],
-   "views": 2560,
+   "views": 2567,
    "scraps": 67,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "수상 캐릭터는 웹툰, 숏폼 드라마로 재탄생해 공식 SNS 채널에 게시될 수 있습니다"
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371727",
@@ -965,6 +994,8 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 7300000,
    "topPrize": "1등 300만원",
+   "prizeNote": "총상금 최대 1,000만 원 규모 (AI 제작 크레딧 포함)",
+   "rights": [],
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -977,15 +1008,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1101,
+   "views": 1103,
    "scraps": 65,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": "총상금 최대 1,000만 원 규모 (AI 제작 크레딧 포함)"
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-366078",
@@ -997,6 +1026,13 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 1500000,
    "topPrize": "",
+   "prizeNote": "",
+   "rights": [
+    "작품의 저작권은 만든 학생에게 있습니다.",
+    "제출한 작품은 멜로이 광고·홍보에 활용될 수 있습니다.",
+    "제출한 작품은 결과 발표 후 6개월(2027. 7. 22)까지 멜로이에서만 운영합니다. 수정은 자유롭게 할 수 있습니다.",
+    "수상작은 오리지널 전환 여부와 관계없이 결과 발표 후 1년(2028. 1. 22)까지 멜로이에서만 운영합니다. 지키지 않으면 수상이 취소되고 상금이 환수됩니다."
+   ],
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [
@@ -1012,17 +1048,10 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1430,
-   "scraps": 53,
+   "views": 1433,
+   "scraps": 52,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "작품의 저작권은 만든 학생에게 있습니다.",
-    "제출한 작품은 멜로이 광고·홍보에 활용될 수 있습니다.",
-    "제출한 작품은 결과 발표 후 6개월(2027. 7. 22)까지 멜로이에서만 운영합니다. 수정은 자유롭게 할 수 있습니다.",
-    "수상작은 오리지널 전환 여부와 관계없이 결과 발표 후 1년(2028. 1. 22)까지 멜로이에서만 운영합니다. 지키지 않으면 수상이 취소되고 상금이 환수됩니다."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-369449",
@@ -1034,6 +1063,8 @@ window.KR_DATA = {
    "deadline": "2027-01-10",
    "prizeTotal": 1000000,
    "topPrize": "1등 50만원",
+   "prizeNote": "SNS 참여 추첨상 20명: 각 1만 원 상당의 모바일 상품권(기프티콘) 또는 상금",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -1046,15 +1077,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 648,
+   "views": 649,
    "scraps": 20,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": "SNS 참여 추첨상 20명: 각 1만 원 상당의 모바일 상품권(기프티콘) 또는 상금"
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-372069",
@@ -1066,6 +1095,8 @@ window.KR_DATA = {
    "deadline": "2027-01-11",
    "prizeTotal": 10000000,
    "topPrize": "1등 300만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -1079,15 +1110,13 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 963,
+   "views": 969,
    "scraps": 35,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-372238",
@@ -1099,6 +1128,8 @@ window.KR_DATA = {
    "deadline": "2027-01-11",
    "prizeTotal": 8000000,
    "topPrize": "1등 250만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -1113,16 +1144,14 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 691,
+   "views": 697,
    "scraps": 48,
    "source": "linkareer",
    "alsoFrom": [
     "wevity",
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371109",
@@ -1134,6 +1163,10 @@ window.KR_DATA = {
    "deadline": "2027-01-11",
    "prizeTotal": 2000000,
    "topPrize": "1등 100만원",
+   "prizeNote": "",
+   "rights": [
+    "저작권은 창작자에게 있습니다. 수상작과 본선작은 왕건카레 공식 SNS·광고에 1년간 비독점으로 사용되며, 매체와 편집 범위는 약관에서 안내합니다."
+   ],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -1148,17 +1181,13 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1917,
+   "views": 1927,
    "scraps": 93,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "저작권은 창작자에게 있습니다. 수상작과 본선작은 왕건카레 공식 SNS·광고에 1년간 비독점으로 사용되며, 매체와 편집 범위는 약관에서 안내합니다."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-372551",
@@ -1170,6 +1199,8 @@ window.KR_DATA = {
    "deadline": "2027-01-15",
    "prizeTotal": 8400000,
    "topPrize": "1등 200만 원",
+   "prizeNote": "시상금액 상당의 상품(상품권 등) 지급",
+   "rights": [],
    "who": "부산 지역 대학 소속 대학생 개인 또는 팀(최대 5인)",
    "whoType": "지역·소속한정",
    "bonus": [],
@@ -1182,15 +1213,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 373,
+   "views": 376,
    "scraps": 24,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": "시상금액 상당의 상품(상품권 등) 지급"
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-370781",
@@ -1202,6 +1231,10 @@ window.KR_DATA = {
    "deadline": "2027-01-15",
    "prizeTotal": 3500000,
    "topPrize": "1등 200만원",
+   "prizeNote": "",
+   "rights": [
+    "수상작은 무신사 옥외 전광판·홈페이지·공식 SNS에 공개됩니다."
+   ],
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [],
@@ -1214,17 +1247,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2263,
+   "views": 2270,
    "scraps": 155,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "수상작은 무신사 옥외 전광판·홈페이지·공식 SNS에 공개됩니다."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-372611",
@@ -1236,6 +1265,13 @@ window.KR_DATA = {
    "deadline": "2027-01-17",
    "prizeTotal": 20000000,
    "topPrize": "1등 1,000만원",
+   "prizeNote": "",
+   "rights": [
+    "후보작과 수상작은 보도, SNS, 공식 사이트, 전시와 아카이브에 활용될 수 있습니다.",
+    "출품작의 저작권은 제작자(참가자)에게 있으며, 수상작에 한해 창작물의 저작권은 기업(대성쎌틱에너시스㈜/대성히트에너시스㈜)에 일괄 양도됩니다.",
+    "수상작은 광고 소재, 공모전 홍보, 전시, 옥외 미디어 송출, 온라인 게시 등 상업적 목적으로 활용될 수 있습니다.",
+    "수상작의 수정 및 활용에 대해 동의한 것으로 간주합니다."
+   ],
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -1248,20 +1284,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 949,
+   "views": 951,
    "scraps": 65,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "후보작과 수상작은 보도, SNS, 공식 사이트, 전시와 아카이브에 활용될 수 있습니다.",
-    "출품작의 저작권은 제작자(참가자)에게 있으며, 수상작에 한해 창작물의 저작권은 기업(대성쎌틱에너시스㈜/대성히트에너시스㈜)에 일괄 양도됩니다.",
-    "수상작은 광고 소재, 공모전 홍보, 전시, 옥외 미디어 송출, 온라인 게시 등 상업적 목적으로 활용될 수 있습니다.",
-    "수상작의 수정 및 활용에 대해 동의한 것으로 간주합니다."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371394",
@@ -1273,6 +1302,8 @@ window.KR_DATA = {
    "deadline": "2027-01-22",
    "prizeTotal": 10000000,
    "topPrize": "1등 500만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대학생",
    "whoType": "대학생",
    "bonus": [
@@ -1286,12 +1317,10 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 10687,
-   "scraps": 361,
+   "views": 10739,
+   "scraps": 362,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-373868",
@@ -1303,6 +1332,12 @@ window.KR_DATA = {
    "deadline": "2027-01-24",
    "prizeTotal": 3000000,
    "topPrize": "1등 200만 원",
+   "prizeNote": "",
+   "rights": [
+    "제출한 원곡의 권리는 참가자 본인에게 있습니다.",
+    "1등 곡은 공동 작업으로 발매되며, 음원 수익과 권리 지분은 수상 후 별도로 협의합니다.",
+    "제출한 곡과 가사는 수상 여부와 관계없이 심사, 리액션, 제작기 등 감성사운드의 방송, 유튜브, SNS 콘텐츠에 편집 및 활용될 수 있습니다."
+   ],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -1316,19 +1351,42 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 23,
+   "views": 32,
    "scraps": 3,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-28",
-   "rights": [
-    "제출한 원곡의 권리는 참가자 본인에게 있습니다.",
-    "1등 곡은 공동 작업으로 발매되며, 음원 수익과 권리 지분은 수상 후 별도로 협의합니다.",
-    "제출한 곡과 가사는 수상 여부와 관계없이 심사, 리액션, 제작기 등 감성사운드의 방송, 유튜브, SNS 콘텐츠에 편집 및 활용될 수 있습니다."
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "lk-373897",
+   "title": "2027 코스노리 AI 영상 공모전",
+   "host": "코스노리",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2027-01-04",
+   "deadline": "2027-01-29",
+   "prizeTotal": 13000000,
+   "topPrize": "",
+   "prizeNote": "",
+   "rights": [],
+   "who": "대상 제한 없음",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "",
+   "url": "https://linkareer.com/activity/373897",
+   "listing": "https://linkareer.com/activity/373897",
+   "tags": [
+    "사진",
+    "영상",
+    "UCC"
    ],
-   "prizeNote": ""
+   "verify": [],
+   "views": 18,
+   "scraps": 2,
+   "source": "linkareer",
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "lk-361280",
@@ -1340,6 +1398,10 @@ window.KR_DATA = {
    "deadline": "2027-01-30",
    "prizeTotal": 4000000,
    "topPrize": "1등 200만 원",
+   "prizeNote": "",
+   "rights": [
+    "수상작의 공식 공개 및 별도 활용은 창작자의 추가 동의를 거쳐 진행합니다."
+   ],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -1352,17 +1414,13 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2667,
+   "views": 2669,
    "scraps": 147,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [
-    "수상작의 공식 공개 및 별도 활용은 창작자의 추가 동의를 거쳐 진행합니다."
-   ],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-372188",
@@ -1374,6 +1432,8 @@ window.KR_DATA = {
    "deadline": "2027-01-31",
    "prizeTotal": null,
    "topPrize": "공고 확인 필요",
+   "prizeNote": "",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -1390,15 +1450,13 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1225,
+   "views": 1226,
    "scraps": 82,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "wv-113099",
@@ -1410,6 +1468,8 @@ window.KR_DATA = {
    "deadline": "2027-01-31",
    "prizeTotal": null,
    "topPrize": "공고 확인 필요",
+   "prizeNote": "",
+   "rights": [],
    "who": "일반인, 대학생",
    "whoType": "전국민",
    "bonus": [],
@@ -1421,9 +1481,7 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-28",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-28"
   },
   {
    "id": "lk-371144",
@@ -1435,6 +1493,8 @@ window.KR_DATA = {
    "deadline": "2027-01-31",
    "prizeTotal": 200000,
    "topPrize": "1등 10만 원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
@@ -1446,12 +1506,10 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1717,
+   "views": 1723,
    "scraps": 59,
    "source": "linkareer",
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-369913",
@@ -1463,6 +1521,8 @@ window.KR_DATA = {
    "deadline": "2027-02-25",
    "prizeTotal": 40000000,
    "topPrize": "1등 2,000만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [
@@ -1478,15 +1538,13 @@ window.KR_DATA = {
     "캐릭터"
    ],
    "verify": [],
-   "views": 1357,
+   "views": 1371,
    "scraps": 45,
    "source": "linkareer",
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-371009",
@@ -1498,6 +1556,8 @@ window.KR_DATA = {
    "deadline": "2027-02-28",
    "prizeTotal": 5000000,
    "topPrize": "1등 150만원",
+   "prizeNote": "",
+   "rights": [],
    "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
@@ -1516,13 +1576,11 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23",
-   "rights": [],
-   "prizeNote": ""
+   "firstSeen": "2026-12-23"
   },
   {
-   "id": "wv-113085",
-   "title": "우분투하우스 AI 영상 공모전",
+   "id": "lk-373903",
+   "title": "우분투하우스 AI영상 공모전",
    "host": "주식회사 우분투하우스",
    "hostType": "기타",
    "cat": "AI영상·콘텐츠",
@@ -1530,20 +1588,28 @@ window.KR_DATA = {
    "deadline": "2027-03-10",
    "prizeTotal": 2000000,
    "topPrize": "1등 100만원",
-   "who": "일반인, 대학생",
+   "prizeNote": "참가상 (추첨 10명) 신세계상품권 5만원권",
+   "rights": [
+    "출품작의 저작권은 출품자에게 있으며, 수상작은 우분투하우스가 온·오프라인 홍보에 기간과 지역 제한 없이 무상으로 사용하고 편집 등 2차 저작물로 활용합니다."
+   ],
+   "who": "대상 제한 없음",
    "whoType": "전국민",
    "bonus": [],
    "note": "",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113085",
-   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113085",
-   "tags": [],
-   "verify": [],
-   "source": "wevity",
-   "firstSeen": "2026-12-25",
-   "rights": [
-    "성인이면 누구나 참가비 없이 참여할 수 있으며, 수상작은 우분투하우스 온라인과 오프라인 홍보에 활용합니다."
+   "url": "https://linkareer.com/activity/373903",
+   "listing": "https://linkareer.com/activity/373903",
+   "tags": [
+    "기획",
+    "아이디어"
    ],
-   "prizeNote": "참가상 (추첨 10명) 신세계상품권 5만원권"
+   "verify": [],
+   "views": 7,
+   "scraps": 1,
+   "source": "linkareer",
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-28"
   }
  ]
 };

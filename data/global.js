@@ -1,7 +1,7 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.GLOBAL_DATA = {
- "generatedAt": "2026-12-28T04:40:56+00:00",
+ "generatedAt": "2026-12-28T05:32:25+00:00",
  "_meta": {
   "autoCount": 90,
   "finalCount": 90,
@@ -1224,8 +1224,8 @@ window.GLOBAL_DATA = {
     "deadline"
    ],
    "source": "aifilmcontests",
-   "firstSeen": "2026-12-23",
-   "deadlineAlt": "2026-12-28"
+   "deadlineAlt": "2026-12-28",
+   "firstSeen": "2026-12-23"
   },
   {
    "id": "afc-botflix-ai-film-festival-2027",
