@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T04:43:15+00:00",
+ "updatedAt": "2026-12-28T05:22:41+00:00",
  "trackedSince": "2026-12-23",
  "sources": {
   "aifactory": {
@@ -282,7 +282,8 @@
   },
   "afc-nexmuse-ai-music-video-contest-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-28",
+   "deadlineAlt": "2026-12-28"
   },
   "afc-nyc-indie-cinema-and-ai-2027": {
    "firstSeen": "2026-12-23",
@@ -638,7 +639,8 @@
   },
   "wv-111222": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-28"
+   "lastSeen": "2026-12-28",
+   "deadlineAlt": "2027-01-31"
   },
   "wv-111713": {
    "firstSeen": "2026-12-23",

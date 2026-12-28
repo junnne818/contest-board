@@ -28,7 +28,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않는다")
     parser.add_argument("--manual-only", action="store_true", help="수집하지 않고 보정 파일만 다시 반영한다")
-    parser.add_argument("--stamp-only", action="store_true", help="css · js 주소의 캐시 버전만 다시 찍는다")
+    parser.add_argument("--stamp-only", action="store_true", help="css · js 주소의 캐시 버전과 검색용 목록만 다시 쓴다")
     parser.add_argument("--only", choices=sorted(pipeline.PAGES), help="한 페이지만 갱신한다")
     parser.add_argument("--skip", action="append", default=[], metavar="SOURCE", help="건너뛸 소스 이름")
     parser.add_argument("--force", action="store_true", help="건수가 절반 아래로 줄어도 기록한다")
@@ -42,6 +42,8 @@ def main() -> int:
     if args.stamp_only:
         for page in pipeline.PAGES.values():
             pipeline.stamp_assets(pipeline.ROOT / page.html)
+            bundle = pipeline.read_bundle(pipeline.ROOT / "data" / page.bundle) or {}
+            pipeline.write_plain(pipeline.ROOT / page.html, bundle.get("contests", []), dates.today_kst().isoformat())
         return 0
 
     today = dates.today_kst().isoformat()
@@ -84,7 +86,7 @@ def main() -> int:
             failed |= page_failed
         for twin in pipeline.PAGES.values():
             if twin is not page:
-                pipeline.cross_check(auto, pipeline.read_bundle(data / twin.bundle))
+                pipeline.cross_check(auto, pipeline.read_bundle(data / twin.bundle), state)
         written = pipeline.build(page, auto, today=today, state=state, dry_run=args.dry_run, force=args.force,
                                  failed=page_failed, tracked_since=tracked_since,
                                  all_failed=all_failed)

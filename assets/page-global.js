@@ -47,6 +47,7 @@
     undatedGroup: '상시 접수',
     openEnded: c => recurring(c),
     quick: [
+      { key: 'best', label: '무료 + 현금 상금', test: c => c.fee === 'free' && c.cash > 0 && !(c.verify || []).includes('prize') },
       { key: 'week', label: '7일 안에 마감', test: within(7) },
       { key: 'free', label: '무료 출품', test: c => c.fee === 'free' },
       { key: 'cash', label: '현금 상금 있음', test: c => c.cash > 0 },
@@ -124,7 +125,7 @@
       ['분야', esc(c.cat)],
       c.bonus && c.bonus.length ? ['추가 혜택', esc(c.bonus.join(', '))] : null,
       c.note ? ['참고', esc(c.note)] : null,
-      c.listing ? ['출처', ui.link(c.listing, '대회 소개 페이지 (영어)')] : null
+      c.listing ? ['출처', ui.link(c.listing, ui.siteName(c.listing) + '의 대회 소개 (영어)')] : null
     ],
 
     calendar: {

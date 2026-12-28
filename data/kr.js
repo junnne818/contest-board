@@ -36,7 +36,12 @@ window.KR_DATA = {
     "deadline"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "수상한 32명의 곡, 캐릭터 및 뮤직비디오는 주최 측에 귀속됩니다. 향후 마케팅, 후속 공모전, 캐릭터 또는 음원 사업 등을 통해 수익이 발생하는 경우 원작자와 협의하여 별도의 계약을 진행하고 그에 상응하는 수익을 지급할 예정입니다."
+   ],
+   "prizeNote": "",
+   "deadlineAlt": "2027-01-31"
   },
   {
    "id": "lk-368502",
@@ -66,7 +71,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": "시상규모: 총 상금 500만원(2개 부문 총 10편, 온누리상품권 지급)"
   },
   {
    "id": "lk-371712",
@@ -98,7 +105,13 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "저작권은 디렉터에게 있고 출품 영상을 AI 학습에 쓰지 않습니다.",
+    "본선 30팀 작품은 Dobogo 독점 공개(수익 발생)라 다른 플랫폼의 본편은 그때 내려야 합니다. 60초 이내 예고편은 계속 올릴 수 있습니다.",
+    "모든 출품작은 2027년 1월 4일 Dobogo 앱 출시와 함께 공개됩니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "wv-113051",
@@ -123,7 +136,9 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-28"
+   "firstSeen": "2026-12-28",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-358358",
@@ -152,7 +167,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "wv-112319",
@@ -177,7 +194,13 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-28"
+   "firstSeen": "2026-12-28",
+   "rights": [
+    "작품 저작권은 제작자에게 남으며 비독점 출품입니다. 영상 재편집·외부 광고용 발췌 등 추가 이용은 별도 동의로 진행합니다.",
+    "제작자의 작품 저작권을 존중하며 비독점을 기본으로 운영합니다.",
+    "작품 저작권은 제작자에게 남으며 유튜브 등 다른 플랫폼 활동도 병행할 수 있습니다. 상세 요강을 확인하고 공모전에 별도로 신청해 주세요."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "wv-113042",
@@ -202,7 +225,9 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-25"
+   "firstSeen": "2026-12-25",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "wv-112696",
@@ -223,7 +248,9 @@ window.KR_DATA = {
    "tags": [],
    "verify": [],
    "source": "wevity",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "wv-113030",
@@ -246,7 +273,9 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-25"
+   "firstSeen": "2026-12-25",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "wv-111065",
@@ -271,7 +300,9 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-363354",
@@ -298,7 +329,9 @@ window.KR_DATA = {
    "views": 1846,
    "scraps": 62,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-371007",
@@ -327,7 +360,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-373174",
@@ -353,7 +388,9 @@ window.KR_DATA = {
    "views": 463,
    "scraps": 6,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "wv-112817",
@@ -374,7 +411,9 @@ window.KR_DATA = {
    "tags": [],
    "verify": [],
    "source": "wevity",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-371669",
@@ -404,7 +443,11 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "수상작의 공식 채널 게시와 광고 활용 범위는 수상자와 별도로 협의"
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-370697",
@@ -430,7 +473,9 @@ window.KR_DATA = {
    "views": 4006,
    "scraps": 91,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-370190",
@@ -462,7 +507,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-369260",
@@ -491,7 +538,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-372944",
@@ -519,7 +568,9 @@ window.KR_DATA = {
    "views": 2556,
    "scraps": 45,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-367252",
@@ -544,7 +595,11 @@ window.KR_DATA = {
    "views": 1149,
    "scraps": 71,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "TCS는 비영리적 전시 및 온·오프라인 홍보(SNS, 유튜브, 관련 행사 등) 목적으로 수상작(추첨상 포함)을 복제, 편집, 2차적 저작물 작성, 배포 및 전시할 수 있는 포괄적 이용 권한을 보유하며, 출품작은 반환하지 않습니다. 자세한 내용은 참가 신청서의 동의서를 참고해 주세요."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-367347",
@@ -576,7 +631,12 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "출품 후에도 참가자가 보유한 작품 권리는 참가자에게 남습니다.",
+    "종합 대상·부문상 수상작의 소개와 홍보에 필요한 이용 조건은 수상자와 별도 계약으로 정합니다."
+   ],
+   "prizeNote": "현금 2,200만 원과 뉴테이크 크레딧·플랜 2,824만 원 상당으로 구성됩니다."
   },
   {
    "id": "wv-111713",
@@ -599,7 +659,9 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-371415",
@@ -632,7 +694,11 @@ window.KR_DATA = {
     "aifactory",
     "aifactory"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "제출물의 지식재산권 등 권리와 이에 따른 책임은 참가팀에 귀속"
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-366445",
@@ -662,7 +728,11 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "수상작은 시상식에서 발표하고 공식 홈페이지와 SNS, 언론 보도를 통해 소개합니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-372277",
@@ -690,7 +760,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-369701",
@@ -724,7 +796,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-369646",
@@ -754,7 +828,11 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "수상작은 공모전 및 서비스 홍보를 위한 콘텐츠로 활용될 수 있습니다."
+   ],
+   "prizeNote": "대상(1명) : 상금 200만원 + AIGC Studio 30만 크레딧"
   },
   {
    "id": "lk-365114",
@@ -781,7 +859,9 @@ window.KR_DATA = {
    "views": 2413,
    "scraps": 105,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-373390",
@@ -807,7 +887,9 @@ window.KR_DATA = {
    "views": 1550,
    "scraps": 23,
    "source": "linkareer",
-   "firstSeen": "2026-12-25"
+   "firstSeen": "2026-12-25",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-373563",
@@ -837,7 +919,9 @@ window.KR_DATA = {
    "views": 634,
    "scraps": 21,
    "source": "linkareer",
-   "firstSeen": "2026-12-25"
+   "firstSeen": "2026-12-25",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-355997",
@@ -865,7 +949,11 @@ window.KR_DATA = {
    "views": 2560,
    "scraps": 67,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "수상 캐릭터는 웹툰, 숏폼 드라마로 재탄생해 공식 SNS 채널에 게시될 수 있습니다"
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-371727",
@@ -895,7 +983,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": "총상금 최대 1,000만 원 규모 (AI 제작 크레딧 포함)"
   },
   {
    "id": "lk-366078",
@@ -925,7 +1015,14 @@ window.KR_DATA = {
    "views": 1430,
    "scraps": 53,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "작품의 저작권은 만든 학생에게 있습니다.",
+    "제출한 작품은 멜로이 광고·홍보에 활용될 수 있습니다.",
+    "제출한 작품은 결과 발표 후 6개월(2027. 7. 22)까지 멜로이에서만 운영합니다. 수정은 자유롭게 할 수 있습니다.",
+    "수상작은 오리지널 전환 여부와 관계없이 결과 발표 후 1년(2028. 1. 22)까지 멜로이에서만 운영합니다. 지키지 않으면 수상이 취소되고 상금이 환수됩니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-369449",
@@ -955,7 +1052,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": "SNS 참여 추첨상 20명: 각 1만 원 상당의 모바일 상품권(기프티콘) 또는 상금"
   },
   {
    "id": "lk-372069",
@@ -986,7 +1085,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-372238",
@@ -1019,7 +1120,9 @@ window.KR_DATA = {
     "wevity",
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-371109",
@@ -1051,7 +1154,11 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "저작권은 창작자에게 있습니다. 수상작과 본선작은 왕건카레 공식 SNS·광고에 1년간 비독점으로 사용되며, 매체와 편집 범위는 약관에서 안내합니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-372551",
@@ -1081,7 +1188,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": "시상금액 상당의 상품(상품권 등) 지급"
   },
   {
    "id": "lk-370781",
@@ -1111,7 +1220,11 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "수상작은 무신사 옥외 전광판·홈페이지·공식 SNS에 공개됩니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-372611",
@@ -1141,7 +1254,14 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "후보작과 수상작은 보도, SNS, 공식 사이트, 전시와 아카이브에 활용될 수 있습니다.",
+    "출품작의 저작권은 제작자(참가자)에게 있으며, 수상작에 한해 창작물의 저작권은 기업(대성쎌틱에너시스㈜/대성히트에너시스㈜)에 일괄 양도됩니다.",
+    "수상작은 광고 소재, 공모전 홍보, 전시, 옥외 미디어 송출, 온라인 게시 등 상업적 목적으로 활용될 수 있습니다.",
+    "수상작의 수정 및 활용에 대해 동의한 것으로 간주합니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-371394",
@@ -1169,7 +1289,9 @@ window.KR_DATA = {
    "views": 10687,
    "scraps": 361,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-373868",
@@ -1200,7 +1322,13 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-28"
+   "firstSeen": "2026-12-28",
+   "rights": [
+    "제출한 원곡의 권리는 참가자 본인에게 있습니다.",
+    "1등 곡은 공동 작업으로 발매되며, 음원 수익과 권리 지분은 수상 후 별도로 협의합니다.",
+    "제출한 곡과 가사는 수상 여부와 관계없이 심사, 리액션, 제작기 등 감성사운드의 방송, 유튜브, SNS 콘텐츠에 편집 및 활용될 수 있습니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-361280",
@@ -1230,7 +1358,11 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [
+    "수상작의 공식 공개 및 별도 활용은 창작자의 추가 동의를 거쳐 진행합니다."
+   ],
+   "prizeNote": ""
   },
   {
    "id": "lk-372188",
@@ -1264,7 +1396,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "wv-113099",
@@ -1287,7 +1421,9 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "wevity",
-   "firstSeen": "2026-12-28"
+   "firstSeen": "2026-12-28",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-371144",
@@ -1313,7 +1449,9 @@ window.KR_DATA = {
    "views": 1717,
    "scraps": 59,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-369913",
@@ -1346,7 +1484,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "lk-371009",
@@ -1376,7 +1516,9 @@ window.KR_DATA = {
    "alsoFrom": [
     "wevity"
    ],
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "rights": [],
+   "prizeNote": ""
   },
   {
    "id": "wv-113085",
@@ -1397,7 +1539,11 @@ window.KR_DATA = {
    "tags": [],
    "verify": [],
    "source": "wevity",
-   "firstSeen": "2026-12-25"
+   "firstSeen": "2026-12-25",
+   "rights": [
+    "성인이면 누구나 참가비 없이 참여할 수 있으며, 수상작은 우분투하우스 온라인과 오프라인 홍보에 활용합니다."
+   ],
+   "prizeNote": "참가상 (추첨 10명) 신세계상품권 5만원권"
   }
  ]
 };

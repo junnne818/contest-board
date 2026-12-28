@@ -176,9 +176,19 @@
       return 'D-' + c.left;
     }
 
+    /* 어느 모음 사이트에서 본 공고인지 이름으로 밝힌다. */
+    const SITES = { 'linkareer.com': '링커리어', 'www.wevity.com': '위비티', 'aifactory.space': '인공지능팩토리',
+      'aifilmcontests.com': 'AI Film Contests', 'devpost.com': 'Devpost' };
+    const siteName = url => {
+      try {
+        const host = new URL(url).hostname;
+        return SITES[host] || SITES[Object.keys(SITES).find(key => host.endsWith('.' + key))] || '모음 사이트';
+      } catch (e) { return '모음 사이트'; }
+    };
+
     /* 페이지 설정이 HTML 조각을 만들 때 쓰는 도구 모음 */
     const ui = {
-      esc, dateLabel, shortDate, dueText,
+      esc, dateLabel, shortDate, dueText, siteName,
       tone: c => dueTone(c.left),
       newTag: c => (c.isNew ? '<span class="newtag">새 공고</span>' : ''),
       dueCell: c => `<span class="duecell due--${dueTone(c.left)}">${esc(dueText(c))}</span>`,
@@ -361,7 +371,8 @@
       const id = esc(c.id);
       const done = applied.has(c.id);
       const classes = ['entry', done ? 'is-done' : '', isClosed(c) ? 'is-closed' : ''].filter(Boolean).join(' ');
-      const notes = ui.newTag(c) + cfg.badges(c, ui) + (done ? '<span class="badge">지원함</span>' : '');
+      const dateDoubt = needsCheck(c) && c.verify.includes('deadline') && c.left !== null;
+      const notes = ui.newTag(c) + (dateDoubt ? '<span class="badge">마감일 확인</span>' : '') + cfg.badges(c, ui) + (done ? '<span class="badge">지원함</span>' : '');
       return `
         <li class="${classes}" data-entry="${id}">
           <div class="due due--${dueTone(c.left)}"><b>${esc(dueText(c))}</b><span>${cfg.dueNote(c, ui)}</span></div>
@@ -564,15 +575,18 @@
       $('rModalDue').innerHTML = `<b>${esc(dueText(c))}</b>`;
       const dated = toDate(c.deadline) && !isClosed(c);
       const rows = cfg.detailRows(c, ui).filter(Boolean);
+      const unclear = (c.verify || []).filter(v => !(v === 'deadline' && c.deadlineAlt));
       $('rModalBody').innerHTML =
-        (needsCheck(c) ? `<p class="caution">${esc(verifyText(c))} 정보가 공고에 뚜렷하지 않아요. 지원 전에 공고에서 꼭 확인하세요.</p>` : '') +
+        (unclear.length ? `<p class="caution">${esc(verifyText({ verify: unclear }))} 정보가 공고에 뚜렷하지 않아요. 지원 전에 공고에서 꼭 확인하세요.</p>` : '') +
+        (c.deadlineAlt ? `<p class="caution">모음 사이트마다 마감일이 달라요. 다른 곳에는 ${esc(dateLabel(c.deadlineAlt))}로 적혀 있으니 지원 전에 공고에서 꼭 확인하세요.</p>` : '') +
         `<dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
         <div class="acts">
           ${dated ? `<a class="btn" href="${esc(googleCalendarUrl(eventOf(c)))}" target="_blank" rel="noopener noreferrer">구글 캘린더에 저장</a>` : ''}
           ${dated && !IN_APP ? '<button class="btn" data-act="ics">다른 캘린더에 저장</button>' : ''}
           <button class="btn" id="rModalShare" data-act="share">공유하기</button>
           <button class="btn" id="rModalDone" data-act="done"></button>
-        </div>`;
+        </div>
+        <p class="modal__ask"><a href="https://www.instagram.com/junkitsch/" target="_blank" rel="noopener">브랜드·행사 AI 영상 제작 문의</a></p>`;
       $('rModalLink').href = safeUrl(c.url);
       paintMine();
       modal.scrollTop = 0;

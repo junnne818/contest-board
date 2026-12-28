@@ -1220,9 +1220,12 @@ window.GLOBAL_DATA = {
    "url": "https://www.nexmuse.kr",
    "listing": "https://aifilmcontests.com/contests/nexmuse-ai-music-video-contest-2027",
    "tags": [],
-   "verify": [],
+   "verify": [
+    "deadline"
+   ],
    "source": "aifilmcontests",
-   "firstSeen": "2026-12-23"
+   "firstSeen": "2026-12-23",
+   "deadlineAlt": "2026-12-28"
   },
   {
    "id": "afc-botflix-ai-film-festival-2027",

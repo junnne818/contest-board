@@ -11,6 +11,7 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from html import escape
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit
 from pathlib import Path
@@ -29,7 +30,7 @@ EMPTY = (None, "", [], {})
 # 중복을 합칠 때 버려지는 쪽에서 가져오지 않는 필드. verify 가 비어 있다는 것은
 # '확인할 것이 없다'는 뜻이지 빈 칸이 아니므로, 덜 믿을 만한 쪽의 경고로 채우면 안 된다.
 PRIZE_RANGE = ("prizeMin", "prizeMax", "prizeApprox")
-KEEP_OWN = ("id", "title", "source", "verify", "alsoFrom", "checkedAt", "firstSeen")
+KEEP_OWN = ("id", "title", "source", "verify", "deadlineAlt", "alsoFrom", "checkedAt", "firstSeen")
 
 # 같은 대회가 여러 소스에 있을 때 어느 쪽을 남길지 정하는 신뢰 순위
 SOURCE_RANK = {
@@ -248,13 +249,23 @@ def dedupe(records: list[dict]) -> tuple[list[dict], int]:
     return kept, merged
 
 
-def cross_check(records: list[dict], other: dict | None) -> None:
-    """같은 대회가 국내 · 해외 목록에 다른 마감일로 있으면 '마감일 확인' 표시를 붙인다."""
+def cross_check(records: list[dict], other: dict | None, state: dict | None = None) -> None:
+    """같은 대회가 국내 · 해외 목록에 다른 마감일로 있으면 표시를 붙이고 저쪽 날짜를 적어 둔다.
+
+    한쪽이 먼저 마감되어 목록에서 빠지면 견줄 상대가 없어진다. 그 뒤에도 표시가 남도록 state 에 기억한다.
+    """
+    state = {} if state is None else state
     theirs = {normalize(r.get("title", "")): r.get("deadline") for r in (other or {}).get("contests", [])}
     for record in records:
-        date_there = theirs.get(normalize(record.get("title", "")))
-        if date_there and record.get("deadline") and date_there != record["deadline"]:
+        entry = state.get(record["id"], {})
+        there = theirs.get(normalize(record.get("title", ""))) or entry.get("deadlineAlt")
+        record.pop("deadlineAlt", None)
+        if there and record.get("deadline") and there != record["deadline"]:
             record["verify"] = sorted({*(record.get("verify") or []), "deadline"})
+            record["deadlineAlt"] = there
+            state.setdefault(record["id"], {})["deadlineAlt"] = there
+        else:
+            entry.pop("deadlineAlt", None)
 
 
 def apply_overrides(records: list[dict], overrides: dict) -> list[str]:
@@ -276,6 +287,10 @@ def apply_overrides(records: list[dict], overrides: dict) -> list[str]:
         patch = overrides[key]
         used.add(key)
         record.update(patch)
+        if "deadline" in patch:
+            record.pop("deadlineAlt", None)            # 사람이 확인한 날짜다
+        if "prizeTotal" in patch and "prizeNote" not in patch:
+            record.pop("prizeNote", None)
         if "prizeTotal" in patch and "prizeApprox" not in patch:
             record["prizeApprox"] = False              # 정확한 금액을 받았으니 구간 표시는 버린다
             record.pop("prizeMin", None)
@@ -307,7 +322,7 @@ def touch_state(state: dict, records: list[dict], today: str) -> None:
 
 def prune_state(state: dict, today: str) -> None:
     limit = (date.fromisoformat(today) - timedelta(days=STATE_KEEP_DAYS)).isoformat()
-    for key in [k for k, v in state.items() if v.get("lastSeen", v.get("firstSeen", today)) < limit]:
+    for key in [k for k, v in state.items() if v.get("lastSeen", v.get("firstSeen", "")) < limit]:
         del state[key]
 
 
@@ -423,6 +438,42 @@ def stamp_assets(path: Path) -> bool:
     return stamped != html
 
 
+PLAIN = re.compile(r"(<!-- 목록:시작 -->).*?(<!-- 목록:끝 -->)", re.S)
+
+
+def plain_list(records: list[dict], today: str) -> str:
+    """자바스크립트 없이도 읽히는 목록. 검색 로봇은 처음 받는 HTML 의 글자부터 읽는다.
+
+    D-day 는 하루만 지나도 틀리므로 실제 날짜를 적는다. 화면이 켜지면 core.js 가 이 자리를 다시 그린다.
+    """
+    rows = []
+    for record in records:
+        deadline = record.get("deadline")
+        try:
+            due = date.fromisoformat(deadline)
+        except (TypeError, ValueError):                # 없거나, 손으로 잘못 적은 날짜 — 갱신을 멈추지 않는다
+            due = None
+        if due and due.isoformat() < today:
+            continue
+        when = f"{due.year}년 {due.month}월 {due.day}일 마감" if due else "마감일은 공고에서 확인"
+        title, url = escape(record.get("title", "")), record.get("url") or ""
+        name = f'<a href="{escape(url)}" rel="noopener">{title}</a>' if re.match(r"https?://", url) else title
+        owner = escape(record.get("host") or record.get("org") or "")
+        rows.append(f"<li>{name} · " + (f"{owner} · " if owner else "") + f"{when}</li>")
+    return '<ul class="plain">\n' + "\n".join(rows) + "\n</ul>"
+
+
+def write_plain(path: Path, records: list[dict], today: str) -> bool:
+    if not path.exists():
+        return False
+    html = path.read_text(encoding="utf-8")
+    body = plain_list(records, today)
+    filled, count = PLAIN.subn(lambda m: f"{m.group(1)}\n{body}\n{m.group(2)}", html)
+    if filled != html:
+        path.write_text(filled, encoding="utf-8")
+    return bool(count)
+
+
 def save_state(path: Path, state: dict, health: dict | None = None) -> None:
     health = health or {}
     payload = {"updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -504,5 +555,7 @@ def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path =
     if not stamp_html(root / page.html, f"data/{page.bundle}", version):
         print(f"  ! {page.html} 에서 data/{page.bundle} 스크립트 태그를 찾지 못했습니다")
     stamp_assets(root / page.html)
+    if not write_plain(root / page.html, records, today):
+        print(f"  ! {page.html} 에서 검색용 목록 자리를 찾지 못했습니다")
     print(f"  → data/{page.bundle} 기록, {page.html} 캐시 버전 {version}")
     return True

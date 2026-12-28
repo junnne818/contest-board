@@ -99,6 +99,27 @@ def soup_of(html: str) -> BeautifulSoup:
     return BeautifulSoup(html, "lxml")
 
 
+_BLOCKS = ("p", "div", "li", "ul", "ol", "table", "tr", "td", "th", "section", "article", "dt", "dd",
+           "h1", "h2", "h3", "h4", "h5", "h6", "blockquote")
+
+
+def body_lines(html: str, selector: str) -> list[str]:
+    """공고 본문의 줄 목록. 한 문장 안의 굵은 글씨 같은 꾸밈 태그에서는 줄을 끊지 않는다.
+
+    본문 영역을 못 찾으면 빈 목록이다. 페이지 전체를 읽으면 남의 자기소개서 같은 글이 섞인다.
+    """
+    body = soup_of(html).select_one(selector)
+    if body is None:
+        return []
+    for tag in body.find_all("br"):
+        tag.replace_with("\n")
+    for tag in body.find_all(_BLOCKS):
+        tag.insert_before("\n")
+        tag.insert_after("\n")
+    lines = (re.sub(r"\s+", " ", line).strip() for line in body.get_text("").split("\n"))
+    return [line for line in lines if line]
+
+
 def jsonld(html: str) -> list:
     """페이지에 든 JSON-LD 블록을 전부 읽어 리스트로 돌려준다."""
     blocks: list = []

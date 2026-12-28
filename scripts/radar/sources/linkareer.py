@@ -103,6 +103,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     field = panel.get("공모분야", "").strip()
     host = candidate["host"] or "미상"
     limit = classify.eligibility(text)
+    lines = net.body_lines(html, "article#DETAIL")
     notes = (["AI로 만든 작품도 받는다고 공고에 적혀 있어요."] if welcome else []) + ([split] if split else [])
     # 활동혜택('입사 시 가산점, 전시기회')과 추가혜택(자유 서술)을 함께 부가 혜택으로 본다.
     perks = [part.strip() for part in re.split(r"[,·]", panel.get("활동혜택", "")) if part.strip()]
@@ -127,6 +128,8 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "deadline": deadline,
         "prizeTotal": prize,
         "topPrize": top_prize,
+        "prizeNote": classify.mixed_prize(lines),
+        "rights": classify.rights_quotes(lines),
         "who": limit[0] if limit else target or "공고 확인",
         "whoType": limit[1] if limit else classify.who_type(target),
         "bonus": perks,

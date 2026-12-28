@@ -428,3 +428,90 @@ def org_tier(*names: str) -> str:
     if _ORG_MAJOR.search(text) or _ORG_MAJOR_EXACT.search(text):
         return "major"
     return "mid"
+
+
+# ── 공고 문장 그대로 옮기기 ──────────────────────────────────────────
+# 권리와 시상 방식은 잘못 줄이면 뜻이 달라진다. 판단하지 않고 공고의 문장을 그대로 보여준다.
+
+_WORK = r"(?:출품작|수상작|후보작|본선작|응모작|당선작|입상작|제출물|창작물|결과물|작품|곡)"
+_OWNER = re.compile(
+    r"(?:저작권|저작재산권|소유권|지식\s*재산권?|지적\s*재산권?|이용\s*권한|사용권|권리\s*지분|" + _WORK + r")[^.]{0,80}?"
+    r"(?:에게\s*(?:남|있)|에\s*있|귀속|양도|이전|보유|소유하|소유합|갖|가집|비독점|독점|지분은[^.]*협의)")
+# 넘겨준다는 조항과 다른 곳에 못 올린다는 조항은 가장 중요하므로 아래의 제외 낱말보다 먼저 본다.
+_TRANSFER = re.compile(r"(?:저작권|저작재산권|소유권|지식\s*재산권|모든\s*권리)[^.]{0,60}?(?:귀속|양도)")
+_NOT_TRANSFER = re.compile(r"침해|도용|브랜드\s*자산|투자|신탁|적법")
+_ONLY_HERE = re.compile(_WORK + r"[^\n]{0,80}?에서만\s*(?:운영|공개|게시|서비스|연재)")
+_PROVISO = re.compile(r"(?:단|다만|그러나|하지만)[\s,]")
+_USE = re.compile(
+    r"(?:출품작|수상작|후보작|본선작|응모작|당선작|입상작|제출물|(?:제출|응모|출품|수상)한?\s*(?:작품|곡|영상|캐릭터|이미지|사진|음원|포스터|디자인|아이디어|시나리오)|일반\s*작품)[^.]{0,80}?(?:홍보|광고|SNS|전시|활용|게시|공개|상영|이용\s*조건)[^.]{0,40}?"
+    r"(?:수\s*있|됩니다|합니다|협의|정합니다|동의)")
+# 남의 권리를 침해하지 말라는 규정, 제출 방법, 주최 측이 준 자료에 관한 문장은 작품의 권리 조건이 아니다.
+_NOT_RIGHTS = re.compile(
+    r"침해|도용|위반|브랜드\s*자산|투자|신탁|저작권협회|검토|확보|책임은[^.]{0,20}에게\s*있|접수는|발표\s*[:：]|\d+일\s*홈페이지에|취소|심사\s*(?:대상에서\s*)?제외|"
+    r"해야\s*합|하여야|업로드|URL|요청|투표|공개된|공개되지\s*않은|않은\s*작품|있는\s*(?:작품|경우)|적법|자유롭게")
+_SENTENCE = re.compile(r"(?<=[가-힣]\.)\s+|\s+\|\s+")
+_BULLET = re.compile(r"^[\s\-–•·※▶■●○*]+")
+
+
+def _rights_rank(sentence: str) -> int | None:
+    """0 = 권리가 누구 것인지, 1 = 어디에 쓰이는지, None = 관계없는 문장"""
+    if _ONLY_HERE.search(sentence) or (_TRANSFER.search(sentence) and not _NOT_TRANSFER.search(sentence)):
+        return 0
+    if _NOT_RIGHTS.search(sentence):
+        return None
+    return 0 if _OWNER.search(sentence) else 1 if _USE.search(sentence) else None
+
+
+def _quote(sentences: list[str], limit: int) -> str:
+    """앞에서부터 문장 단위로 담는다. 뒤 문장이 넘치면 뺀다."""
+    text = sentences[0]
+    for sentence in sentences[1:]:
+        if len(text) + len(sentence) + 1 > limit:
+            break
+        text += " " + sentence
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def rights_quotes(lines: list[str]) -> list[str]:
+    """상을 타면 작품의 권리와 쓰임이 어떻게 되는지 적힌 문장 (최대 4개, 공고 순서대로).
+
+    유리한 문장만 보이고 단서가 빠지면 정반대로 읽힌다. 바로 뒤 문장과, 다음 줄의 '단, …' 도 함께 옮긴다.
+    """
+    lines = [_BULLET.sub("", line) for line in lines]
+    found: list[tuple[int, int, str]] = []
+    for index, line in enumerate(lines):
+        if index and _PROVISO.match(line) and found and found[-1][1] == index - 1:
+            rank, _, text = found[-1]
+            found[-1] = (rank, index, f"{text} {line}")
+            continue
+        sentences = _SENTENCE.split(line)
+        for n, sentence in enumerate(sentences):
+            rank = _rights_rank(sentence)
+            if rank is not None:
+                found.append((rank, index, _quote(sentences[n:n + 2], 240)))
+                break
+    best = sorted(sorted(found)[:4], key=lambda item: item[1])
+    return list(dict.fromkeys(text for _, _, text in best))
+
+
+_NONCASH = r"(?:상품권|기프트\s*카드|기프티콘|크레딧|이용권|구독권|플랜|숙박권|상당의\s*상품)"
+_MIXED = re.compile(
+    r"(?:총\s*상금|시상\s*(?:규모|금액|금))[^+]*?" + _NONCASH + r"[^+]{0,20}?(?:포함|지급|구성|대체)"
+    r"|현금\s*[\d,]+\s*(?:만|천만|억)?\s*원[^.]{0,30}?" + _NONCASH + r"[^.]*?구성"
+    r"|총\s*상금[^+]*?전액\s*[^)]{0,10}" + _NONCASH)
+_NOT_MIXED = re.compile(r"아님|아닙니다|않|제외|전액\s*현금")
+_WORTH = re.compile(r"총\s*(?:상금\s*)?[\d,]+\s*(?:만|천만|억)?\s*원\s*(?:상당|규모)")
+_PRIZE_ROW = re.compile(r"(?:상|\d+\s*명)[^:]{0,12}[:：)\-–]")
+_EXTRA_GIFT = re.compile(r"별도|추가로|이\s*외|원\s*외|참가상|참여상|추첨|전원|및\s*" + _NONCASH)
+
+
+def mixed_prize(lines: list[str]) -> str:
+    """총상금에 상품권 · 이용권이 섞여 있다고 적힌 문장. 총상금과 따로 주는 경품은 해당하지 않는다."""
+    lines = [line for line in lines if not _NOT_MIXED.search(line)]
+    hit = next((line for line in lines if _MIXED.search(line) and not _EXTRA_GIFT.search(line)), None)
+    if hit is None and any(_WORTH.search(line) for line in lines):
+        # '총상금 200만원 상당'이라고만 적은 공고는 시상 내역의 상품권까지 합친 금액이다.
+        hit = next((line for line in lines if re.search(_NONCASH, line) and _PRIZE_ROW.search(line)), None)
+    if hit:
+        return _quote(_SENTENCE.split(_BULLET.sub("", hit)), 160)
+    return ""

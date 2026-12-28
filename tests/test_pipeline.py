@@ -30,6 +30,60 @@ class LastDayTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in kept], ["a"])          # 마감 전에 내려간 b 는 취소된 공고일 수 있다
 
 
+class CrossCheckTests(unittest.TestCase):
+    def test_other_date_is_kept_after_the_twin_closes(self):
+        state = {"g": {"firstSeen": "2026-12-01"}}
+        other = {"contests": [rec("k", "NEXMUSE Contest", deadline="2026-12-28")]}
+        record = rec("g", "NEXMUSE Contest", deadline="2027-01-31", verify=[])
+        pipeline.cross_check([record], other, state)
+        self.assertEqual((record["deadlineAlt"], record["verify"]), ("2026-12-28", ["deadline"]))
+        later = rec("g", "NEXMUSE Contest", deadline="2027-01-31", verify=[])
+        pipeline.cross_check([later], {"contests": []}, state)      # 국내 쪽은 마감되어 빠졌다
+        self.assertEqual((later["deadlineAlt"], later["verify"]), ("2026-12-28", ["deadline"]))
+
+    def test_agreement_clears_the_mark(self):
+        state = {"g": {"deadlineAlt": "2026-12-28"}}
+        record = rec("g", "NEXMUSE Contest", deadline="2027-01-31", verify=[])
+        pipeline.cross_check([record], {"contests": [rec("k", "NEXMUSE Contest", deadline="2027-01-31")]}, state)
+        self.assertNotIn("deadlineAlt", record)
+        self.assertEqual((record["verify"], state), ([], {"g": {}}))
+
+
+class PlainListTests(unittest.TestCase):
+    def test_a_mistyped_date_does_not_stop_the_update(self):
+        for bad in ("2027.02.28", "2027-02", 20270228):
+            self.assertIn("마감일은 공고에서 확인", pipeline.plain_list([rec("a", "손으로 넣음", deadline=bad)], "2026-12-28"))
+
+    def test_other_date_is_not_copied_when_merging(self):
+        kept, _ = pipeline.dedupe([rec("lk-1", "같은 AI 영상 공모전", deadline="2027-01-31", prizeTotal=100),
+                                   rec("wv-1", "같은 AI 영상 공모전", source="wevity", deadline="2027-01-29", deadlineAlt="2027-01-31")])
+        self.assertEqual(len(kept), 1)
+        self.assertNotIn("deadlineAlt", kept[0])
+
+    def test_escapes_and_skips_closed(self):
+        html = pipeline.plain_list([
+            rec("a", 'A <b>"공모전"', host="가&나", deadline="2027-01-05", url="https://e.org/?a=1&b=2"),
+            rec("b", "끝난 것", deadline="2026-12-27", url="https://e.org"),
+            rec("c", "날짜 없음", deadline=None, url="javascript:alert(1)")], "2026-12-28")
+        self.assertIn('<li><a href="https://e.org/?a=1&amp;b=2" rel="noopener">A &lt;b&gt;&quot;공모전&quot;</a> · 가&amp;나 · 2027년 1월 5일 마감</li>', html)
+        self.assertIn("<li>날짜 없음 · 마감일은 공고에서 확인</li>", html)
+        self.assertNotIn("끝난 것", html)
+        self.assertNotIn("javascript", html)
+
+    def test_rewrites_only_between_the_marks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "p.html"
+            path.write_text("앞<!-- 목록:시작 -->옛것<!-- 목록:끝 -->뒤", encoding="utf-8")
+            for title in ("하나", r"둘 \1"):
+                self.assertTrue(pipeline.write_plain(path, [rec("a", title, deadline=None)], "2026-12-28"))
+            html = path.read_text(encoding="utf-8")
+            self.assertTrue(html.startswith("앞<!-- 목록:시작 -->") and html.endswith("<!-- 목록:끝 -->뒤"))
+            self.assertIn(r"둘 \1", html)
+            self.assertNotIn("하나", html)
+            path.write_text("표시 없음", encoding="utf-8")
+            self.assertFalse(pipeline.write_plain(path, [], "2026-12-28"))
+
+
 class MergeTests(unittest.TestCase):
     def test_block_by_id_and_by_title(self):
         auto = [rec("a", "첫 번째 공모전"), rec("b", "[2026] 둘째 공모전!"), rec("c", "셋째")]

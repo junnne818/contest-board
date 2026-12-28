@@ -38,9 +38,10 @@ const KR = [
   kr('k1', '오늘 마감 AI 영상 공모전', day(0), { hostType: '정부·공공', host: '가상부', cat: 'AI영상·콘텐츠',
     prizeTotal: 60000000, topPrize: '대상 2,000만원', bonus: ['입상자 채용 연계'], tags: ['영상', '채용연계'], checkedAt: day(-20) }),
   kr('k2', '사흘 뒤 마감 해커톤', day(3), { hostType: '대기업', host: '가상전자', cat: '해커톤·개발',
-    prizeTotal: 12000000, whoType: '대학생', who: '대학생', firstSeen: day(-2), views: 1234, scraps: 56 }),
+    prizeTotal: 12000000, prizeNote: '현금과 <b>크레딧</b>으로 구성', rights: ['저작권은 창작자에게 <i>있습니다</i>.'], whoType: '대학생', who: '대학생', firstSeen: day(-2), views: 1234, scraps: 56 }),
   kr('k3', '열흘 뒤 마감 <img src=x onerror="window.__xss=1"> 공모전', day(10), { prizeTotal: 3000000 }),
-  kr('k4', '같은 날 마감 A', day(40), { prizeMin: 10000000, prizeMax: 30000000, prizeApprox: true, verify: ['prize'] }),
+  kr('k4', '같은 날 마감 A', day(40), { prizeMin: 10000000, prizeMax: 30000000, prizeApprox: true, verify: ['deadline', 'prize'], deadlineAlt: day(50),
+    listing: 'https://linkareer.com/activity/1' }),
   kr('k5', '같은 날 마감 B', day(40), { cat: 'AI 이미지·아트', firstSeen: day(-10), views: 98765 }),
   kr('k6', '일정 미정 공모전', null, { verify: ['deadline', 'prize'] }),
   kr('k7', '이미 끝난 공모전', day(-2), { prizeTotal: 90000000 })
@@ -133,6 +134,10 @@ function check(label, actual, expected) {
   check('수집 내부 사정은 방문자에게 보이지 않음', await page.locator('#rFresh').innerText(), '');
   check('새로 올라온 대회 — 최근 7일', [await count('.entry .newtag'), await text('[data-quick="new"] small')], [1, '1']);
   await shot('kr-card');
+
+  check('섞인 상금 · 마감일 확인 표시', [await page.locator('.entry[data-entry="k2"] .badges').innerText(), await page.locator('.entry[data-entry="k4"] .badges').innerText(),
+    await count('.entry[data-entry="k3"] .badges')], ['새 공고\n전액 현금 아님', '마감일 확인', 0]);
+  check('검색용 목록은 화면에 남지 않음', await count('.plain'), 0);
 
   await tab('new');
   check('새 공고만 모아 보기', [await titles(), await page.getAttribute('[data-quick="new"]', 'aria-pressed')], [['사흘 뒤 마감 해커톤'], 'true']);
@@ -233,6 +238,7 @@ function check(label, actual, expected) {
   await page.click(`.day[data-day="${day(3)}"]`);
   check('하루 한 건이면 상세 창', [await page.locator('#rModal').evaluate(d => d.open), await text('#rModalTitle')], [true, '사흘 뒤 마감 해커톤']);
   check('상세 창을 열면 맨 위부터 · 초점은 제목', [await page.locator('#rModal').evaluate(d => d.scrollTop), await page.evaluate(() => document.activeElement.id)], [0, 'rModalTitle']);
+  check('공고 문장을 글자 그대로 옮김', [/현금과 <b>크레딧<\/b>으로 구성/.test(await text('#rModalBody')), /저작권은 창작자에게 <i>있습니다<\/i>\./.test(await text('#rModalBody'))], [true, true]);
   check('조회수 표시', /조회 1,234 · 스크랩 56/.test(await text('#rModalBody')), true);
   await page.click('#rModal [data-act="close"]');
   await page.click(`.day[data-day="${day(40)}"]`);
@@ -262,6 +268,7 @@ function check(label, actual, expected) {
   check('Esc 로 닫기', await page.locator('#rModal').evaluate(d => d.open), false);
   await page.click('.entry[data-entry="k4"] [data-act="detail"]');
   check('구간 상금 · 확인 필요 안내', [/1,000만원~3,000만원/.test(await text('#rModalBody')), /공고에 뚜렷하지 않아요/.test(await text('#rModalBody'))], [true, true]);
+  check('다른 마감일과 출처 이름', [/^상금 정보가 공고에 뚜렷하지 않아요[\s\S]*다른 곳에는 .+로 적혀 있으니/.test(await text('#rModalBody')), await page.locator('#rModalBody dd a').innerText()], [true, '링커리어에 올라온 공고']);
   check('닫고 바로 다른 대회를 열어도 그 대회가 남음', [await text('#rModalTitle'), await page.waitForFunction(() => location.hash === '#c=k4').then(() => true)], ['같은 날 마감 A', true]);
   await page.mouse.click(5, 300);
   check('바깥을 눌러 닫기', await page.locator('#rModal').evaluate(d => d.open), false);
@@ -301,6 +308,9 @@ function check(label, actual, expected) {
   check('기록을 시작한 날 본 대회는 새 대회가 아님', await page.locator('.entry:has(.newtag) h3').allInnerTexts(), ['Credit Challenge']);
   check('원화 함께 표시', await text('.entry[data-entry="g1"] .entry__prize'), '$100,000 약 1.4억원');
   await shot('global-card');
+  await tab('best');
+  check('무료이면서 현금 상금', await titles(), ['Big Cash Film Prize']);
+  await tab('all');
   await page.click('#rFilterBtn');
   await page.click('.chip[data-group="fee"][data-key="free"]');
   check('무료 출품 필터', await count('.entry'), 2);
@@ -319,7 +329,8 @@ function check(label, actual, expected) {
   await shot('global-calendar');
   await page.click('#rViews [data-view="card"]');
   await page.click('.entry[data-entry="g1"] [data-act="detail"]');
-  check('수집 출처 링크', await page.locator('#rModalBody a:not(.btn)').getAttribute('href'), 'https://example.org/listing/g1');
+  check('수집 출처 링크', await page.locator('#rModalBody dd a').getAttribute('href'), 'https://example.org/listing/g1');
+  check('제작 문의 길', await page.locator('.modal__ask a').getAttribute('href'), 'https://www.instagram.com/junkitsch/');
   await page.keyboard.press('Escape');
   await page.click('.entry[data-entry="g4"] [data-act="detail"]');
   check('반복 대회 상세', /주간 반복 · 상시 접수/.test(await text('#rModalBody')), true);
@@ -354,6 +365,20 @@ function check(label, actual, expected) {
     if (SHOTS) await small.screenshot({ path: path.join(SHOTS, `phone-${name.replace('.html', '')}.png`), fullPage: true });
   }
   await phone.close();
+
+  /* ── 자바스크립트를 끈 브라우저 (검색 로봇이 처음 보는 것) ── */
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const still = await plain.newPage();
+  for (const name of ['index.html', 'global.html']) {
+    await still.goto(url(name));
+    check(`${name} — 스크립트 없이도 목록이 보임`, [await still.locator('.plain li a').count() > 5, await still.locator('.plain').isVisible()], [true, true]);
+  }
+  await plain.close();
+  const lossy = await context.newPage();
+  await lossy.route('**/core.js*', route => route.abort());
+  await lossy.goto(url('index.html'));
+  check('화면 파일을 못 받아도 목록은 보임', [await lossy.locator('.plain').isVisible(), await lossy.locator('.loading').count()], [true, 0]);
+  await lossy.close();
 
   /* ── 데이터 파일이 없을 때 ──────────────────────── */
   console.log('데이터 파일 없음');

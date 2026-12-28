@@ -124,6 +124,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     host = candidate["host"] or info.get("주최/주관", "").strip() or "미상"
 
     limit = classify.eligibility(text)
+    lines = net.body_lines(html, "div.contest-detail")
     notes = (["AI로 만든 작품도 받는다고 공고에 적혀 있어요."] if welcome else []) + ([split] if split else [])
 
     if first:
@@ -145,6 +146,8 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "prizeTotal": None,
         **prize,
         "topPrize": top_prize,
+        "prizeNote": classify.mixed_prize(lines),
+        "rights": classify.rights_quotes(lines),
         "who": limit[0] if limit else target or "공고 확인",
         "whoType": limit[1] if limit else classify.who_type(target),
         "bonus": [],

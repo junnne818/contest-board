@@ -390,6 +390,77 @@ class FilmContestTests(unittest.TestCase):
         self.assertIsNone(aifilmcontests.parse_detail("<html></html>", "u/x", TODAY))
 
 
+class QuoteTests(unittest.TestCase):
+    """권리와 시상 방식은 공고 문장을 그대로 옮긴다. 문장은 실제 공고의 꼴을 따랐다."""
+
+    def test_rights_with_the_condition_that_follows(self):
+        line = "- 수상한 곡과 영상은 주최 측에 귀속됩니다. 수익이 나면 원작자와 별도로 계약합니다. 문의는 메일로 받습니다."
+        self.assertEqual(classify.rights_quotes([line]),
+                         ["수상한 곡과 영상은 주최 측에 귀속됩니다. 수익이 나면 원작자와 별도로 계약합니다."])
+
+    def test_owner_sentence_comes_before_usage(self):
+        usage = [f"수상작은 {place}에 활용될 수 있습니다." for place in ("전시", "광고", "공식 SNS", "행사 홍보")]
+        owner = "저작권은 창작자에게 있습니다."
+        self.assertEqual(classify.rights_quotes(usage + [owner]), usage[:3] + [owner])     # 최대 4개, 권리가 먼저
+
+    def test_rules_about_other_peoples_rights_are_not_quoted(self):
+        for line in ("출품작은 제3자의 저작권, 초상권을 침해해서는 안 됩니다.",
+                     "브랜드 자산의 소유권 및 지식재산권은 주최사에 있습니다.",
+                     "원금 손실이 발생할 수 있으며 투자자에게 귀속됩니다.",
+                     "출품작을 SNS에 전체 공개로 업로드한 뒤 URL을 제출합니다.",
+                     "저작권 신탁단체에 등록된 곡은 제출할 수 없습니다.",
+                     "출품작의 저작권을 적법하게 보유한 경우에 한함"):
+            self.assertEqual(classify.rights_quotes([line]), [], line)
+
+    def test_the_proviso_on_the_next_line_is_never_dropped(self):
+        self.assertEqual(
+            classify.rights_quotes(["- 저작권은 응모자에게 있습니다.", "- 단, 수상작의 저작재산권은 주최기관에 양도하여야 합니다."]),
+            ["저작권은 응모자에게 있습니다. 단, 수상작의 저작재산권은 주최기관에 양도하여야 합니다."])
+
+    def test_transfer_and_exclusivity_are_always_quoted(self):
+        for line in ("수상자는 저작재산권을 주최기관에 양도해야 합니다.",
+                     "수상작의 저작권 일체는 주최기관에 귀속되며, 주최기관은 이를 자유롭게 활용할 수 있습니다.",
+                     "수상작의 저작권은 주최 측에 귀속되며, 원본 파일 제출을 요청할 수 있습니다.",
+                     "수상작은 1년까지 우리 앱에서만 운영합니다. 지키지 않으면 수상이 취소됩니다.",
+                     "수상 캐릭터는 웹툰으로 재탄생해 공식 SNS에 게시될 수 있습니다",
+                     "1등 곡의 음원 수익과 권리 지분은 수상 후 별도로 협의합니다."):
+            self.assertEqual(classify.rights_quotes([line]), [line])
+
+    def test_procedures_are_not_rights(self):
+        for line in ("작품 접수는 홈페이지에 있는 양식을 이용합니다.", "수상작은 1월 20일 홈페이지에 공개합니다.",
+                     "수상작 발표: 2027년 1월 10일 홈페이지에 게시합니다.",
+                     "작품 제출 시 저작권 관련 문제가 발생할 경우 모든 책임은 응모자에게 있습니다."):
+            self.assertEqual(classify.rights_quotes([line]), [], line)
+
+    def test_vouchers_inside_a_total_worth(self):
+        row = "참가상 (추첨 10명) 상품권 5만원권"
+        self.assertEqual(classify.mixed_prize(["시상내역 : 총상금 200만원 상당", row]), row)
+        self.assertEqual(classify.mixed_prize(["총상금 200만원", row]), "")
+        self.assertTrue(classify.mixed_prize(["총상금 200만원 (전액 온누리상품권)"]))
+        self.assertEqual(classify.mixed_prize(["총상금 500만원 전액 현금 지급 (상품권 지급 아님)"]), "")
+        self.assertEqual(classify.mixed_prize(["총상금에는 이용권이 포함되지 않습니다."]), "")
+
+    def test_long_quote_is_cut_visibly(self):
+        quote = classify.rights_quotes(["저작권은 창작자에게 있으며 " + "그리고 조건이 " * 60 + "붙습니다."])[0]
+        self.assertTrue(len(quote) <= 241 and quote.endswith("…"))
+
+    def test_mixed_prize(self):
+        for line in ("● 시상규모: 총 상금 500만원(2개 부문 총 10편, 온누리상품권 지급)",
+                     "현금 2,200만 원과 크레딧·플랜 2,824만 원 상당으로 구성됩니다.",
+                     "총상금 최대 1,000만 원 규모 (AI 제작 크레딧 포함)",
+                     "※ 시상금액 상당의 상품(상품권 등) 지급"):
+            self.assertTrue(classify.mixed_prize([line]), line)
+        for line in ("[Track2] 10팀, 총상금 2,000만원 + 크레딧 $1,000", "참가상 (추첨 10명) 상품권 5만원권 지급",
+                     "총상금 500만원, 참가자 전원 이용권 지급", "총상금 500만원 및 상품권 지급", "총상금 400만 원"):
+            self.assertEqual(classify.mixed_prize([line]), "", line)
+
+    def test_body_lines_stay_inside_the_notice(self):
+        html = ("<article id='DETAIL'><p>저작권은 <b>창작자</b>에게<span> 있습니다.</span></p><div>둘<br>셋</div></article>"
+                "<p>남의 자기소개서</p>")
+        self.assertEqual(net.body_lines(html, "article#DETAIL"), ["저작권은 창작자에게 있습니다.", "둘", "셋"])
+        self.assertEqual(net.body_lines(html, "#none"), [])
+
+
 class NoticeBodyTests(unittest.TestCase):
     """공고 본문을 읽어 게시판 칸의 틀린 값을 바로잡는 규칙. 예문은 실제 공고에서 가져왔다."""
 

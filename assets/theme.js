@@ -7,4 +7,5 @@
     theme = prefersDark ? 'dark' : 'light';
   }
   document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.add('js');      // 검색용 목록(.plain)은 화면이 켜질 자리에 비치지 않게 숨긴다
 })();
