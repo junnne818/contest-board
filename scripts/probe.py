@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from radar import dates, net  # noqa: E402
-from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies, wevity  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, devpost, linkareer, wevity  # noqa: E402
 
 TODAY = dates.today_kst().isoformat()
 
@@ -82,21 +82,12 @@ def check_devpost() -> str:
     return f"첫 쪽 해커톤 {len(items)}건, 조건 통과 {len(devpost.parse_page(payload, TODAY))}건"
 
 
-def check_melies() -> str:
-    html = net.fetch_text(melies.URL, attempts=1)
-    records = melies.parse(html, TODAY) if html else []
-    if not records:
-        raise RuntimeError("Event 정보를 읽지 못함")
-    return f"영화제 {len(records)}건"
-
-
 CHECKS = (
     ("linkareer", check_linkareer),
     ("wevity", check_wevity),
     ("aifactory", check_aifactory),
     ("aifilmcontests", check_aifilmcontests),
     ("devpost", check_devpost),
-    ("melies", check_melies),
 )
 
 

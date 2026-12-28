@@ -1,11 +1,12 @@
 """인공지능팩토리 경진대회 목록 (국내, 알고리즘 대회).
 
-목록 카드만 읽는다. 카드의 날짜는 대회 기간이라 접수 마감과 다를 수 있어
-마감일에는 '확인 필요' 표시를 붙인다.
+목록 카드의 날짜는 대회 기간(본선 포함)이라 마감일로 쓰지 않고, 상세 페이지의
+'참가 접수' 기간을 읽는다. 못 읽으면 마감일을 비워 둔다.
 """
 from __future__ import annotations
 
 import re
+from urllib.parse import urljoin
 
 from .. import classify, dates, net
 
@@ -42,7 +43,7 @@ def parse(html: str) -> list[dict] | None:
         prize = classify.parse_won(money.group(0)) if money else None
         period = dates.find_dates(text)
         start = period[0] if period else None
-        deadline = period[-1] if len(period) > 1 else None
+        link = card.select_one("a[href*='competitions/']")
 
         records.append({
             "id": "aif-" + re.sub(r"\W+", "-", title).strip("-").lower()[:44],
@@ -51,20 +52,30 @@ def parse(html: str) -> list[dict] | None:
             "hostType": "기타",
             "cat": "데이터·알고리즘",
             "start": start,
-            "deadline": deadline,
+            "deadline": None,
             "prizeTotal": prize,
             "topPrize": f"총 {prize // 10000:,}만원" if prize else "공고 확인 필요",
             "who": "공고 확인",
             "whoType": "전국민",
             "bonus": [],
-            "note": (f"대회 기간 {start} ~ {deadline}. " if deadline else "")
-                    + "표기된 날짜는 대회 기간이며 접수 마감과 다를 수 있습니다. 인공지능팩토리 목록에서 수집했습니다.",
-            "url": URL,
+            "note": "" if len(period) < 2 else f"대회 전체 기간은 {period[-1]} 까지예요.",
+            "url": urljoin(URL, link["href"]) if link else URL,
             "tags": ["알고리즘", "데이터"],
             "verify": ["deadline"] + ([] if prize else ["prize"]),
             "source": NAME,
         })
     return records
+
+
+def read_deadline(html: str) -> list[str]:
+    """상세 페이지의 '참가 접수' 바로 다음 줄에 있는 [시작, 마감]."""
+    lines = net.soup_of(html).get_text("\n", strip=True).split("\n")
+    for index, line in enumerate(lines[:-1]):
+        if line.strip() == "참가 접수":
+            period = dates.find_dates(lines[index + 1])
+            if len(period) == 2:
+                return period
+    return []
 
 
 def fetch() -> list[dict]:
@@ -75,4 +86,12 @@ def fetch() -> list[dict]:
     if records is None:
         net.warn("인공지능팩토리 카드 목록을 찾지 못했습니다 — 페이지 구조가 바뀐 것 같습니다")
         return []
+    for record in records:
+        if record["url"] == URL:
+            continue
+        net.pause()
+        period = read_deadline(net.fetch_text(record["url"]) or "")
+        if period:
+            record["start"], record["deadline"] = period
+            record["verify"] = [v for v in record["verify"] if v != "deadline"]
     return records

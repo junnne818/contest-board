@@ -44,6 +44,15 @@ def _fee(offers: dict) -> tuple[str | None, str]:
     return "paid", "참가비 있음 · " + (price if len(price) <= 120 else price[:120].rsplit(" ", 1)[0] + "…")
 
 
+def section(lines: list[str], label: str, stops: tuple[str, ...]) -> str:
+    """'라벨' 줄 다음부터 다음 라벨 앞까지. 아래쪽 '비슷한 대회' 카드가 섞이지 않게 처음 것만 본다."""
+    if label not in lines:
+        return ""
+    begin = lines.index(label) + 1
+    end = next((i for i in range(begin, min(begin + 25, len(lines))) if lines[i] in stops), begin + 6)
+    return " ".join(lines[begin:end])
+
+
 def parse_detail(html: str, page_url: str, today: str) -> dict | None:
     events = net.find_type(net.jsonld(html), "Event")
     if not events:
@@ -63,15 +72,19 @@ def parse_detail(html: str, page_url: str, today: str) -> dict | None:
     organizer = event.get("organizer") or {}
     if isinstance(organizer, list):
         organizer = organizer[0] if organizer else {}
-    prize = classify.prize_usd(description)
+    lines = net.soup_of(html).get_text("\n", strip=True).split("\n")
+    box = section(lines, "Prize", ("Who can enter", "AI tools allowed", "Submission deadline"))
+    prize = classify.prize_box(box) if box else {**classify.prize_usd(description), "kind": ""}
     cash, credit = prize["cash"], prize["credit"] or 0    # cash None = 금액을 알 수 없음 (0 은 '없음')
+    rough = bool(prize.get("rough")) or bool(cash and re.search(r"includ\w+[^.]{0,40}credits", description, re.I))
+    who, who_type = classify.global_who(section(lines, "Who can enter", ("AI tools allowed", "Tagged", "Submission deadline")))
     fee, fee_text = _fee(offers)
     slug = page_url.rstrip("/").rsplit("/", 1)[-1]
 
     # 영화제는 현금 상금이 없는 경우가 흔하다. 금액을 모르는 것만으로는 경고하지 않고
     # ('미공개'로 표시된다), 설명문에서 어림한 금액일 때만 확인 필요로 표시한다.
     verify = []
-    if cash and prize["rough"]:
+    if cash and rough:
         verify.append("prize")
     if not deadline:
         verify.append("deadline")
@@ -88,9 +101,12 @@ def parse_detail(html: str, page_url: str, today: str) -> dict | None:
         note = ""
 
     # 금액은 카드에 따로 표시되므로 같은 숫자를 글로 되풀이하지 않는다.
-    if cash:
-        prize_text = "소개글에서 어림한 금액이에요" if prize["rough"] else ""
-    elif credit:
+    if prize["kind"] == "grant":
+        prize_text = "작품마다 금액이 다른 제작지원금이에요"
+    elif cash:
+        prize_text = "크레딧이나 부상이 섞인 금액일 수 있어요" if rough else \
+            "가장 큰 상 하나의 금액이에요. 다른 상도 있어요" if prize["kind"] == "top" else ""
+    elif credit or cash == 0:
         prize_text = ""
     else:
         prize_text = "상금 정보는 공고 확인"
@@ -108,8 +124,8 @@ def parse_detail(html: str, page_url: str, today: str) -> dict | None:
         "cash": cash,
         "credit": credit,
         "prizeText": prize_text,
-        "who": "전 세계 창작자 누구나",
-        "whoType": "전세계 누구나",
+        "who": who,
+        "whoType": who_type,
         "fee": fee,
         "feeText": fee_text,
         "entry": "영화제 접수 폼",

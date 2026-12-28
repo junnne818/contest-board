@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import re
 
+from . import dates
+
 # ── 국내 ─────────────────────────────────────────────────────────────
 
 # 로마자 약어는 앞뒤에 다른 알파벳이 없을 때만 인정한다.
@@ -96,13 +98,15 @@ def host_type(host: str) -> str:
     return "기타"
 
 
+_MUSIC = re.compile(r"음악|음원|작곡|노래|캐롤|CM송|송캠프")
+_VIDEO = re.compile(r"영상|UCC|숏폼|영화|필름|드라마|예고편|애니|모션|뮤직\s*비디오|music video|미디어아트|광고제", re.I)
 _KR_CATEGORIES = (
-    ("해커톤·개발", re.compile(r"해커톤|hackathon|게임잼|개발|앱|어플|소프트웨어|임베디드|에이전트|(?<![A-Za-z])SW(?![A-Za-z])", re.I)),
-    ("AI영상·콘텐츠", re.compile(r"영상|UCC|숏폼|영화|필름|드라마|예고편|애니|모션|뮤직비디오|미디어아트|광고제|"
-                             r"음악|음원|작곡|노래|캐롤|CM송")),
+    ("AI영상·콘텐츠", _VIDEO),                         # 영상이 섞이면 영상 작업자가 놓치지 않게 먼저 본다
+    ("음악", _MUSIC),
+    ("해커톤·개발", re.compile(r"해커톤|메이커톤|hackathon|게임잼|개발|앱|어플|소프트웨어|임베디드|에이전트|(?<![A-Za-z])SW(?![A-Za-z])", re.I)),
     ("AI 이미지·아트", re.compile(r"이미지|그림|일러스트|삽화|캐릭터|포스터|아트|웹툰|만화|사진|디자인|이모티콘|굿즈|로고|드로잉")),
     ("아이디어·기획", re.compile(r"아이디어|기획|제안|정책")),
-    ("데이터·알고리즘", re.compile(r"경진대회|알고리즘|데이터|분석|예측|챌린지|모델|올림피아드")),
+    ("데이터·알고리즘", re.compile(r"경진대회|알고리즘|데이터|분석|예측|챌린지|challenge|모델|올림피아드", re.I)),
     ("AI영상·콘텐츠", re.compile(r"콘텐츠|광고|예술|마케팅")),
 )
 
@@ -117,7 +121,78 @@ def kr_category(title: str, field: str = "") -> str:
     규칙의 순서가 우선순위다. 영상 표현이 함께 있으면 결과물이 영상이므로 이미지보다
     앞에 두고, '아이디어 경진대회' 는 알고리즘 대회가 아니므로 아이디어를 앞에 둔다.
     """
-    return _kr_category(title) or _kr_category(field) or "아이디어·기획"
+    return _kr_category(title) or _kr_category(field) or "기타"
+
+
+_WHO_LABEL = re.compile(r"(?:참가|지원|응모|모집|신청)\s*(?:자격|대상)|^\W*대상\s*[:：|]")
+_ANY_SCHOOL = re.compile(r"국내|전국|해외|전문|년제|일반|사이버|원격|소재")
+_ONE_SCHOOL = re.compile(r"([가-힣]{2,}대학교|[가-힣]{2,4}대)\s*(?:학생|재학|휴학|학부|대학원|소속)")
+_ONE_REGION = re.compile(
+    r"(?:" + "|".join(_REGIONS) + r")(?:광역시|특별시|도|시)?[가-힣/·,\s]{0,8}(?:지역|소재|거주|청년|시민|도민|주민)|[가-힣]{2,4}\s*지역민")
+
+
+def eligibility(text: str) -> tuple[str, str] | None:
+    """본문의 자격 줄에서 (대상 설명, 참가 범위). 특별한 제한을 못 찾으면 None.
+
+    게시판의 '참여대상' 칸은 '대학생' 처럼 고르는 값이라 '○○대 학생만' 이 드러나지 않는다.
+    """
+    lines = [line.strip() for line in (text or "").split("\n") if line.strip()]
+    for index, line in enumerate(lines):
+        label = _WHO_LABEL.search(line) if len(line) < 90 else None
+        if not label:
+            continue
+        own = line[label.end():].strip(" :：|-")
+        said = [own] if len(own) > 3 else lines[index + 1:index + 4]
+        blob = " ".join(said)
+        shown = re.sub(r"^[\W_]+", "", " ".join(said[:1] + [s for s in said[1:2] if s[:1] == "(" or len(said[0]) < 8]))[:80]
+        if re.search(r"미취업|졸업\s*예정", blob) and "누구나" not in blob:
+            return shown, "취업준비생"
+        if re.search(r"지역\s*무관|전국|제한\s*없", blob):
+            continue
+        school = _ONE_SCHOOL.search(blob)
+        if "참여대학" in blob or _ONE_REGION.search(blob) or (school and not _ANY_SCHOOL.search(school.group(1))):
+            return shown, "지역·소속한정"
+    return None
+
+
+_PERIOD_LABEL = re.compile(r"(?:접수|응모|모집|신청)\s*(?:기간|일정|일시)?\s*(?:[:：|—-]|$)|(?:접수|응모|모집|신청)\s*기간")
+_NOT_MAIN = re.compile(r"얼리|사전|설명회|특강|교육|발표|심사|투표|추가")
+
+
+def body_periods(text: str, start: str | None) -> list[str]:
+    """본문에 적힌 접수기간들의 끝 날짜 (빠른 순). 게시판 칸에는 행사 전체 기간이 적힌 경우가 있다."""
+    lines = [line.strip() for line in (text or "").split("\n") if line.strip()]
+    ends = set()
+    for index, line in enumerate(lines):
+        label = _PERIOD_LABEL.search(line) if len(line) < 120 else None
+        if not label or _NOT_MAIN.search(line):
+            continue
+        end = dates.period_end(line[label.start():], start)
+        if end is None and len(line) < 16 and index + 1 < len(lines):
+            end = dates.period_end(lines[index + 1], start)
+        if end and (not start or end >= start):
+            ends.add(end)
+    return sorted(ends)
+
+
+def true_deadline(text: str, start: str | None, listed: str | None) -> tuple[str | None, str]:
+    """(마감일, 안내). 본문의 접수 마감이 게시판 칸보다 이르면 본문을 따른다."""
+    ends = [end for end in body_periods(text, start) if not listed or end <= listed]
+    if not ends or ends == [listed]:
+        return listed, ""
+    if len(ends) == 1:
+        return ends[0], ""
+    today = dates.today_kst().isoformat()
+    coming = [end for end in ends if end >= today]
+    return (coming[0] if coming else listed), "부문이나 차수마다 마감이 달라요. 가장 빠른 날짜로 표시했어요."
+
+
+_BODY_PRIZE = re.compile(r"총\s*상금\s*(?:은|규모)?\s*[:：]?\s*((?:[\d,.]+\s*(?:억|천만|만)\s*)+원)(?!\s*(?:이하|이상|미만|~))")
+
+
+def body_prize(text: str) -> int | None:
+    match = _BODY_PRIZE.search(text or "")
+    return parse_won(match.group(1)) if match else None
 
 
 def who_type(target: str) -> str:
@@ -203,8 +278,8 @@ def ai_welcome(text: str) -> bool:
 
 # ── 해외 ─────────────────────────────────────────────────────────────
 
-_TO_USD = {"$": 1.0, "€": 1.08, "£": 1.27}          # 달러 환산 참고값
-_MONEY = re.compile(r"(?:US)?([$€£])\s?(\d[\d,]*(?:\.\d+)?)\s*(million|[MK]\b)?", re.I)
+_TO_USD = {"$": 1.0, "€": 1.08, "£": 1.27, "₩": 1 / 1380, "₹": 0.0118, "¥": 0.0066}          # 달러 환산 참고값
+_MONEY = re.compile(r"(?:US)?([$€£₩₹¥])\s?(\d[\d,]*(?:\.\d+)?)\s*(million|[MK]\b)?", re.I)
 _UNIT = {"million": 1_000_000, "m": 1_000_000, "k": 1_000}
 _PRIZE_WORD = re.compile(r"prize|cash|award|purse|pool|grant|fund|contest|competition|winn|bounty", re.I)
 _FEE_BEFORE = re.compile(r"fee|entry|entries|submission|ticket|budget|early\s?bird|as low as", re.I)
@@ -245,6 +320,48 @@ def prize_usd(text: str) -> dict:
     return {"cash": int(cash) or None, "credit": int(credit) or None, "rough": rough}
 
 
+def prize_box(text: str) -> dict:
+    """대회 소개의 'Prize' 칸. {cash, credit, kind}  kind: '' · grant · top · unknown
+
+    칸 안의 금액은 모두 상금이므로 총액('total' · 'pool')을 먼저 찾고, 없으면 맨 앞 금액을 쓴다.
+    지난 회차 금액이나 작품마다 다르게 주는 제작지원금은 상금으로 세지 않는다.
+    """
+    text = re.sub(r"\s+", " ", text or "")
+    if re.search(r"not (?:yet )?(?:been )?(?:published|announced)|prior \(|previous edition|last edition|20\d\d edition", text, re.I):
+        return {"cash": None, "credit": None, "kind": "unknown"}
+    cash: list[tuple[int, bool]] = []
+    credit = 0
+    for match in _MONEY.finditer(text):
+        amount = float(match.group(2).replace(",", "")) * _UNIT.get((match.group(3) or "").lower(), 1)
+        amount = int(round(amount * _TO_USD[match.group(1)]))
+        after = text[match.end():match.end() + 40]
+        if _CREDIT_AFTER.match(after):
+            credit = max(credit, amount)
+        elif amount >= MIN_PRIZE_USD and not _INKIND_AFTER.match(after):
+            whole = re.match(r"\+?\s*(?:in\s+)?(?:total|(?:cash\s+)?prize pool|prize fund)", after, re.I) \
+                or re.search(r"(?:total|pool)[^$€£₩₹¥]{0,14}$", text[:match.start()], re.I)
+            cash.append((amount, bool(whole)))
+    if re.search(r"per (?:project|film)|production (?:grant|fund)", text[:120], re.I):
+        return {"cash": None, "credit": credit or None, "kind": "grant"}
+    if not cash:
+        none = re.search(r"no cash", text, re.I)
+        return {"cash": 0 if none else None, "credit": credit or None, "kind": "" if none or credit else "unknown"}
+    lead = re.match(r"[^$€£₩₹¥]*[$€£₩₹¥]\s?[\d,.]+[^$€£₩₹¥]{0,40}\b(?:top|grand|best|first|1st)\b", text, re.I) and len(cash) > 1
+    total = next((amount for amount, whole in cash if whole), None)
+    return {"cash": total or cash[0][0], "credit": credit or None, "kind": "" if total or not lead else "top"}
+
+
+def global_who(text: str) -> tuple[str, str]:
+    """'Who can enter' 칸 → (설명, 참가 범위). 원문은 옮겨 싣지 않는다."""
+    text = text or ""
+    if re.search(r"open only to|residents? of|residing in|citizens of|creators (?:from|in) (?!any|all)|built specifically for", text, re.I) \
+            and not re.search(r"world-?wide|globally|any (?:country|nationality)|all nationalit", text, re.I):
+        return "나라나 지역 제한이 있어요. 공고에서 확인하세요", "지역 제한"
+    if re.search(r"world-?wide|globally|international|any (?:country|nationality)|all nationalit|open to all", text, re.I):
+        return "전 세계 누구나 (나이 조건은 공고에서 확인)", "전세계 누구나"
+    return "공고에서 확인", "공고 확인"
+
+
 # 결과물이 이미지·영상인 대회를 가리키는 낱말
 _CREATIVE = re.compile(
     r"film|movie|cinema|video|footage|reel|animat|vfx|trailer|documentar|storytell|"
@@ -267,6 +384,8 @@ def global_category(title: str) -> str:
     lowered = (title or "").lower()
     if re.search(r"music[\s-]?video|\bmv\b", lowered):
         return "음악·MV"
+    if re.search(r"film (?:festival|award|competition)|cinema", lowered):
+        return "AI 필름"
     if re.search(r"\bads?\b|advert|commercial|\bbrand", lowered):
         return "AI 광고"
     if re.search(r"\bimage|photo|\bstill|\bart\b|illustrat", lowered):

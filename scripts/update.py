@@ -82,6 +82,9 @@ def main() -> int:
             ran |= names
             all_failed = bool(names) and names <= page_failed
             failed |= page_failed
+        for twin in pipeline.PAGES.values():
+            if twin is not page:
+                pipeline.cross_check(auto, pipeline.read_bundle(data / twin.bundle))
         written = pipeline.build(page, auto, today=today, state=state, dry_run=args.dry_run, force=args.force,
                                  failed=page_failed, tracked_since=tracked_since,
                                  all_failed=all_failed)

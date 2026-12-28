@@ -92,11 +92,11 @@
     undatedText: () => '미정',
     dueNote: (c, ui) => esc(ui.shortDate(c.deadline)),
     ownerLine: c => c.host,
-    byline: c => [c.host, c.whoType === '전국민' ? '누구나' : c.whoType].filter(Boolean).join(' · '),
+    byline: c => [c.host, c.whoType === '전국민' ? '누구나' : c.whoType === '지역·소속한정' ? c.who : c.whoType].filter(Boolean).join(' · '),
     summary: (c, ui) => [ui.dueText(c), `총상금 ${prizeLabel(c)}`, c.host].filter(Boolean).join(' · '),
 
     prizeLine: c => (prizeValue(c) === null ? `<span class="none">${esc(prizeLabel(c))}</span>` : `<b>${esc(prizeLabel(c))}</b>`),
-    badges: c => (c.tags || []).filter(tag => /AI 활용 가능|채용/.test(tag))
+    badges: c => (c.whoType === '지역·소속한정' ? '<span class="badge">참가 제한 있음</span>' : '') + (c.tags || []).filter(tag => /AI 활용 가능|채용/.test(tag))
       .map(tag => `<span class="badge">${esc(tag)}</span>`).join(''),
 
     columns: [
@@ -117,7 +117,8 @@
       ['분야', esc(c.cat)],
       c.bonus && c.bonus.length ? ['추가 혜택', esc(c.bonus.join(', '))] : null,
       reach(c) ? ['관심', `${esc(reach(c))}<small>링커리어 기준. 낮을수록 덜 알려진 공모전이에요</small>`] : null,
-      c.note ? ['참고', esc(c.note)] : null
+      c.note ? ['참고', esc(c.note)] : null,
+      c.listing && c.listing !== c.url ? ['출처', ui.link(c.listing, '모음 사이트에 올라온 공고')] : null
     ],
 
     calendar: {

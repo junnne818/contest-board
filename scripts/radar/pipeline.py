@@ -38,7 +38,6 @@ SOURCE_RANK = {
     "wevity": 22,            # 날짜는 정확하지만 상금은 대개 구간으로만 적혀 있다
     "aifilmcontests": 20,
     "devpost": 20,
-    "melies": 12,            # 이름과 기간만 있는 디렉터리
     "aifactory": 10,
 }
 
@@ -198,7 +197,7 @@ def same_contest(a: dict, b: dict) -> bool:
     다른 제목은 마감일이 똑같고, 숫자가 같고, 아주 비슷할 때만 같다고 본다.
     낱말 순서만 다른 제목도 마감일이 똑같으면 같다고 본다.
     """
-    ta, tb = normalize(a.get("title", "")), normalize(b.get("title", ""))
+    ta, tb = (normalize(re.sub(r"\[\s*track\s*\d+\s*\]", "", r.get("title", ""), flags=re.I)) for r in (a, b))
     if not ta or not tb:
         return False
     if ta == tb:
@@ -247,6 +246,15 @@ def dedupe(records: list[dict]) -> tuple[list[dict], int]:
         if record.get("source") and record.get("source") != twin.get("source"):
             twin.setdefault("alsoFrom", []).append(record["source"])
     return kept, merged
+
+
+def cross_check(records: list[dict], other: dict | None) -> None:
+    """같은 대회가 국내 · 해외 목록에 다른 마감일로 있으면 '마감일 확인' 표시를 붙인다."""
+    theirs = {normalize(r.get("title", "")): r.get("deadline") for r in (other or {}).get("contests", [])}
+    for record in records:
+        date_there = theirs.get(normalize(record.get("title", "")))
+        if date_there and record.get("deadline") and date_there != record["deadline"]:
+            record["verify"] = sorted({*(record.get("verify") or []), "deadline"})
 
 
 def apply_overrides(records: list[dict], overrides: dict) -> list[str]:

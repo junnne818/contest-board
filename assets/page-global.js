@@ -96,8 +96,8 @@
       if (c.credit) return `<b>크레딧 ${usd(c.credit)}</b>`;
       return `<span class="none">${usd(c.cash)}</span>`;
     },
-    badges: c => c.fee === 'free' ? '<span class="badge badge--good">무료</span>'
-      : c.fee ? `<span class="badge">${c.fee === 'sub' ? '구독 필요' : '참가비 있음'}</span>` : '',
+    badges: c => (c.whoType === '지역 제한' ? '<span class="badge">지역 제한</span>' : '') + (c.fee === 'free' ? '<span class="badge badge--good">무료</span>'
+      : c.fee ? `<span class="badge">${c.fee === 'sub' ? '구독 필요' : '참가비 있음'}</span>` : ''),
 
     columns: [
       { head: 'D-day', cell: (c, ui) => ui.dueCell(c) },

@@ -6,14 +6,14 @@
 from __future__ import annotations
 
 from .. import net
-from . import aifactory, aifilmcontests, devpost, linkareer, melies, wevity
+from . import aifactory, aifilmcontests, devpost, linkareer, wevity
 
 KR = (linkareer, wevity, aifactory)
-GLOBAL = (aifilmcontests, devpost, melies)
+GLOBAL = (aifilmcontests, devpost)
 
 # 애초에 영상·이미지 창작 대회만 싣는 소스. 제목 검사 없이 통과시킨다.
 # ('Chroma Awards' 처럼 이름만으로는 창작 대회인지 알 수 없는 영화제가 있다.)
-CREATIVE_ONLY = {aifilmcontests.NAME, melies.NAME, "manual"}
+CREATIVE_ONLY = {aifilmcontests.NAME, "manual"}
 
 
 def collect(modules, options: dict, skip: set[str]) -> tuple[list[dict], set[str]]:

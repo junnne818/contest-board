@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from urllib.parse import urlsplit
 
@@ -81,6 +82,17 @@ def fetch_json(url: str, params: dict | None = None, attempts: int = 3):
     except ValueError:
         warn(f"JSON 아님 {url}")
         return None
+
+
+def notice_url(homepage: str | None, page_url: str) -> str:
+    """공고로 바로 가는 주소. 홈페이지 칸이 기관 첫 화면이나 SNS 프로필이면 모음 사이트의 공고를 쓴다."""
+    if not homepage:
+        return page_url
+    parts = urlsplit(homepage)
+    front = re.fullmatch(r"/?(?:(?:ko|kr|en|main|home|index)(?:\.\w+)?/?)*", parts.path, re.I) and not parts.query
+    profile = re.search(r"(?:instagram|facebook|youtube|x|threads)\.(?:com|net)$", parts.netloc) \
+        and not re.search(r"/(?:p|reel|posts|watch)\b", parts.path)
+    return page_url if front or profile else homepage
 
 
 def soup_of(html: str) -> BeautifulSoup:

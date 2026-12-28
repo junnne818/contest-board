@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from radar import classify, dates, net, sources  # noqa: E402
-from radar.sources import aifactory, aifilmcontests, devpost, linkareer, melies, wevity  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, devpost, linkareer, wevity  # noqa: E402
 
 TODAY = "2026-12-23"
 
@@ -80,7 +80,7 @@ class ClassifyTests(unittest.TestCase):
         self.assertFalse(classify.has_ai_track("DAILY 부문"))
 
     def test_kr_category(self):
-        cases = {"서울대학교 AI 게임잼": "해커톤·개발", "'대놓고 AI' 작곡 공모전": "AI영상·콘텐츠",
+        cases = {"서울대학교 AI 게임잼": "해커톤·개발", "'대놓고 AI' 작곡 공모전": "음악",
                  "AI 기본사회를 위한 아이디어 경진대회": "아이디어·기획", "AI 온이음 챌린지 - AI 경진대회": "데이터·알고리즘",
                  "AI 패션 디자인 콘테스트": "AI 이미지·아트", "AI 플레이 콘텐츠 제작 공모전": "AI영상·콘텐츠"}
         for title, want in cases.items():
@@ -321,8 +321,10 @@ class AifactoryTests(unittest.TestCase):
         record = records[0]
         self.assertEqual(record["title"], "전국민 AI 경진대회 — AI 오류 탐지 챌린지")
         self.assertEqual(record["prizeTotal"], 90_000_000)
-        self.assertEqual((record["start"], record["deadline"]), ("2026-12-01", "2027-02-28"))
+        self.assertEqual((record["start"], record["deadline"]), ("2026-12-01", None))      # 카드의 끝 날짜는 본선 끝이다
         self.assertEqual(record["verify"], ["deadline"])
+        self.assertEqual(aifactory.read_deadline("<p>참가 접수</p><p>2026.12.11 13:00 ~ 2027.01.07 18:00</p><p>대회 기간</p><p>2026.12.11 ~ 2027.02.22</p>"),
+                         ["2026-12-11", "2027-01-07"])
 
     def test_missing_list_is_reported(self):
         self.assertIsNone(aifactory.parse("<html><body></body></html>"))
@@ -384,6 +386,79 @@ class FilmContestTests(unittest.TestCase):
         self.assertIsNone(aifilmcontests.parse_detail("<html></html>", "u/x", TODAY))
 
 
+class NoticeBodyTests(unittest.TestCase):
+    """공고 본문을 읽어 게시판 칸의 틀린 값을 바로잡는 규칙. 예문은 실제 공고에서 가져왔다."""
+
+    def test_school_or_region_only(self):
+        for text in ("● 모집 대상: 서울대학교 학생 누구나 (전공 무관)", "📌 대상: 중원대 학생 및 괴산 지역민 (개인/팀)",
+                     "■ 모집 대상 | 만 19~29세 서울/경기 청년 누구나", "참가 자격\n- 남서울대학교 재학생 (대학생, 대학원생)",
+                     "◼ 참가 자격\n참여대학 재학생 총 40명\n(성균관대학교, 동국대학교)",
+                     "참가자격\n부산 지역 대학 소속 대학생 개인 또는 팀(최대 5인)"):
+            self.assertEqual((classify.eligibility(text) or ("", ""))[1], "지역·소속한정", text)
+        self.assertEqual(classify.eligibility("■ 모집 대상\n졸업예정자\n졸업생\n미취업 지역청년(지역무관/34세이하)")[1], "취업준비생")
+
+    def test_open_contests_stay_open(self):
+        for text in ("참가 자격\n전국 대학생 및 대학원생", "지원 자격\n국내 대학교 재학생 누구나", "대상 : 200만원",
+                     "■ 지원 자격\n- 만 19세 이상 누구나", "참가 자격\n4년제 대학교 재학생",
+                     "● 참가 자격\n공통: 국내·외 누구나, 개인 또는 팀\n졸업예정자는 증빙 제출", ""):
+            self.assertIsNone(classify.eligibility(text), text)
+
+    def test_body_deadline_wins_when_earlier(self):
+        amt = "참가 접수 :\n2026. 12. 14.(월) ~ 12. 20.(일)\n음원 게시 및 좋아요 집계 :\n2026. 12. 21.(월) ~ 12. 31.(목)"
+        self.assertEqual(classify.true_deadline(amt, "2026-12-14", "2026-12-31"), ("2026-12-20", ""))
+        same = "접수기간\n2026.12.01 ~ 2027.01.15"
+        self.assertEqual(classify.true_deadline(same, "2026-12-01", "2027-01-15"), ("2027-01-15", ""))
+        self.assertEqual(classify.true_deadline("심사 2027.1.1 ~ 1.5", "2026-12-01", "2027-01-15"), ("2027-01-15", ""))
+        self.assertEqual(dates.period_end("접수: ~ 2027. 1. 10.(일)", "2026-12-01"), "2027-01-10")
+        self.assertEqual(dates.period_end("모집 기간 : ~ 1/10 (일) 자정까지", "2026-12-01"), "2027-01-10")
+
+    def test_split_deadlines_show_the_next_one(self):
+        far = "■ 고등부\n- 접수기간: 2998년 12월 14일 (월) ~ 2999년 1월 8일 (금)\n■ 중등부\n- 접수기간: 2998년 12월 14일 ~ 2999년 1월 24일"
+        far = far.replace("2998", "2098").replace("2999", "2099")
+        deadline, note = classify.true_deadline(far, "2098-12-14", "2099-01-24")
+        self.assertEqual(deadline, "2099-01-08")
+        self.assertIn("마감이 달라요", note)
+
+    def test_exact_prize_in_the_body(self):
+        self.assertEqual(classify.body_prize("시상내역 : 총상금 200만원 상당"), 2_000_000)
+        self.assertEqual(classify.body_prize("- 총상금 1,000만 원"), 10_000_000)
+        self.assertEqual(classify.body_prize("총상금 : 2,100만원"), 21_000_000)
+        self.assertIsNone(classify.body_prize("1등 상금 300만원"))
+        self.assertIsNone(classify.body_prize("총 상금\n1천만원이하\n1등 상금 300만원"))    # 정보 표의 구간
+
+    def test_notice_link(self):
+        page = "https://linkareer.com/activity/1"
+        for front in ("https://www.moe.go.kr", "https://www.tcs-asia.org/ko/main/", "https://www.instagram.com/some_shop", None):
+            self.assertEqual(net.notice_url(front, page), page)
+        for real in ("https://example.org/contest", "https://example.org/?p=3", "https://www.instagram.com/p/abc/"):
+            self.assertEqual(net.notice_url(real, page), real)
+
+    def test_prize_box(self):
+        def box(text):
+            found = classify.prize_box(text)
+            return found["cash"], found["credit"], found["kind"]
+        self.assertEqual(box("$100,000 total: $50,000 / $30,000 / $20,000"), (100000, None, ""))
+        self.assertEqual(box("18 winning places × €1,000 ( €18,000 total film-competition prize fund)")[0], 19440)
+        self.assertEqual(box("₩21,000,000 total (roughly $15,000 ) across 32 winners")[0], 15217)
+        self.assertEqual(box("$10,000 cash top prize (Best Film) plus six further awards Best Animation: $5,000 cash"), (10000, None, "top"))
+        self.assertEqual(box("$5,000–$1,000,000+ per project Up to $2,000,000 in Runway credits"), (None, 2000000, "grant"))
+        self.assertEqual(box("Not yet published for 2027; the prior (4th) edition awarded a €3,000 Jury Prize"), (None, None, "unknown"))
+        self.assertEqual(box("$450,000+ in cash and travel perks Genre categories pay $2,000 first"), (450000, None, ""))
+        self.assertEqual(box("Festival selection (no cash prize published)")[0], 0)
+
+    def test_global_eligibility(self):
+        for text in ("Residents of India, 18+", "Open only to creators of, or legally residing in: Benin", "Ages 16 and over, creators from Spain and Latin America."):
+            self.assertEqual(classify.global_who(text)[1], "지역 제한")
+        self.assertEqual(classify.global_who("Open worldwide to any nationality; 18 or older")[1], "전세계 누구나")
+        self.assertEqual(classify.global_who("")[1], "공고 확인")
+
+    def test_categories(self):
+        self.assertEqual(classify.kr_category("GenRank.com 개발·영상 공모전"), "AI영상·콘텐츠")
+        self.assertEqual(classify.kr_category("크리스마스 AI 음악 챌린지"), "음악")
+        self.assertEqual(classify.kr_category("피지컬 AI 메이커톤"), "해커톤·개발")
+        self.assertEqual(classify.kr_category("AI와 신학 논문 공모전"), "기타")
+
+
 class DevpostTests(unittest.TestCase):
     def item(self, **over):
         return {"id": 7, "title": "Agentic Cinema: The Blockbuster Hackathon", "invite_only": False,
@@ -407,21 +482,6 @@ class DevpostTests(unittest.TestCase):
         self.assertEqual(self.parse(self.item(prize_amount="₹<span>500,000</span>")), [])     # 달러 아님
         self.assertEqual(self.parse(self.item(prize_amount="$<span>500</span>")), [])         # 상금 미달
         self.assertEqual(self.parse(self.item(submission_period_dates="Nov 1 - 30, 2026")), [])  # 이미 끝남
-
-
-class MeliesTests(unittest.TestCase):
-    def test_dates_are_not_used_as_deadlines(self):
-        page = ld({"@type": "CollectionPage", "mainEntity": {"@type": "ItemList", "itemListElement": [
-            {"@type": "ListItem", "item": {"@type": "Event", "name": "Busan AI Film Festival",
-                                           "startDate": "2027-04-01", "endDate": "2027-04-05",
-                                           "url": "https://example.org/busan"}},
-            {"@type": "ListItem", "item": {"@type": "Event", "name": "Old Festival", "endDate": "2026-06-30"}}]}})
-        records = melies.parse(page, TODAY)
-        self.assertEqual([r["title"] for r in records], ["Busan AI Film Festival"])
-        self.assertIsNone(records[0]["deadline"])
-        self.assertEqual(records[0]["verify"], ["deadline", "fee"])
-        self.assertEqual((records[0]["cash"], records[0]["fee"]), (None, None))
-        self.assertIn("2027-04-01 ~ 2027-04-05", records[0]["note"])
 
 
 class Fake:

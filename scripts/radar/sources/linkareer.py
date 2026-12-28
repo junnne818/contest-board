@@ -91,6 +91,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     period = dates.find_dates(panel.get("접수기간", ""))
     start = period[0] if period else None
     deadline = period[-1] if len(period) > 1 else candidate["close"]
+    deadline, split = classify.true_deadline(text, start, deadline)
     if not deadline:
         return None, ""
 
@@ -101,6 +102,8 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     target = panel.get("참여대상", "").strip()
     field = panel.get("공모분야", "").strip()
     host = candidate["host"] or "미상"
+    limit = classify.eligibility(text)
+    notes = (["AI로 만든 작품도 받는다고 공고에 적혀 있어요."] if welcome else []) + ([split] if split else [])
     # 활동혜택('입사 시 가산점, 전시기회')과 추가혜택(자유 서술)을 함께 부가 혜택으로 본다.
     perks = [part.strip() for part in re.split(r"[,·]", panel.get("활동혜택", "")) if part.strip()]
     perks = [perk for perk in perks if perk not in ("기타", "상장 수여")]
@@ -124,11 +127,12 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "deadline": deadline,
         "prizeTotal": prize,
         "topPrize": top_prize,
-        "who": target or "공고 확인",
-        "whoType": classify.who_type(target),
+        "who": limit[0] if limit else target or "공고 확인",
+        "whoType": limit[1] if limit else classify.who_type(target),
         "bonus": perks,
-        "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요." if welcome else "",
-        "url": homepage.group(0).rstrip(".,)") if homepage else page_url,
+        "note": " ".join(notes),
+        "url": net.notice_url(homepage.group(0).rstrip(".,)") if homepage else None, page_url),
+        "listing": page_url,
         "tags": ([classify.AI_WELCOME_TAG] if welcome else []) + [word for word in re.split(r"[\s/,]+", field) if word][:3],
         "verify": [] if prize else ["prize"],
         "views": candidate.get("views"),

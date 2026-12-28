@@ -112,13 +112,19 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     if not period:
         return None, "접수기간 없음" if candidate["ai_in_title"] else ""
     start = period[0] if len(period) > 1 else None
-    deadline = period[-1]
+    deadline, split = classify.true_deadline(text, start, period[-1])
 
     prize = read_prize(info.get("총 상금", ""))
+    exact = classify.body_prize(text)                  # 표에는 구간만, 본문에는 금액이 적힌 공고가 많다
+    if exact and prize.get("prizeMin", 0) <= exact <= prize.get("prizeMax", exact):
+        prize = {"prizeTotal": exact}
     first = re.sub(r"\s+", " ", info.get("1등 상금", "")).strip()
     target = info.get("응모대상", "").strip()
     fields = [part.strip() for part in info.get("분야", "").split(",") if part.strip()]
     host = candidate["host"] or info.get("주최/주관", "").strip() or "미상"
+
+    limit = classify.eligibility(text)
+    notes = (["AI로 만든 작품도 받는다고 공고에 적혀 있어요."] if welcome else []) + ([split] if split else [])
 
     if first:
         top_prize = f"1등 {first[:40]}"
@@ -139,11 +145,12 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "prizeTotal": None,
         **prize,
         "topPrize": top_prize,
-        "who": target or "공고 확인",
-        "whoType": classify.who_type(target),
+        "who": limit[0] if limit else target or "공고 확인",
+        "whoType": limit[1] if limit else classify.who_type(target),
         "bonus": [],
-        "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요." if welcome else "",
-        "url": info.get("홈페이지:link") or page_url,
+        "note": " ".join(notes),
+        "url": net.notice_url(info.get("홈페이지:link"), page_url),
+        "listing": page_url,
         "tags": [classify.AI_WELCOME_TAG] if welcome else [],
         "verify": [] if "prizeTotal" in prize else ["prize"],
         "source": NAME,
