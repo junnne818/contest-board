@@ -27,10 +27,11 @@ STATE_KEEP_DAYS = 180    # 목록에서 사라진 항목의 기록을 보관하�
 ALERT_AFTER_FAILS = 2    # 소스가 이만큼 연달아 실패하면 사람에게 알린다 (한 번은 일시 장애로 본다)
 SHRINK_MIN = 8           # 소스별 급감 검사는 직전 건수가 이만큼은 될 때만 한다
 EMPTY = (None, "", [], {})
+KRW_PER_USD = 1380       # 참고 환율. classify._TO_USD · assets/page-global.js 와 같은 값
 # 중복을 합칠 때 버려지는 쪽에서 가져오지 않는 필드. verify 가 비어 있다는 것은
 # '확인할 것이 없다'는 뜻이지 빈 칸이 아니므로, 덜 믿을 만한 쪽의 경고로 채우면 안 된다.
 PRIZE_RANGE = ("prizeMin", "prizeMax", "prizeApprox")
-KEEP_OWN = ("id", "title", "source", "verify", "deadlineAlt", "alsoFrom", "checkedAt", "firstSeen")
+KEEP_OWN = ("id", "title", "source", "verify", "deadlineAlt", "alsoFrom", "alsoIds", "checkedAt", "firstSeen")
 
 # 같은 대회가 여러 소스에 있을 때 어느 쪽을 남길지 정하는 신뢰 순위
 SOURCE_RANK = {
@@ -39,6 +40,8 @@ SOURCE_RANK = {
     "wevity": 22,            # 날짜는 정확하지만 상금은 대개 구간으로만 적혀 있다
     "aifilmcontests": 20,
     "devpost": 20,
+    "contestkorea": 18,
+    "cine21": 16,
     "aifactory": 10,
 }
 
@@ -166,7 +169,13 @@ def merge(auto: list[dict], manual: dict) -> list[dict]:
 # 여러 대회가 함께 쓰는 주소 (모음 사이트 · SNS · 설문 · 단축 주소). 주소가 같아도 같은 대회라는 근거가 못 된다.
 SHARED_SITES = ("linkareer.com", "wevity.com", "aifactory.space", "devpost.com", "dacon.io", "instagram.com",
                 "facebook.com", "youtube.com", "naver.com", "naver.me", "kakao.com", "google.com", "forms.gle",
-                "notion.site", "notion.so", "tistory.com", "github.io", "bit.ly", "vo.la", "me2.do", "buly.kr")
+                "notion.site", "notion.so", "tistory.com", "github.io", "bit.ly", "vo.la", "me2.do", "buly.kr",
+                "contestkorea.com", "cine21.com", "festhome.com", "filmfreeway.com", "aifilmcontests.com", "tinyurl.com")
+# 해외 모음 사이트에서 국내 목록으로 옮겨 온 레코드의 출처 (held_in_korea)
+ABROAD = {"aifilmcontests", "devpost"}
+
+
+HANGUL = re.compile("[가-힣]")
 
 
 def words(title: str) -> set[str]:
@@ -176,8 +185,23 @@ def words(title: str) -> set[str]:
 
 def site(record: dict) -> str:
     """대회 공식 홈페이지의 도메인. 여러 대회가 함께 쓰는 주소면 빈 문자열."""
+    if record.get("url") == record.get("listing"):     # 홈페이지를 몰라 모음 사이트의 공고 주소를 넣은 경우
+        return ""
     host = urlsplit(record.get("url") or "").netloc.lower().removeprefix("www.")
     return "" if host.endswith(SHARED_SITES) else host
+
+
+def page_of(record: dict) -> str:
+    """공식 홈페이지에서 이 대회만의 쪽 주소 (첫 화면이면 빈 문자열)."""
+    parts = urlsplit(record.get("url") or "")
+    path = parts.path.rstrip("/")
+    # 관공서 게시판은 '…Article.do?nttId=1' 처럼 물음표 뒤로 글을 가른다. 광고 추적값만 뺀다.
+    query = "&".join(sorted(q for q in parts.query.split("&") if q and not re.match(r"utm|fbclid|gclid|src=|ref=", q)))
+    return f"{site(record)}{path}?{query}" if site(record) and len(path) > 4 else ""
+
+
+# 어느 공모전 제목에나 나오는 말. 이것만 겹쳐서는 같은 대회라는 근거가 못 된다.
+_COMMON = re.compile(r"\d+|ai|the|of|제\d+회|.*(?:공모전?|경진대회|콘테스트|챌린지|어워즈|영상|해커톤|영화제|awards?|contest|festival|challenge|film|video)|콘텐츠|생성형|창작|숏폼|제작|활용|작품|이미지|사진|포스터|음악|디자인|아이디어|대학생|청소년|출품|공모|대회|전국|전국민|국제|2\d{3}년?")
 
 
 def quality(record: dict) -> int:
@@ -188,6 +212,15 @@ def quality(record: dict) -> int:
     points += 5 if record.get("start") else 0
     points += 5 if record.get("deadline") else 0
     return points - 5 * len(record.get("verify") or [])
+
+
+_KINDS = re.compile(r"영상|숏폼|영화|사진|포스터|음악|작곡|웹툰|창업|논문|아이디어|이미지|디자인|에세이|수필|소설|슬로건|네이밍|게임|캐릭터|코딩|해커톤")
+
+
+def other_kind(a: str, b: str) -> bool:
+    """제목에 적힌 결과물이 서로 다른가 ('서울 청년 AI 영상 공모전' · '서울 청년 창업 경진대회')."""
+    ka, kb = ({"영상" if k in ("숏폼", "영화") else k for k in _KINDS.findall(t or "")} for t in (a, b))
+    return bool(ka and kb and not ka & kb)
 
 
 def same_contest(a: dict, b: dict) -> bool:
@@ -205,8 +238,16 @@ def same_contest(a: dict, b: dict) -> bool:
         return True
     if len(ta) < 8 or len(tb) < 8:
         return False
+    if other_kind(a["title"], b["title"]):
+        return False
+    ra, rb = (set(re.findall("|".join(classify._REGIONS), r["title"])) for r in (a, b))
+    if ra and rb and not ra & rb:                      # '서울시 AI 영상 …' · '부산시 AI 영상 …'
+        return False
     da, db = a.get("deadline"), b.get("deadline")
-    if ta in tb or tb in ta:
+    short = a["title"] if len(ta) <= len(tb) else b["title"]
+    named = any(not _COMMON.fullmatch(w) for w in words(re.sub(r"[()\[\]]", " ", short)))
+    # 'AI 콘텐츠 공모전' 처럼 흔한 말뿐인 제목은 어느 제목에나 들어 있다. 주최나 홈페이지까지 같아야 한다.
+    if (ta in tb or tb in ta) and (named or (a.get("host") and a.get("host") == b.get("host")) or (site(a) and site(a) == site(b))):
         if not da or not db:
             return True
         try:
@@ -215,6 +256,18 @@ def same_contest(a: dict, b: dict) -> bool:
             return True
     if not da or da != db:
         return False
+    if site(a) and site(a) == site(b) and bool(HANGUL.search(ta)) != bool(HANGUL.search(tb)):
+        return True                                    # 한쪽은 한글, 한쪽은 영어 이름으로 올라온 같은 대회
+    own = {w for w in words(re.sub(r"[()]", " ", a["title"])) & words(re.sub(r"[()]", " ", b["title"])) if not _COMMON.fullmatch(w)}
+    # 흔한 말을 뺀 고유한 낱말이 한쪽에 다 들어 있다: '왕건카레 AI 숏폼 공모' · '[왕건카레] 전국 AI 숏폼 공모전'
+    ua, ub = ({w for w in words(r["title"]) if not _COMMON.fullmatch(w)} for r in (a, b))
+    na, nb = (set(re.findall(r"\d+", " ".join(words(r["title"])))) for r in (a, b))      # '시즌 1' · '시즌 2' 는 다른 대회다
+    unique = ua == ub and any(len(w) >= 3 and not re.match("|".join(classify._REGIONS), w) for w in ua)     # 이름 하나뿐이면 지명은 안 된다
+    if (len(ua & ub) >= 2 or unique) and (na <= nb or nb <= na) and (ua <= ub or ub <= ua) and len(ua & ub) / len(ua | ub) >= 0.6 \
+            and not re.search(r"부문|트랙", a["title"] + b["title"]):
+        return True
+    if own and (na <= nb or nb <= na) and page_of(a) and page_of(a) == page_of(b):
+        return True                                    # 공고 쪽 주소와 고유한 이름이 같다: '도보고 드라마 어워즈' · 'Dobogo … (도보고 …)'
     if re.findall(r"\d+", ta) == re.findall(r"\d+", tb) and SequenceMatcher(None, ta, tb).ratio() >= 0.9:
         return True                                    # 숫자가 다르면('시즌 1' · '시즌 2') 다른 대회다
     # 소스마다 낱말 순서와 덧붙임이 다르다: 'VIVID RE:PLAY 2.5 AI 영상 창작 공모전' 과
@@ -223,15 +276,34 @@ def same_contest(a: dict, b: dict) -> bool:
     if re.findall(r"\d+", " ".join(sorted(wa))) != re.findall(r"\d+", " ".join(sorted(wb))):
         return False
     overlap = len(wa & wb) / len(wa | wb)
+    if not own and not (site(a) and site(a) == site(b)):
+        return False                                   # 겹치는 말이 'AI 영상 공모전' 뿐이다
     # 공식 홈페이지가 같으면 낱말이 조금 달라도('숏드라마' · '웹드라마') 같은 대회로 본다.
     return overlap >= (0.6 if site(a) and site(a) == site(b) else 0.8)
 
 
-def dedupe(records: list[dict]) -> tuple[list[dict], int]:
-    """중복을 하나로 합친다. 남는 쪽의 빈 칸만 버려지는 쪽 값으로 채운다."""
+def days_apart(a: str | None, b: str | None) -> int:
+    try:
+        return abs((date.fromisoformat(a or "") - date.fromisoformat(b or "")).days)
+    except ValueError:
+        return 0
+
+
+def dedupe(records: list[dict], cutoff: str = "") -> tuple[list[dict], int]:
+    """중복을 하나로 합친다. 남는 쪽의 빈 칸만 버려지는 쪽 값으로 채운다.
+
+    cutoff 전에 마감된 쪽은 아직 열려 있는 쪽을 이기지 못한다. 연장된 대회의 옛 공고가
+    새 공고를 삼켜 목록에서 통째로 사라지는 일을 막는다. 날짜가 다르면 확인 표시를 붙인다.
+    """
+    def rank(record: dict):
+        source = record.get("source")
+        # 해외 목록에서 옮겨 온 것은 대표 상금만 아는 영어 소개다. 국내 공고가 있으면 늘 국내 쪽을 남긴다.
+        return (not ("" < (record.get("deadline") or "") < cutoff), source == "manual",
+                source not in ABROAD, quality(record))
+
     kept: list[dict] = []
     merged = 0
-    for record in sorted(records, key=quality, reverse=True):
+    for record in sorted(records, key=rank, reverse=True):
         twin = next((k for k in kept if k["id"] == record["id"] or same_contest(k, record)), None)
         if twin is None:
             kept.append(dict(record))
@@ -244,7 +316,12 @@ def dedupe(records: list[dict]) -> tuple[list[dict], int]:
             if exact_prize and key in PRIZE_RANGE:
                 continue                               # 정확한 금액이 있으면 구간 표시는 받지 않는다
             twin[key] = value
-        if record.get("source") and record.get("source") != twin.get("source"):
+        if days_apart(twin.get("deadline"), record.get("deadline")) > 1:
+            twin["verify"] = sorted({*(twin.get("verify") or []), "deadline"})
+            twin.setdefault("deadlineAlt", record["deadline"])
+        if record["id"] != twin["id"] and record["id"] not in twin.get("alsoIds", []):
+            twin.setdefault("alsoIds", []).append(record["id"])
+        if record.get("source") and record["source"] != twin.get("source") and record["source"] not in twin.get("alsoFrom", []):
             twin.setdefault("alsoFrom", []).append(record["source"])
     return kept, merged
 
@@ -255,17 +332,64 @@ def cross_check(records: list[dict], other: dict | None, state: dict | None = No
     한쪽이 먼저 마감되어 목록에서 빠지면 견줄 상대가 없어진다. 그 뒤에도 표시가 남도록 state 에 기억한다.
     """
     state = {} if state is None else state
-    theirs = {normalize(r.get("title", "")): r.get("deadline") for r in (other or {}).get("contests", [])}
+    theirs: dict[str, tuple[set, str | None]] = {}
+    for r in (other or {}).get("contests", []):
+        theirs[normalize(r.get("title", ""))] = ({r.get("id"), *r.get("alsoIds", [])}, r.get("deadline"))
     for record in records:
         entry = state.get(record["id"], {})
-        there = theirs.get(normalize(record.get("title", ""))) or entry.get("deadlineAlt")
-        record.pop("deadlineAlt", None)
+        ids, there = theirs.get(normalize(record.get("title", "")), (set(), None))
+        if record["id"] in ids:                        # 우리가 옮겨 실은 어제의 사본이다. 다른 의견이 아니다
+            there = None
+        there = there or entry.get("deadlineAlt")
+        noted = record.pop("deadlineAlt", None)        # dedupe 가 적어 둔, 같은 목록 안의 다른 날짜
         if there and record.get("deadline") and there != record["deadline"]:
             record["verify"] = sorted({*(record.get("verify") or []), "deadline"})
             record["deadlineAlt"] = there
             state.setdefault(record["id"], {})["deadlineAlt"] = there
         else:
             entry.pop("deadlineAlt", None)
+            if noted and noted != record.get("deadline") and "deadline" in (record.get("verify") or []):
+                record["deadlineAlt"] = noted
+
+
+def held_in_korea(bundle: dict | None) -> list[dict]:
+    """해외 목록 가운데 국내에서 열리는 대회를 국내 목록의 형식으로 옮긴다.
+
+    부산국제단편영화제처럼 국내 모음 사이트에는 없고 해외 모음 사이트에만 올라오는 대회가 있다.
+    개최지가 한국이면 두 목록에 모두 싣는다. 국내 소스에도 있으면 dedupe 가 국내 쪽을 남긴다.
+    """
+    moved = []
+    for r in (bundle or {}).get("contests", []):
+        if not classify.KOREAN_PLACE.search(r.get("place") or ""):
+            continue
+        cash = r.get("cash")
+        fee = r.get("feeText") or ""
+        moved.append({
+            "id": r["id"],
+            "title": classify.korean_title(r["title"], r.get("org", "")) or r["title"],
+            "host": classify.korean_title(r.get("org", "")) or r.get("org") or "미상",
+            "hostType": "기타",
+            "cat": "AI영상·콘텐츠",
+            "start": None,
+            "deadline": r.get("deadline"),
+            "prizeTotal": round(cash * KRW_PER_USD, -4) if cash else None,
+            "prizeApprox": bool(cash),
+            "topPrize": "해외 모음 사이트에 적힌 대표 상금이에요. 총액은 공고에서 확인하세요" if cash
+            else "현금 상금 없음" if cash == 0 else "공고 확인 필요",
+            "who": r.get("who") or "공고 확인",
+            "whoType": {"전세계 누구나": "전국민", "지역 제한": "지역·소속한정"}.get(r.get("whoType"), "공고 확인"),
+            "fee": r.get("fee"),
+            "feeText": fee,
+            "bonus": [],
+            "note": r.get("note") or "",
+            "url": r["url"],
+            "listing": r.get("listing") or r["url"],
+            "tags": [],
+            "alias": f"{r['title']} {r.get('alias') or ''}".strip(),
+            "verify": [v for v in r.get("verify") or [] if v != "fee"],
+            "source": r["source"],
+        })
+    return moved
 
 
 def apply_overrides(records: list[dict], overrides: dict) -> list[str]:
@@ -278,7 +402,7 @@ def apply_overrides(records: list[dict], overrides: dict) -> list[str]:
     used: set[str] = set()
     for record in records:
         title = normalize(record.get("title", ""))
-        key = record["id"] if record["id"] in overrides else by_title.get(title)
+        key = next((i for i in (record["id"], *record.get("alsoIds", [])) if i in overrides), None) or by_title.get(title)
         if key is None:                                # 회차 · 괄호 표기가 다른 경우
             key = next((original for short, original in by_title.items()
                         if len(short) >= 8 and (short in title or title in short)), None)
@@ -363,7 +487,7 @@ def shrunken(auto: list[dict], previous: dict | None, today: str, grace_days: in
     def tally(records):
         count: dict[str, int] = {}
         for record in records:
-            for name in [record.get("source", "?"), *record.get("alsoFrom", [])]:
+            for name in {record.get("source", "?"), *record.get("alsoFrom", [])}:
                 count[name] = count.get(name, 0) + 1
         return count
     before, now = tally(still_open(previous, today, grace_days)), tally(auto)
@@ -373,6 +497,16 @@ def shrunken(auto: list[dict], previous: dict | None, today: str, grace_days: in
 
 # ── 쓰기 ─────────────────────────────────────────────────────────────
 
+def fill_gaps(auto: list[dict], previous: dict | None, partial: set[str], read: set[str]) -> list[dict]:
+    """일부 쪽만 못 읽은 소스에서, 직전 목록에는 있었고 이번에 열어 보지 못한 대회를 돌려준다.
+
+    읽고 나서 뺀 공고(read)는 되살리지 않는다. 다음 수집에서 읽히면 새 내용으로 바뀐다.
+    """
+    have = {r["id"] for r in auto}
+    return [r for r in (previous or {}).get("contests", [])
+            if r.get("source") in partial and r["id"] not in have and r["id"] not in read]
+
+
 def carry_over(auto: list[dict], previous: dict | None, failed: set[str]) -> tuple[list[dict], int]:
     """실패한 소스의 자리를 직전 번들의 같은 소스 레코드로 메운다.
 
@@ -381,15 +515,17 @@ def carry_over(auto: list[dict], previous: dict | None, failed: set[str]) -> tup
     """
     if not failed or not previous:
         return auto, 0
-    kept = [r for r in previous.get("contests", []) if r.get("source") in failed]
+    have = {r["id"] for r in auto}
+    kept = [r for r in previous.get("contests", []) if r.get("source") in failed and r["id"] not in have]
     return auto + kept, len(kept)
 
 
-def keep_last_day(auto: list[dict], previous: dict | None, today: str) -> list[dict]:
+def keep_last_day(auto: list[dict], previous: dict | None, today: str, read: set[str] = frozenset()) -> list[dict]:
     """오늘 마감인데 이번 수집에 없는 대회. 마감 당일에 목록에서 먼저 빼는 모음 사이트가 있다(위비티)."""
     seen = {r["id"] for r in auto}
     return [r for r in (previous or {}).get("contests", [])
-            if r.get("deadline") == today and r["id"] not in seen and r.get("source") != "manual"]
+            if r.get("deadline") == today and r["id"] not in seen and r["id"] not in read and r.get("source") != "manual"
+            and not any(same_contest(r, new) for new in auto)]      # 다른 곳에 같은 대회가 있다. 마감이 연장됐을 수 있다
 
 
 def write_bundle(path: Path, var: str, records: list[dict], meta: dict, generated: str | None = None) -> None:
@@ -487,7 +623,8 @@ def save_state(path: Path, state: dict, health: dict | None = None) -> None:
 
 def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path = ROOT,
           dry_run: bool = False, force: bool = False,
-          failed: set[str] | None = None, tracked_since: str | None = None, all_failed: bool = False) -> bool:
+          failed: set[str] | None = None, tracked_since: str | None = None, all_failed: bool = False,
+          recollected: bool = True) -> bool:
     """한 페이지의 번들을 만든다. 건수 확인에 걸려 쓰지 않았으면 False."""
     data = root / "data"
     before = read_bundle(data / page.bundle)
@@ -495,7 +632,7 @@ def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path =
     auto, reused = carry_over(auto, before, failed or set())
     if reused:
         print(f"  · 실패한 소스({', '.join(sorted(failed))})의 직전 수집분 {reused}건을 유지")
-    last_day = keep_last_day(auto, before, today)
+    last_day = keep_last_day(auto, before, today, net.ids_read)
     if last_day:
         print(f"  · 오늘 마감이라 유지 {len(last_day)}건")
         auto = auto + last_day
@@ -506,7 +643,8 @@ def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path =
 
     manual = load_manual(data / page.manual)
     records = merge(auto, manual)
-    records, duplicates = dedupe(records)
+    cutoff = (date.fromisoformat(today) - timedelta(days=page.grace_days)).isoformat()
+    records, duplicates = dedupe(records, cutoff)
     unused = apply_overrides(records, manual["overrides"])
     if unused:
         print(f"  · 적용되지 않은 override {len(unused)}개 (대회가 끝났거나 제목이 바뀜): " + ", ".join(unused[:5]))
@@ -546,11 +684,14 @@ def build(page: Page, auto: list[dict], *, today: str, state: dict, root: Path =
         # 기록을 시작한 날 본 대회는 '새로 올라온 것'이 아니라 원래 있던 것이다.
         "trackedSince": tracked_since,
     }
+    if not recollected and before:                     # 보정만 다시 얹었다. 새로 모은 것처럼 적으면 다음 수집을 건너뛴다
+        old = before.get("_meta", {})
+        meta.update({key: old[key] for key in ("warnings", "staleSources") if key in old})
     if dry_run:
         print(f"  (dry-run) {page.bundle} 을 쓰지 않았습니다")
         return True
     # 한 곳도 못 읽었으면 새 목록이 아니다. '오늘 업데이트'라고 적지 않는다.
-    write_bundle(data / page.bundle, page.var, records, meta, (before or {}).get("generatedAt") if all_failed else None)
+    write_bundle(data / page.bundle, page.var, records, meta, (before or {}).get("generatedAt") if all_failed or not recollected else None)
     version = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
     if not stamp_html(root / page.html, f"data/{page.bundle}", version):
         print(f"  ! {page.html} 에서 data/{page.bundle} 스크립트 태그를 찾지 못했습니다")

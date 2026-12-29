@@ -53,7 +53,8 @@
       { key: 'cash', label: '현금 상금 있음', test: c => c.cash > 0 },
       { key: 'room', label: '2주 넘게 남음', test: c => c.left !== null && c.left >= 14 }
     ],
-    searchFields: c => [c.title, c.org, c.cat, c.who, c.note, c.prizeText, c.feeText].concat(c.tags || []),
+    searchFields: c => [c.title, c.org, c.cat, c.who, c.note, c.prizeText, c.feeText, c.alias].concat(c.tags || []),
+    other: { file: 'data/kr.js', dataVar: 'KR_DATA', page: 'index.html', label: '국내' },
 
     filters: items => [
       { id: 'due', label: '마감', single: true, options: [

@@ -30,7 +30,7 @@
     if (c.prizeMin != null && c.prizeMax != null) return `${won(c.prizeMin)}~${won(c.prizeMax)}`;
     if (c.prizeMin != null) return `${won(c.prizeMin)} 이상`;
     if (c.prizeMax != null) return `${won(c.prizeMax)} 이하`;
-    if (c.prizeTotal != null) return won(c.prizeTotal);
+    if (c.prizeTotal != null) return `약 ${won(c.prizeTotal)}`;            // 달러로 적힌 상금을 바꾼 값
     return '상금은 공고에서 확인';
   }
 
@@ -61,7 +61,8 @@
       { key: 'big', label: '상금 1천만원 이상', test: inPrize(1000 * MAN, Infinity) },
       { key: 'room', label: '2주 넘게 남음', test: c => c.left !== null && c.left >= 14 }
     ],
-    searchFields: c => [c.title, c.host, c.cat, c.who, c.note].concat(c.tags || []),
+    searchFields: c => [c.title, c.host, c.cat, c.who, c.note, c.alias].concat(c.tags || []),
+    other: { file: 'data/global.js', dataVar: 'GLOBAL_DATA', page: 'global.html', label: '해외' },
 
     filters: items => [
       { id: 'due', label: '마감', single: true, options: [
@@ -96,7 +97,7 @@
     summary: (c, ui) => [ui.dueText(c), `총상금 ${prizeLabel(c)}`, c.host].filter(Boolean).join(' · '),
 
     prizeLine: c => (prizeValue(c) === null ? `<span class="none">${esc(prizeLabel(c))}</span>` : `<b>${esc(prizeLabel(c))}</b>`),
-    badges: c => (c.prizeNote ? '<span class="badge">전액 현금 아님</span>' : '') + (c.whoType === '지역·소속한정' ? '<span class="badge">참가 제한 있음</span>' : '') + (c.tags || []).filter(tag => /AI 활용 가능|채용/.test(tag))
+    badges: c => (c.prizeNote ? '<span class="badge">전액 현금 아님</span>' : '') + (c.whoType === '지역·소속한정' ? '<span class="badge">참가 제한 있음</span>' : '') + (c.fee === 'paid' ? '<span class="badge">참가비 있음</span>' : '') + (c.tags || []).filter(tag => /AI 활용 가능|채용/.test(tag))
       .map(tag => `<span class="badge">${esc(tag)}</span>`).join(''),
 
     columns: [
@@ -115,6 +116,7 @@
       ['총상금', `<b>${esc(prizeLabel(c))}</b>` + (c.topPrize && c.topPrize !== '공고 확인 필요' ? `<small>${esc(c.topPrize)}</small>` : '') +
         (c.prizeNote ? `<small>공고 문장: <q>${esc(c.prizeNote)}</q></small>` : '')],
       ['참가 대상', esc(/^(기타|공고 확인)$/.test(c.who) ? '공고에서 확인' : c.who)],
+      c.feeText ? ['참가비', esc(c.feeText)] : null,
       ['작품 권리', (c.rights && c.rights.length ? c.rights.map(line => `<q>${esc(line)}</q>`).join('') + '<small>공고에서 그대로 옮긴 문장이에요. ' : '<small>')
         + '전체 조건은 공고와 첨부파일에서 확인하세요</small>'],
       ['분야', esc(c.cat)],

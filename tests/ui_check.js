@@ -339,6 +339,50 @@ function check(label, actual, expected) {
   check('자바스크립트 오류 없음', errors, []);
   check('외부 요청 없음', external, []);
 
+  /* ── 어느 목록에서 찾아도 나오는가 ─────────────── */
+  console.log('두 목록을 오가는 검색');
+  // 국내에서 열리는 영화제가 두 목록에 함께 실린 상태
+  const both = path.join(site, 'both');
+  for (const name of ['index.html', 'global.html', 'assets']) fs.cpSync(path.join(site, name), path.join(both, name), { recursive: true });
+  fs.mkdirSync(path.join(both, 'data'));
+  fs.writeFileSync(path.join(both, 'data', 'kr.js'), bundle('KR_DATA', KR.concat(kr('k8', '가상국제단편영화제 AI 경쟁부문', day(60), { alias: 'Gasang International Short Film Festival', fee: 'paid', feeText: '참가비 €15' }))));
+  fs.writeFileSync(path.join(both, 'data', 'global.js'), bundle('GLOBAL_DATA', GLOBAL.concat(gl('k8', 'Gasang International Short Film Festival AI Competition', day(60), { fee: 'paid', alias: '가상 국제 단편 영화제' }))));
+  const finder = await context.newPage();
+  const found = () => finder.locator('.entry h3').allInnerTexts();
+  await finder.goto(url('both/index.html') + '?q=' + encodeURIComponent('gasang'));
+  check('국내 — 영어 이름으로도 찾음', await found(), ['가상국제단편영화제 AI 경쟁부문']);
+  check('국내 — 참가비 배지', (await finder.locator('.entry').first().innerText()).includes('참가비'), true);
+  await finder.goto('about:blank');
+  await finder.goto(url('both/index.html') + '?q=' + encodeURIComponent('가상 국제 단편'));
+  check('국내 — 띄어쓰기가 달라도 찾음', (await found()).length, 1);
+  await finder.goto('about:blank');
+  await finder.goto(url('both/index.html') + '?q=Weekly');
+  await finder.waitForSelector('#rOther a');
+  check('국내에 없으면 해외 목록에 있다고 알림', [(await found()).length, (await finder.locator('#rOther').innerText()).includes('해외 목록에도 1개')], [0, true]);
+  await finder.click('#rOther a');
+  await finder.waitForSelector('.entry');
+  check('누르면 해외에서 바로 검색됨', await found(), ['Weekly Remix']);
+  // 저쪽에서 예전에 골라 둔 필터가 결과를 가리면 '없는 대회'로 보인다
+  await finder.goto(url('both/global.html'));
+  await finder.evaluate(() => { const b = document.querySelector('.chip[data-group="due"][data-key="d7"]'); b.click(); });
+  await finder.goto('about:blank');
+  await finder.goto(url('both/global.html') + '?q=gasang');
+  check('기억해 둔 필터가 있어도 검색 결과가 보임', (await found()).length, 1);
+  await finder.click('#rViews [data-view="table"]');
+  await finder.click('#rViews [data-view="card"]');
+  await finder.reload();
+  await finder.goto('about:blank');
+  await finder.goto(url('both/global.html'));
+  check('기억해 둔 필터는 지워지지 않음', await finder.locator('.chip[data-group="due"][data-key="d7"]').getAttribute('aria-pressed'), 'true');
+  await finder.fill('#rQuery', 'gasang');
+  await finder.waitForSelector('[data-act="unfilter"]');
+  check('조건 때문에 가려진 결과가 있으면 알림', (await finder.locator('.blank').innerText()).includes('1개가 가려져'), true);
+  await finder.click('[data-act="unfilter"]');
+  check('조건만 지우면 검색어는 남음', [(await found()).length, await finder.inputValue('#rQuery')], [1, 'gasang']);
+  await finder.fill('#rQuery', 'Gāsang');
+  check('억양 부호가 달라도 찾음', (await found()).length, 1);
+  await finder.close();
+
   /* ── 좁은 화면 ──────────────────────────────────── */
   console.log('좁은 화면 (390px)');
   const phone = await browser.newContext({ timezoneId: 'Asia/Seoul', viewport: { width: 390, height: 800 }, deviceScaleFactor: SHOTS ? 2 : 1,

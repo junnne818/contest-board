@@ -17,6 +17,14 @@
 
   /* 수집한 문자열은 전부 이 함수를 거쳐 innerHTML 에 들어간다.
      제목에 꺾쇠가 든 공모전이 실제로 있고, 외부에서 긁어 온 값이기도 하다. */
+  /* 검색 대상 글. 붙여 쓴 것도 넣어 띄어쓰기가 달라도 찾는다. */
+  const fold = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
+    .toLowerCase().replace(/[‘’]/g, "'").replace(/[‐-―]/g, '-');      // 'Dobogó' 를 dobogo 로도 찾는다
+  const searchText = fields => {
+    const text = fold(fields.filter(Boolean).join(' '));
+    return text + ' ' + text.replace(/\s+/g, '');
+  };
+
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ESCAPES[ch]);
   const pad2 = n => String(n).padStart(2, '0');
   const safeUrl = url => (/^https?:\/\//i.test(url || '') ? url : '#');
@@ -160,7 +168,7 @@
     const applied = new Set(store.read('done', []));
     const items = records.map(rec => {
       const item = Object.assign({}, rec, { left: daysLeft(rec.deadline), weight: cfg.weight(rec), isNew: isNew(rec) });
-      item.haystack = cfg.searchFields(item).filter(Boolean).join(' ').toLowerCase();
+      item.haystack = searchText(cfg.searchFields(item));
       return item;
     });
     const byId = new Map(items.map(c => [String(c.id), c]));
@@ -178,6 +186,7 @@
 
     /* 어느 모음 사이트에서 본 공고인지 이름으로 밝힌다. */
     const SITES = { 'linkareer.com': '링커리어', 'www.wevity.com': '위비티', 'aifactory.space': '인공지능팩토리',
+      'www.contestkorea.com': '콘테스트코리아', 'cine21.com': '씨네21', 'filmmakers.festhome.com': 'Festhome',
       'aifilmcontests.com': 'AI Film Contests', 'devpost.com': 'Devpost' };
     const siteName = url => {
       try {
@@ -206,7 +215,12 @@
        '내 조건'을 한 번 맞춰 두면 매번 다시 고르지 않아도 된다. 지금은 없는 선택지는 버린다. */
     let back = null;                                  // 공고를 보고 뒤로 온 경우: 떠나기 전 조건 그대로
     try { back = history.state && history.state.ui; } catch (e) { /* 주소 기록을 못 쓰는 환경 */ }
-    const saved = back || store.read('ui', {}) || {};
+    const asking = back ? '' : (new URLSearchParams(location.search).get('q') || '').slice(0, 80);
+    /* 다른 목록에서 검색어를 들고 온 경우: 기억해 둔 필터가 결과를 가리지 않게 비우고 연다.
+       무언가 고르기 전까지는 기억해 둔 조건을 덮어쓰지 않는다. */
+    let visiting = back ? Boolean(back.visiting) : Boolean(asking);
+    const memory = store.read('ui', {}) || {};
+    const saved = back || (visiting ? { sort: memory.sort, view: memory.view } : memory);
     const savedPicks = g => (saved.picks && Array.isArray(saved.picks[g.id]) ? saved.picks[g.id] : [])
       .map(String).filter(key => g.options.some(o => String(o.key) === key));
     /* 마감일도 없고 상시 접수도 아니면 지금 낼 수 있는지 알 수 없다. 따로 모아 둔다. */
@@ -219,7 +233,7 @@
     ]);
     const asked = new URLSearchParams(location.search).get('tab');
     const state = {
-      query: back ? String(back.query || '') : '',
+      query: back ? String(back.query || '') : asking,
       quick: [back && back.quick, asked, 'all'].find(k => quick.some(q => q.key === k)),
       day: null,
       sort: cfg.sorts.some(s => s.key === saved.sort) ? saved.sort : cfg.sorts[0].key,
@@ -239,8 +253,8 @@
     const remember = () => {
       const ui = { sort: state.sort, view: state.view, hideDone: state.hideDone,
         picks: Object.fromEntries(groups.map(g => [g.id, [...state.picks[g.id]]])) };
-      store.write('ui', ui);
-      setHistory({ ui: Object.assign({ query: state.query, quick: state.quick, showClosed: state.showClosed }, ui) });
+      store.write('ui', visiting ? Object.assign({}, memory, { sort: ui.sort, view: ui.view }) : ui);
+      setHistory({ ui: Object.assign({ query: state.query, quick: state.quick, showClosed: state.showClosed, visiting }, ui) });
     };
     const activeCount = () =>
       groups.reduce((n, g) => n + state.picks[g.id].size, 0) + FLAGS.filter(f => state[f.key]).length;
@@ -287,6 +301,7 @@
           <button data-view="table" aria-pressed="false">표</button>
         </div>
       </div>
+      <div id="rOther"></div>
       <div id="rView"></div>
       <dialog class="modal" id="rModal" aria-labelledby="rModalTitle">
         <button class="modal__x" data-act="close" aria-label="닫기">${ICON.close}</button>
@@ -303,7 +318,7 @@
 
     /* ── 필터 · 정렬 ──────────────────────────────── */
     function visible() {
-      const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+      const words = fold(state.query).split(/\s+/).filter(Boolean);
       const everywhere = words.length && state.quick === 'all';      // 검색은 마감일을 모르는 것까지 찾는다
       const list = items.filter(c => {
         if (!state.showClosed && isClosed(c)) return false;
@@ -516,6 +531,30 @@
       }
     }
 
+    /* 찾는 대회가 반대쪽 목록에만 있을 수 있다. 검색할 때 그쪽도 세어 알려준다. */
+    let otherItems = null;
+    function paintOther(list) {
+      const slot = $('rOther');
+      const words = fold(state.query).split(/\s+/).filter(Boolean);
+      slot.innerHTML = '';
+      if (!words.length || !cfg.other || !bundle) return;
+      if (!otherItems) {
+        otherItems = [];
+        const tag = document.createElement('script');
+        tag.src = `${cfg.other.file}?v=${todayIso}`;
+        tag.onload = () => {
+          otherItems = ((window[cfg.other.dataVar] || {}).contests || [])
+            .filter(c => !byId.has(String(c.id)) && !(daysLeft(c.deadline) < 0))
+            .map(c => searchText([c.title, c.host, c.org, c.cat, c.who, c.note, c.prizeText, c.feeText, c.alias].concat(c.tags || [])));
+          paintOther(visible());
+        };
+        document.head.appendChild(tag);
+        return;
+      }
+      const n = otherItems.filter(text => words.every(w => text.includes(w))).length;
+      if (n) slot.innerHTML = `<a class="other" href="${cfg.other.page}?q=${encodeURIComponent(state.query.trim())}">${cfg.other.label} 목록에도 ${n}개 있어요 <b>보기</b></a>`;
+    }
+
     function draw(list) {
       paintCounts();
       const total = document.getElementById('total');
@@ -531,10 +570,16 @@
       remember();
 
       const view = $('rView');
+      paintOther(list);
       if (!bundle) view.innerHTML = '';
       else if (!list.length) {
-        view.innerHTML = `<div class="blank"><b>${esc(cfg.text.empty)}</b>조건을 줄이면 더 볼 수 있어요.
-          <button class="btn" data-act="reset">전체 보기</button></div>`;
+        const words = fold(state.query).split(/\s+/).filter(Boolean);
+        const hidden = words.length ? items.filter(c => !isClosed(c) && words.every(w => c.haystack.includes(w))).length : 0;
+        view.innerHTML = hidden
+          ? `<div class="blank"><b>고른 조건 때문에 ${hidden}개가 가려져 있어요</b>검색어는 그대로 두고 조건만 지울 수 있어요.
+            <button class="btn" data-act="unfilter">조건만 지우기</button></div>`
+          : `<div class="blank"><b>${esc(cfg.text.empty)}</b>조건을 줄이면 더 볼 수 있어요.
+            <button class="btn" data-act="reset">전체 보기</button></div>`;
       } else if (state.view === 'table') {
         view.innerHTML = tableHTML(list);
       } else if (state.view === 'calendar') {
@@ -630,6 +675,7 @@
       const el = event.target.closest('[data-act], [data-quick], [data-group], [data-flag], [data-view], [data-day]');
       if (!el || !root.contains(el)) return;
 
+      if (el.dataset.group || el.dataset.flag || el.dataset.act === 'reset' || el.dataset.act === 'unfilter') visiting = false;
       if (el.dataset.quick) {
         state.quick = el.dataset.quick;
         el.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -672,9 +718,8 @@
         if (act === 'done' && item) { toggle(applied, item.id); store.write('done', [...applied]); }
         if (act === 'star' || act === 'done') paintMine();
         if (act === 'apply') { state.filtersOpen = false; syncControls(); $('rCount').focus({ preventScroll: true }); $('rPanel').scrollIntoView({ block: 'start' }); return; }
-        if (act === 'reset') {
-          state.query = '';
-          $('rQuery').value = '';
+        if (act === 'reset' || act === 'unfilter') {
+          if (act === 'reset') { state.query = ''; $('rQuery').value = ''; }
           Object.values(state.picks).forEach(set => set.clear());
           state.quick = 'all'; state.showClosed = false; state.hideDone = false;
         }

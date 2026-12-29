@@ -2,12 +2,13 @@
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from radar import classify, dates, net, sources  # noqa: E402
-from radar.sources import aifactory, aifilmcontests, devpost, linkareer, wevity  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, cine21, contestkorea, devpost, linkareer, wevity  # noqa: E402
 
 TODAY = "2026-12-23"
 
@@ -42,35 +43,76 @@ class ClassifyTests(unittest.TestCase):
 
     def test_board_posts_that_are_not_contests(self):
         for title in ("뉴테이크 AI 영상 공모전", "DEEPX NPU Physical AI Challenge 2027", "한국인공지능올림피아드 (KOAI) 2027",
-                      "아시아창의력올림피아드 참가자 모집", "AI 신약개발 캠프"):
+                      "아시아창의력올림피아드 참가자 모집", "AI 신약개발 캠프", "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전"):
             self.assertTrue(classify.looks_like_contest(title), title)
         for title in ("한국AI융합사회복지평생교육협회 자원봉사자(경기북부) 모집", "AI 서포터즈 3기",
                       "공모전 준비 중이라면? AI 교정 서비스와 함께!"):
             self.assertFalse(classify.looks_like_contest(title), title)
 
-    def test_ai_contest(self):
-        banned = ("생성형 AI로 만든 작품은 응모 불가", "AI 사용 불가: 생성형 AI 활용 제작물은 전면 제외",
-                  "AI로 생성한 이미지는 접수받지 않습니다")
-        for text in banned:
-            self.assertEqual(classify.ai_contest(text), (False, "AI 생성물 응모 금지"), text)
-        self.assertEqual(classify.ai_contest("제출 형식: PSD, AI 파일")[0], False)
-        allowed = ("AI 부문 신설. 일반 부문은 AI 사용 금지", "생성형 AI를 활용한 영상",
-                   "약관 미동의 시 심사에서 제외됩니다.\nAI 사용 내역이 사실과 다르면 심사에서 제외합니다",
-                   "생성형 AI는 창작 과정에서의 보조 수단으로 활용 가능하며")
-        for text in allowed:
-            self.assertTrue(classify.ai_contest(text)[0], text)
+    def test_bans_and_permissions(self):
+        """(싣는가) — 제목에 AI 가 없는 공모전의 본문 문장."""
+        for text in ("AI 도구를 자유롭게 활용할 수 있어 전공과 관계없이 누구나 참여할 수 있습니다",
+                     "직접 촬영·편집 또는 AI 활용 모두 가능합니다", "직접 촬영한 영상과 AI로 만든 영상 모두 환영합니다",
+                     "생성형 AI 사용 가능", "AI를 활용한 작품도 응모 가능합니다", "AI 활용 여부 무관"):
+            self.assertEqual(classify.judge(text, "어느 공모전"), (True, classify.WELCOME_NOTE, ""), text)
+        for text in ("생성형 AI로 만든 작품은 응모 불가", "AI 사용 불가: 생성형 AI 활용 제작물은 전면 제외",
+                     "AI로 생성한 이미지는 접수받지 않습니다", "제출 형식: PSD, AI 파일", "AI 활용 가능 여부를 기재해 주세요",
+                     "생성형 AI는 창작 과정에서의 보조 수단으로 활용 가능하며", "AI 활용 가능 (단, 보조 수단에 한함)",
+                     "AI 활용 가능.\nAI로 생성한 이미지는 접수받지 않습니다", "심사위원: AI 전문가", "DAILY 사용 가능", "",
+                     "영상의 최대 30%까지 AI 기반 요소를 포함할 수 있습니다"):
+            self.assertFalse(classify.judge(text, "어느 공모전")[0], text)
 
-    def test_ai_welcome_means_ai_made_works_are_accepted(self):
-        welcome = ("AI 도구를 자유롭게 활용할 수 있어 전공과 관계없이 누구나 참여할 수 있습니다",
-                   "직접 촬영·편집 또는 AI 활용 모두 가능합니다", "직접 촬영한 영상과 AI로 만든 영상 모두 환영합니다",
-                   "생성형 AI 사용 가능", "AI를 활용한 작품도 응모 가능합니다", "AI 활용 여부 무관")
-        for text in welcome:
-            self.assertTrue(classify.ai_welcome(text), text)
-        not_welcome = ("AI 활용 가능 여부를 기재해 주세요", "생성형 AI는 창작 과정에서의 보조 수단으로 활용 가능하며",
-                       "AI 활용 가능 (단, 보조 수단에 한함)", "AI 활용 가능.\nAI로 생성한 이미지는 접수받지 않습니다",
-                       "영상의 최대 30%까지 AI 기반 요소를 포함할 수 있습니다", "심사위원: AI 전문가", "DAILY 사용 가능", "")
-        for text in not_welcome:
-            self.assertFalse(classify.ai_welcome(text), text)
+    def test_ai_titled_contest_is_never_dropped(self):
+        for text in ("AI를 활용하지 않은 작품은 심사에서 제외됩니다", "생성형 AI 활용 필수, 실존 인물 사용 금지",
+                     "AI로 만든 영상 1인 2점 이상 제출 불가", "생성형 AI로 제작한 60초 영상 (제출 후 수정 불가)",
+                     "AI로 생성한 이미지에 워터마크 사용 금지", "AI로 만든 작품이라도 폭력적·선정적 내용은 금지",
+                     "AI로 만든 영상, 수정본은 제출할 수 없습니다", "약관 미동의 시 제외됩니다.\nAI 사용 내역이 사실과 다르면 제외합니다"):
+            self.assertEqual(classify.judge(text, "제2회 AI 영상 공모전"), (True, "", ""), text)
+        self.assertEqual(classify.judge("생성형 AI로 만든 작품은 응모 불가", "AI 시대 사진 공모전"), (True, classify.BANNED_NOTE, ""))
+
+    def test_rules_that_differ_by_section(self):
+        for text in ("일러스트 부문은 AI 사용 불가, 영상 부문은 AI로 만든 작품도 출품 가능",
+                     "생성형 AI 작품은 원칙적으로 불가(연출 캠페인 사진·오픈 포맷은 허용)"):
+            self.assertEqual(classify.judge(text, "어느 공모전"), (True, classify.PART_NOTE, ""), text)
+
+    def test_a_ban_inside_a_section_line_is_not_an_ai_section(self):
+        for text in ("사진 부문: AI 이미지 제출 불가", "영상 부문 : AI 생성 영상은 출품할 수 없습니다", "디자인 부문 : 포스터 1점, AI 활용 이미지 사용 금지"):
+            self.assertFalse(classify.judge(text, "어느 공모전")[0], text)
+
+    def test_a_question_is_not_a_permission(self):
+        for text in ("Q. AI로 만든 영상도 출품할 수 있나요? A. 아니요, 불가합니다.", "AI 사용 가능한가요? 불가합니다",
+                     "Q. AI로 만든 작품도 응모 가능한가요?\nA. 순수 창작물만 응모할 수 있습니다."):
+            self.assertFalse(classify.judge(text, "어느 공모전")[0], text)
+        for text in ("Q. 생성형 AI를 사용해도 되나요? A. 네, 가능합니다.", "AI로 만든 작품도 출품 가능한가요?\n네, 물론입니다."):
+            self.assertEqual(classify.judge(text, "어느 공모전"), (True, classify.WELCOME_NOTE, ""), text)
+
+    def test_contests_that_require_ai(self):
+        for text in ("AI 활용 필수", "생성형 AI 툴을 1개 이상 반드시 사용", "AI를 활용한 숏폼 영상을 공모합니다", "AI 영상 공모전을 개최합니다",
+                     "공모 주제: 우리 생활 속 AI", "■ 공모분야: AI 영상, 일반 영상", "모집분야 : 실사영상 / AI영상", "공모부문\n1. 일반영상\n2. AI영상",
+                     "AI 활용 영상 제작 부문", "AI 단편영화 섹션", "AI 그림 부문"):
+            self.assertTrue(classify.judge(text, "어느 공모전")[0], text)
+
+    def test_an_open_contest_with_a_regional_bonus_is_open(self):
+        for text in ("참가자격: 대한민국 국민 누구나 (서울 거주자 우대)", "참가자격: 누구나\n서울 시민 우대", "참가대상: 부산 시민 및 부산에 관심 있는 누구나"):
+            self.assertIsNone(classify.eligibility(text), text)
+        self.assertEqual(classify.eligibility("참가자격: 세종시 거주 시민 누구나")[1], "지역·소속한정")
+
+    def test_disclosure_rules_mean_ai_may_be_used(self):
+        for text in ("AI를 활용한 경우 신청서에 활용 여부와 도구를 작성해야 합니다.",
+                     "생성형 AI 활용 기준: 활용 시 참가신청서에 사용 툴·범위 명시 및 표기 문구 삽입 필수",
+                     "AI 사용 시 그 범위와 사용 도구를 명시해야 합니다"):
+            self.assertEqual(classify.judge(text, "어느 공모전"), (True, classify.DISCLOSE_NOTE, ""), text)
+        self.assertEqual(classify.ai_notes(classify.DISCLOSE_NOTE)[1], [])            # '활용 가능' 배지는 붙이지 않는다
+
+    def test_who_type_with_ages_and_mixed_schools(self):
+        self.assertEqual(classify.who_type("고등학생 , 대학생 , 해당자 ▶ ( 만 15세 이상 )"), "전국민")
+        self.assertEqual(classify.who_type("중학생 , 고등학생 , 대학생"), "대학생")
+        self.assertEqual(classify.who_type("만 13세 이상 18세 이하 청소년"), "청소년·어린이")
+
+    def test_the_limit_itself_is_shown(self):
+        shown, kind = classify.eligibility("■ 참가자격\n- 1~3인 이내 팀 구성\n- (학생부) 전남·광주 소재 대학 재학생\n- (일반부) 전남·광주 소재 거주 중인 일반 시민")
+        self.assertEqual(kind, "지역·소속한정")
+        self.assertIn("전남·광주", shown)
 
     def test_ai_track_needs_an_explicit_section(self):
         self.assertTrue(classify.has_ai_track("· AI 생성 이미지 부문\n- AI 특별상 (3명)"))
@@ -78,6 +120,11 @@ class ClassifyTests(unittest.TestCase):
         self.assertFalse(classify.has_ai_track("일반 게임 부문"))
         self.assertFalse(classify.has_ai_track("생성형 AI는 보조 수단으로 활용 가능"))
         self.assertFalse(classify.has_ai_track("DAILY 부문"))
+        for text in ("AI 단편영화 부문", "AI 숏폼 부문", "AI Film 부문", "1부문 : 일반 영상 2부문 : AI 영상", "부문: 실사영상, AI영상",
+                     "공모분야: 일반영상 분야, AI영상 분야"):
+            self.assertTrue(classify.has_ai_track(text), text)
+        for text in ("심사위원: AI 분야 교수", "수상자에게 AI 분야 인턴십 기회 제공", "AI 부문은 올해 운영하지 않습니다", "빅데이터 및 AI\n트랙 2"):
+            self.assertFalse(classify.has_ai_track(text), text)
 
     def test_kr_category(self):
         cases = {"서울대학교 AI 게임잼": "해커톤·개발", "'대놓고 AI' 작곡 공모전": "음악",
@@ -139,6 +186,134 @@ class DateTests(unittest.TestCase):
         self.assertEqual(dates.find_dates("2026.12.01 ~ 2027.1.15, 2026.13.40"), ["2026-12-01", "2027-01-15"])
 
 
+class MissedContestTests(unittest.TestCase):
+    """실제로 놓쳤던 공고의 문장들 (2026-12 전수 조사). 여기 있는 문장을 다시 놓치면 안 된다."""
+
+    def test_wordings_that_accept_ai_works(self):
+        for text in (
+            "생성형 AI 등 새로운 영상 제작 기술을 활용한 작품 출품 가능 (AI 활용 여부 및 구체적 범위를 신청서에 명시)",
+            "AI 이미지 사용 가능. 단, 레터박스는 편집 가능한 벡터 도형이어야 합니다.",
+            "AI 도구 사용은 가능하나, 활용한 서비스의 이용약관을 확인해야 합니다.",
+            "생성형 AI가 직접 또는 실질적으로 생성한 캐릭터 이미지도 최종 출품작으로 제출할 수 있습니다.",
+            "생성형 AI로 작업한 캐릭터도 제출 가능합니다", "AI로 연출해도 인정", "생성형AI 활용 가능",
+            "② AI 활용 여부 자체는 심사 및 선정에 영향을 미치지 않는다.",
+            "AI로 만든 드라마와 직접 촬영한 실사 숏드라마를 모집합니다.", "AI 활용 자체는 감점 사유가 아닙니다.",
+            "AI를 사용한 경우 어디에, 어떻게 사용했는지 명시 필수 (많이 사용했다고 불이익 없음)",
+            "인공지능(AI)의 도움을 받아 쓴 단편소설도 접수됩니다.", "직접 찍거나 AI로 만든 40초 릴스",
+            "AI 활용 작품도 응모 가능합니다", "AI 영상도 출품 가능합니다", "AI 작품도 받습니다", "AI로 제작된 영상도 출품 가능합니다",
+            "생성형 AI(미드저니, 소라 등)를 활용한 영상도 출품 가능", "인공지능으로 만든 영상도 출품 가능합니다", "AI를 활용하셔도 무방합니다",
+            "AI 활용 여부: 가능", "생성형 AI 활용에 제한이 없습니다", "실사 촬영, 애니메이션, AI 생성 영상 모두 응모 가능",
+            "AI 활용 가능하나 저작권 침해 작품은 제외", "AI 사용 가능, 표절 시 실격", "AI로 만든 영상도 출품 가능하며, 제작 보조금 50만원 지원",
+            "ChatGPT, 미드저니 등을 활용한 작품도 출품 가능합니다", "AI로 제작한 작품도 응모할 수 있으며 표절작은 제외됩니다",
+            "AI 사용을 금지하지 않습니다", "AI로 만든 작품도 출품하실 수 있습니다", "AI로 그린 그림도 응모 가능합니다", "AI로 작곡한 곡도 출품 가능",
+            "AI로 만들어도 됩니다", "생성형 AI 활용작 출품 가능",
+        ):
+            self.assertEqual(classify.judge(text, "어느 창작 공모전"), (True, classify.WELCOME_NOTE, ""), text)
+
+    def test_wordings_that_only_look_like_it(self):
+        for text in (
+            "생성형 AI가 직접 또는 실질적으로 생성한 캐릭터 이미지는 최종 출품작으로 제출할 수 없습니다.",
+            "생성형 AI를 통해 대부분 제작된 작품은 출품할 수 없으나, 보정 등 보조적 활용은 허용됩니다.",
+            "보정은 허용되나, AI 이미지 생성은 허용되지 않습니다.", "생성형 AI로 만든 작품은 제출 불가",
+            "생성형 AI를 활용한 작품은 응모할 수 없음.", "AI 기반 콘텐츠를 주요 매체로 사용해서는 안 됩니다.",
+            "생성형 AI는 아이디어 구상을 위한 참고 용도로만 활용할 수 있으며, AI로 생성한 이미지는 응모작으로 사용할 수 없습니다.",
+            "생성형 AI 활용은 맞춤법과 띄어쓰기 교정 등 원고의 표기 교정에 한해 허용합니다.",
+            "수상작은 추후 AI 전개도 또는 PSD 원본 제출",
+            "AI를 활용해 작성한 원고는 접수 불가합니다.", "AI가 쓴 글을 본문으로 올릴 수 없어요.",
+            "AI로 제작한 영상이 아닌 직접 촬영한 영상만 응모 가능", "AI를 활용한 작품은 응모 가능하지 않습니다",
+            "AI로 만든 작품은 심사 대상으로 인정할 수 없습니다", "AI가 생성한 이미지로 의심되는 작품은 원본 제출을 요구할 수 있습니다",
+            "제출된 작품은 AI로 만든 홍보 영상 제작에 활용할 수 있습니다", "AI 활용 가능 범위: 맞춤법 교정",
+            "AI를 사용하지 않고 직접 만든 작품만 출품 가능합니다", "AI를 활용하지 않고 순수하게 창작한 작품을 모집합니다",
+            "제출 자료의 작성 및 편집 과정에서 AI 도구를 활용하셔도 됩니다.",
+        ):
+            self.assertFalse(classify.judge(text, "어느 창작 공모전")[0], text)
+
+    def test_contests_about_ai_without_ai_in_the_title(self):
+        for text in ("○ 응모 주제\nAI를 활용한 대회 서비스 및 대회 운영 개선", "인공지능(AI)경쟁 부문을 신설했습니다",
+                     "실제 문제를 풀어보는 AI 신약 설계 공모전입니다."):
+            self.assertEqual(classify.judge(text, "월간 해커톤"), (True, "", ""), text)
+        self.assertFalse(classify.judge("■ 논문 주제: \nAI, 에너지, 탄소중립기술 등을 융합한 인프라", "논문 공모전")[0])
+
+    def test_drops_that_mention_ai_always_say_why(self):
+        self.assertEqual(classify.judge("그림을 받습니다", "그림 공모전"), (False, "", ""))
+        self.assertTrue(classify.judge("심사위원: AI 전문가", "그림 공모전")[2])
+        self.assertTrue(classify.judge("AI 도구 활용은 허용", "재단 장학생 4기 모집")[2])
+
+    def test_mixed_case_ai(self):
+        self.assertTrue(classify.has_ai_word("Ai런 맛 어때?"))
+        for text in ("https://x.ai/about", "Daily", "main"):
+            self.assertFalse(classify.has_ai_word(text), text)
+
+    def test_a_sentence_split_by_bold_text_is_still_read(self):
+        html = ("<article id='DETAIL'><p>생성형 AI<b>가 직접 생성한</b> 캐릭터 이미지도 "
+                "<b>제출할 수 있습니다</b></p></article>")
+        self.assertTrue(classify.judge("\n".join(net.body_lines(html, "article#DETAIL")), "캐릭터 공모전")[0])
+
+
+class ContestKoreaTests(unittest.TestCase):
+    LIST = """<div class="list_style_2"><ul>
+      <li class="imminent"><div class="title"><a href="view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612280032">
+        <span class="category">미술</span> <span class="txt">어느 캠퍼스 브랜드 디자인 공모전</span></a></div>
+        <ul class="host"><li class="icon_1"><strong>주최</strong> . 어느 사업단</li></ul>
+        <div class="d-day"><span class="day">D-5</span><span class="condition">접수중</span></div></li>
+      <li><div class="title"><a href="view.php?str_no=1"><span class="txt">끝난 공모전</span></a></div>
+        <div class="d-day"><span class="condition">심사중</span></div></li></ul></div>"""
+
+    def detail(self, body, fee="무료 접수"):
+        return f"""<div class="view_top_area"><table>
+          <tr><th>주최 . 주관</th><td>어느 사업단</td></tr><tr><th>참가대상</th><td>누구나</td></tr>
+          <tr><th>접수기간</th><td>2026.11.30 ~ 2027.01.03</td></tr>
+          <tr><th>시상내역</th><td>상금(총상금 : 590만원 / 1위 : 300만원)</td></tr>
+          <tr><th>참가비용</th><td>{fee}</td></tr>
+          <tr><th>홈페이지</th><td><a href="javascript:void(0)" val2="https://example.org/notice/1">바로가기</a></td></tr>
+          </table></div><div class="view_detail_area"><div class="txt"><h2 class="tip2">AI 3줄 요약</h2>
+          <p class="tip_box2">AI 활용 가능</p><p>{body}</p></div></div>"""
+
+    def test_a_mistyped_unit_does_not_become_50_billion(self):
+        row = contestkorea.parse_list(self.LIST)[0][0]
+        html = self.detail("AI 활용 가능").replace("총상금 : 590만원 / 1위 : 300만원", "총상금 : 5,000,000만원 / 1위 : 2,000,000만원")
+        record, _ = contestkorea.parse_detail(html, row, "u")
+        self.assertEqual((record["prizeTotal"], record["topPrize"], record["verify"]), (5_000_000, "1등 200만원", ["prize"]))
+
+    def test_list_keeps_open_rows(self):
+        rows, seen = contestkorea.parse_list(self.LIST)
+        self.assertEqual(seen, 2)
+        self.assertEqual(rows, [{"id": "202612280032", "field": "030610001", "title": "어느 캠퍼스 브랜드 디자인 공모전", "host": "어느 사업단"}])
+        self.assertIsNone(contestkorea.parse_list("<html>점검 중</html>"))
+
+    def test_the_sites_own_ai_boxes_do_not_count(self):
+        row = contestkorea.parse_list(self.LIST)[0][0]
+        self.assertEqual(contestkorea.parse_detail(self.detail("로고를 받습니다"), row, "u"), (None, ""))
+
+    def test_detail_builds_a_record(self):
+        row = contestkorea.parse_list(self.LIST)[0][0]
+        record, _ = contestkorea.parse_detail(self.detail("※ 생성형AI 활용 가능 (단, 도구 명시 필수)", "유료 30,000원"), row, "u")
+        self.assertEqual((record["id"], record["start"], record["deadline"]), ("ck-202612280032", "2026-11-30", "2027-01-03"))
+        self.assertEqual((record["prizeTotal"], record["topPrize"]), (5_900_000, "1등 300만원"))
+        self.assertEqual((record["fee"], record["tags"], record["url"]), ("paid", ["AI 활용 가능"], "https://example.org/notice/1"))
+
+
+class Cine21Tests(unittest.TestCase):
+    def test_pick_keeps_calls_for_entries(self):
+        items = [{"wr_id": str(n), "wr_subject": t, "wr_1": "x", "wr_datetime": d} for n, (t, d) in enumerate((
+            ("제15회 어느영화제 경쟁부문 출품 공모 (~2027.2.21.)", "2026-12-21 10:00"),
+            ("AI 출품작 만들기 무료 교육 참가자 모집!", "2026-12-20 10:00"),
+            ("시나리오 스터디 모집 (공모전)", "2026-12-20 10:00"), ("지난 출품 공모", "2026-01-01 10:00")))]
+        self.assertEqual([r["id"] for r in cine21.pick(items, "2026-08-01")], ["0"])
+
+    def test_close_date(self):
+        self.assertEqual(cine21.close_date("출품 공모 (~2027.2.21.)", [], "2026-12-21"), "2027-02-21")
+        self.assertEqual(cine21.close_date("출품 공모 (12/20 ~ 1/14)", [], "2026-12-18"), "2027-01-14")
+        self.assertEqual(cine21.close_date("출품 공모", ["■ 마감: 2027년 2월 1일(월)"], "2026-11-04"), "2027-02-01")
+        self.assertEqual(cine21.close_date("공모전", ["■ 참가·접수", "• 온라인", "• 2026년 12월 7일(월) 10:00 ~ 2027년 1월 5일(화) 23:59"],
+                                           "2026-11-27"), "2027-01-05")
+        self.assertEqual(cine21.close_date("출품 공모 안내", ["영화제 출품작을 10월 15일(목) ~ 10월 18일(일) 진행합니다", "□ 접수기간: 2026년 5월 7일(목) ~ 5월 27일(수) 21일간"],
+                                           "2026-05-07"), "2026-05-27")
+        self.assertEqual(cine21.close_date("공모", ["출품 자격: 2025. 1. 1. ~ 2026. 12. 31. 제작 완료된 작품", "접수 기간: 2026. 12. 1. ~ 2027. 1. 31."],
+                                           "2026-12-01"), "2027-01-31")
+        self.assertIsNone(cine21.close_date("출품 공모", ["심사 발표: ~2027.3.1"], "2026-11-04"))
+
+
 class LinkareerTests(unittest.TestCase):
     def list_html(self):
         cache = {
@@ -152,13 +327,13 @@ class LinkareerTests(unittest.TestCase):
         data = {"props": {"pageProps": {"__APOLLO_STATE__": cache}}}
         return f'<html><body><script id="__NEXT_DATA__" type="application/json">{json.dumps(data)}</script></body></html>'
 
-    def test_list_keeps_open_ai_and_creative_candidates(self):
+    def test_list_keeps_every_open_contest(self):
         candidates, seen = linkareer.parse_list(self.list_html(), TODAY)
         self.assertEqual(seen, 4)
-        self.assertEqual([(c["id"], c["ai_in_title"]) for c in candidates], [("101", True), ("104", False)])
+        self.assertEqual([c["id"] for c in candidates], ["101", "103", "104"])
         self.assertEqual(candidates[0]["close"], "2026-12-31")
         self.assertEqual((candidates[0]["views"], candidates[0]["scraps"]), (4664, 350))
-        self.assertEqual((candidates[1]["views"], candidates[1]["scraps"]), (None, None))
+        self.assertEqual((candidates[2]["views"], candidates[2]["scraps"]), (None, None))
 
     def test_list_reports_a_broken_page(self):
         self.assertIsNone(linkareer.parse_list("<html><body>점검 중</body></html>", TODAY))
@@ -176,7 +351,7 @@ class LinkareerTests(unittest.TestCase):
 
     def candidate(self, **kw):
         return {"id": "101", "title": "2026 생성형 AI 영상 공모전", "host": "한국콘텐츠진흥원",
-                "close": "2026-12-31", "ai_in_title": True, **kw}
+                "close": "2026-12-31", **kw}
 
     def test_detail_builds_a_record(self):
         record, reason = linkareer.parse_detail(self.detail_html(), self.candidate(), "https://linkareer.com/activity/101")
@@ -202,11 +377,12 @@ class LinkareerTests(unittest.TestCase):
     def test_detail_rejects_contests_that_ban_ai(self):
         record, reason = linkareer.parse_detail(
             self.detail_html("생성형 AI로 제작한 작품은 응모 불가"), self.candidate(), "u")
-        self.assertIsNone(record)
-        self.assertEqual(reason, "AI 생성물 응모 금지")
+        self.assertEqual((record["note"], record["tags"][:1], reason), (classify.BANNED_NOTE, ["영상"], ""))   # 싣되 경고한다
+        plain = self.candidate(title="달력 일러스트 공모전")
+        self.assertEqual(linkareer.parse_detail(self.detail_html("생성형 AI로 제작한 작품은 응모 불가"), plain, "u"), (None, "AI 생성물 응모 금지"))
 
     def test_detail_without_ai_in_the_title_needs_a_track_or_a_welcome(self):
-        plain = self.candidate(title="달력 일러스트 공모전", ai_in_title=False)
+        plain = self.candidate(title="달력 일러스트 공모전")
         self.assertIsNone(linkareer.parse_detail(self.detail_html("심사위원: AI 전문가"), plain, "u")[0])
         self.assertIsNone(linkareer.parse_detail(self.detail_html("생성형 AI는 보조 수단으로 활용 가능"), plain, "u")[0])
         track, _ = linkareer.parse_detail(self.detail_html("올해는 AI 부문을 신설했습니다"), plain, "u")
@@ -245,7 +421,7 @@ class WevityTests(unittest.TestCase):
         </ul></div><div class="comm-desc">{body}</div></div></body></html>"""
 
     def candidate(self, **kw):
-        return {"id": "112589", "title": "뉴테이크 AI 영상 공모전", "host": "뉴테이크", "ai_in_title": True, **kw}
+        return {"id": "112589", "title": "뉴테이크 AI 영상 공모전", "host": "뉴테이크", **kw}
 
     def test_list_reads_rows_without_badges(self):
         rows = wevity.parse_list(self.LIST)
@@ -258,10 +434,10 @@ class WevityTests(unittest.TestCase):
 
     def test_pick_drops_recruiting_posts_and_adverts(self):
         picked = wevity.pick(wevity.parse_list(self.LIST))
-        self.assertEqual([(c["id"], c["ai_in_title"]) for c in picked], [("112589", True), ("400", False)])
+        self.assertEqual([c["id"] for c in picked], ["112589", "400", "500"])
         game = [{"id": "9", "title": "제3회 글로벌 게임개발 공모전", "host": ""}, {"id": "10", "title": "단편영화 공모전", "host": ""},
                 {"id": "11", "title": "대학생 논문 공모전", "host": ""}]
-        self.assertEqual([c["id"] for c in wevity.pick(game)], ["9", "10"])    # 게임 · 영화도 본문을 확인해 본다
+        self.assertEqual([c["id"] for c in wevity.pick(game)], ["9", "10", "11"])    # 제목만 보고 버리지 않는다
 
     def test_detail_builds_a_record(self):
         url = wevity.VIEW_URL.format(id="112589")
@@ -293,8 +469,9 @@ class WevityTests(unittest.TestCase):
         self.assertEqual(record["url"], "https://www.wevity.com/?ix=1")
 
     def test_detail_without_ai_in_the_title_needs_a_track_or_a_welcome(self):
-        plain = self.candidate(id="400", title="우리 동네 홍보영상 공모전", ai_in_title=False)
-        self.assertEqual(wevity.parse_detail(self.detail_html(body="심사위원: AI 전문가"), plain, "u"), (None, ""))
+        plain = self.candidate(id="400", title="우리 동네 홍보영상 공모전")
+        self.assertEqual(wevity.parse_detail(self.detail_html(body="심사위원: AI 전문가"), plain, "u"),
+                         (None, "AI 언급은 있으나 허용 문구 없음"))
         track, _ = wevity.parse_detail(self.detail_html(body="올해는 AI 영상 부문을 신설했습니다."), plain, "u")
         self.assertEqual((track["id"], track["tags"]), ("wv-400", []))
         welcome, _ = wevity.parse_detail(self.detail_html(body="직접 촬영한 영상과 AI로 만든 영상 모두 환영합니다."), plain, "u")
@@ -302,7 +479,7 @@ class WevityTests(unittest.TestCase):
         self.assertIn("AI로 만든 작품도 받는다고", welcome["note"])
 
     def test_detail_rejects_banned_ai_and_missing_dates(self):
-        banned = wevity.parse_detail(self.detail_html(body="생성형 AI로 제작한 작품은 응모 불가"), self.candidate(), "u")
+        banned = wevity.parse_detail(self.detail_html(body="생성형 AI로 제작한 작품은 응모 불가"), self.candidate(title="달력 공모전"), "u")
         self.assertEqual(banned, (None, "AI 생성물 응모 금지"))
         undated = wevity.parse_detail(self.detail_html(period="상시"), self.candidate(), "u")
         self.assertEqual(undated, (None, "접수기간 없음"))
@@ -592,10 +769,61 @@ class CollectTests(unittest.TestCase):
             Fake("partial", [{"id": "2"}], warn="3쪽을 읽지 못했습니다"),
             Fake("skipped", error=RuntimeError("never called")),
         ]
-        records, failed = sources.collect(modules, {}, {"skipped"})
+        records, failed, partial = sources.collect(modules, {}, {"skipped"})
         self.assertEqual([r["id"] for r in records], ["1", "2"])
         self.assertEqual(failed, {"crashed", "blocked"})
         self.assertEqual(len(net.warnings), 3)
+        self.assertEqual(partial, {})
+
+
+class ReadAllTests(unittest.TestCase):
+    """일부만 읽고도 정상으로 끝나면 나머지가 목록에서 조용히 사라진다."""
+    ROWS = [{"id": str(n), "title": f"공모전 {n}"} for n in range(10)]
+
+    def setUp(self):
+        net.warnings.clear(); net._dead.clear(); net.ids_read.clear()
+        self.addCleanup(lambda: (net.warnings.clear(), net._dead.clear(), net.ids_read.clear()))
+
+    def run_source(self, get, parse):
+        source = Fake("site")
+        source.fetch = lambda: net.read_all(self.ROWS, lambda r: f"https://site.test/{r['id']}", parse, "시험", 0, "x-")
+        with mock.patch.object(net.requests, "get", get), mock.patch.object(net.time, "sleep"):
+            return sources.collect([source], {}, set())
+
+    def test_a_site_that_dies_midway_is_reported_as_partial(self):
+        def get(url, **_):
+            ok = int(url.rsplit("/", 1)[1]) < 4
+            return mock.Mock(ok=ok, status_code=200 if ok else 503, text="<p>")
+        records, failed, partial = self.run_source(get, lambda html, row, url: ({"id": "x-" + row["id"]}, ""))
+        self.assertEqual((len(records), failed, partial), (4, set(), {"site": 6}))
+        self.assertEqual(net.ids_read, {"x-0", "x-1", "x-2", "x-3"})
+
+    def test_a_deleted_notice_is_not_a_gap(self):
+        get = lambda url, **_: mock.Mock(ok=False, status_code=404)
+        self.assertEqual(self.run_source(get, None)[2], {})
+
+    def test_a_changed_layout_is_noticed(self):
+        get = lambda url, **_: mock.Mock(ok=True, status_code=200, text="<main>새 화면</main>")
+        def parse(html, row, url):
+            net.body_lines(html, "article#DETAIL")
+            return None, ""
+        records, failed, partial = self.run_source(get, parse)
+        self.assertTrue(any("구조가 바뀐" in w for w in net.warnings))
+        self.assertTrue(failed or partial)
+        self.assertEqual(net.ids_read, set())
+
+    def test_reading_and_rejecting_everything_is_not_a_failure(self):
+        """실패로 보면 방금 뺀 공고가 직전 목록에서 되살아난다."""
+        get = lambda url, **_: mock.Mock(ok=not url.endswith("9"), status_code=200 if not url.endswith("9") else 500, text="")
+        records, failed, partial = self.run_source(get, lambda html, row, url: (None, "AI 생성물 응모 금지"))
+        self.assertEqual((records, failed, partial), ([], set(), {"site": 1}))
+        self.assertNotIn("x-9", net.ids_read)
+
+    def test_a_broken_list_page_counts_as_a_failure(self):
+        before = net.missed()
+        with mock.patch.object(net, "fetch_text", lambda *a, **k: "<html>잠시 후 다시 시도</html>"), mock.patch.object(net.time, "sleep"):
+            self.assertEqual(linkareer.fetch(), [])
+        self.assertGreaterEqual(net.missed() - before, net.MAX_DEAD)
 
 
 class JsonLdTests(unittest.TestCase):

@@ -1,13 +1,14 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.GLOBAL_DATA = {
- "generatedAt": "2026-12-28T05:32:25+00:00",
+ "generatedAt": "2026-12-29T08:26:33+00:00",
  "_meta": {
-  "autoCount": 90,
-  "finalCount": 90,
-  "manualCount": 0,
+  "autoCount": 92,
+  "finalCount": 93,
+  "manualCount": 1,
   "bySource": {
-   "aifilmcontests": 90
+   "aifilmcontests": 92,
+   "manual": 1
   },
   "warnings": [],
   "staleSources": [],
@@ -38,6 +39,8 @@ window.GLOBAL_DATA = {
    "url": "https://studio.dobogo.app/awards/",
    "listing": "https://aifilmcontests.com/contests/dobogo-ai-series-awards-2027",
    "tags": [],
+   "place": "Online (Dobogó platform, South Korea)",
+   "alias": "AI 상 한국 AI상한국",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -66,6 +69,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/MetaMorphxTapNow",
    "listing": "https://aifilmcontests.com/contests/metamorph-tapnow-winter-2027",
    "tags": [],
+   "place": "London, UK",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -94,6 +99,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/aifilmawardsIndia",
    "listing": "https://aifilmcontests.com/contests/ai-film-ads-awards-india-2026",
    "tags": [],
+   "place": "India",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -122,6 +129,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/AI_Film_Awards_LasVegas",
    "listing": "https://aifilmcontests.com/contests/ai-film-awards-las-vegas-2026",
    "tags": [],
+   "place": "Las Vegas, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -150,6 +159,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/AIBerlin",
    "listing": "https://aifilmcontests.com/contests/berlin-ai-film-festival-2026",
    "tags": [],
+   "place": "Berlin, Germany",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -178,6 +189,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/CSFCCAAIFilmFestival",
    "listing": "https://aifilmcontests.com/contests/csfcca-intl-ai-film-festival-2026",
    "tags": [],
+   "place": "Taipei, Taiwan",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -206,6 +219,8 @@ window.GLOBAL_DATA = {
    "url": "https://der.run/christmas",
    "listing": "https://aifilmcontests.com/contests/der-whimsy-christmas-2026",
    "tags": [],
+   "place": "Online",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-28"
@@ -234,6 +249,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/NeoCinemaAIFilmFestival",
    "listing": "https://aifilmcontests.com/contests/neocinema-ai-film-festival-2026",
    "tags": [],
+   "place": "Online",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -262,6 +279,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/ReelSessionsBlackAIFilmFest",
    "listing": "https://aifilmcontests.com/contests/reel-sessions-black-ai-film-festival-2026",
    "tags": [],
+   "place": "Online / Global",
+   "alias": "",
    "verify": [
     "fee"
    ],
@@ -292,6 +311,8 @@ window.GLOBAL_DATA = {
    "url": "https://runwayml.com/hundred-film-fund",
    "listing": "https://aifilmcontests.com/contests/runway-hundred-fund",
    "tags": [],
+   "place": "",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -320,6 +341,8 @@ window.GLOBAL_DATA = {
    "url": "https://reelflix.app/competition",
    "listing": "https://aifilmcontests.com/contests/reelflix-ai-series-competition-2026",
    "tags": [],
+   "place": "Online",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -348,6 +371,8 @@ window.GLOBAL_DATA = {
    "url": "https://worldaifilmfestival.com/abidjan/",
    "listing": "https://aifilmcontests.com/contests/waiff-africa-abidjan-2027",
    "tags": [],
+   "place": "Abidjan, Cote d'Ivoire",
+   "alias": "",
    "verify": [
     "fee"
    ],
@@ -378,6 +403,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.omnitokyo.com/2027/",
    "listing": "https://aifilmcontests.com/contests/omni-tokyo-2027",
    "tags": [],
+   "place": "Tokyo, Japan",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -406,6 +433,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/montrealaifestival",
    "listing": "https://aifilmcontests.com/contests/montreal-ai-indie-festival-2027",
    "tags": [],
+   "place": "Montréal, Quebec, Canada",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -434,6 +463,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.omnifilmfestival.com/ai-events-around-the-world-with-omni-film-festival",
    "listing": "https://aifilmcontests.com/contests/omni-errata-2027",
    "tags": [],
+   "place": "Sydney, Australia",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -462,6 +493,8 @@ window.GLOBAL_DATA = {
    "url": "https://aiu.edu.kw/film-festival",
    "listing": "https://aifilmcontests.com/contests/aiukiff-ai-in-film-2027",
    "tags": [],
+   "place": "Kuwait",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -490,9 +523,41 @@ window.GLOBAL_DATA = {
    "url": "https://ai-anime-international-film-festival.recordowner.com",
    "listing": "https://aifilmcontests.com/contests/ai-anime-international-film-festival-2027",
    "tags": [],
+   "place": "New Delhi NCR, India",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "afc-higgsfield-arena-zero-2027",
+   "title": "Higgsfield Arena Zero Contest",
+   "org": "Higgsfield Inc.",
+   "orgType": "영화제",
+   "orgTier": "major",
+   "cat": "AI 필름",
+   "deadline": "2027-01-06",
+   "tz": "현지",
+   "recur": "once",
+   "cash": 50000,
+   "credit": 0,
+   "prizeText": "가장 큰 상 하나의 금액이에요. 다른 상도 있어요",
+   "who": "전 세계 누구나 (나이 조건은 공고에서 확인)",
+   "whoType": "전세계 누구나",
+   "fee": "free",
+   "feeText": "무료",
+   "entry": "영화제 접수 폼",
+   "career": "festival",
+   "bonus": [],
+   "note": "행사 · 발표일 2027-01-16",
+   "url": "https://higgsfield.ai/contests/arena-zero",
+   "listing": "https://aifilmcontests.com/contests/higgsfield-arena-zero-2027",
+   "tags": [],
+   "place": "Online / Global",
+   "alias": "",
+   "verify": [],
+   "source": "aifilmcontests",
+   "firstSeen": "2026-12-29"
   },
   {
    "id": "afc-chroma-awards-season-2-2026",
@@ -518,6 +583,8 @@ window.GLOBAL_DATA = {
    "url": "https://chromaawards.com/",
    "listing": "https://aifilmcontests.com/contests/chroma-awards-season-2-2026",
    "tags": [],
+   "place": "",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -546,6 +613,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.napoliaifilmfestival.com/",
    "listing": "https://aifilmcontests.com/contests/napoli-ai-film-festival-2027",
    "tags": [],
+   "place": "Naples, Italy",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -574,6 +643,8 @@ window.GLOBAL_DATA = {
    "url": "https://bisff.org/eng/page/?pid=recruitment01",
    "listing": "https://aifilmcontests.com/contests/bisff-ai-competition-2027",
    "tags": [],
+   "place": "Busan, South Korea",
+   "alias": "부산 국제 단편 영화 제 AI 경쟁 한국 부산국제단편영화제AI경쟁한국",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-28"
@@ -602,6 +673,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/HollywoodAIShortFilmAwards",
    "listing": "https://aifilmcontests.com/contests/hollywood-ai-short-film-awards-2027",
    "tags": [],
+   "place": "Los Angeles, CA, United States",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -630,6 +703,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.topview.ai/activity/topview-happywan-challenge",
    "listing": "https://aifilmcontests.com/contests/ai-action-alibaba-cloud-topview-2027",
    "tags": [],
+   "place": "Online",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-28"
@@ -658,6 +733,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.vidu.com/activity/3607361352954358",
    "listing": "https://aifilmcontests.com/contests/vidu-alibaba-cloud-ai-action-film-awards-2027",
    "tags": [],
+   "place": "",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-27"
@@ -686,6 +763,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/5-MinuteAIShorts",
    "listing": "https://aifilmcontests.com/contests/5-minute-ai-shorts-2027",
    "tags": [],
+   "place": "Saint Paul, Minnesota, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-25"
@@ -714,6 +793,8 @@ window.GLOBAL_DATA = {
    "url": "https://app.tapnow.ai/event/87",
    "listing": "https://aifilmcontests.com/contests/ai-action-alibaba-cloud-ai-film-competition",
    "tags": [],
+   "place": "Online submission; awards ceremony in Berlin",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -742,6 +823,8 @@ window.GLOBAL_DATA = {
    "url": "https://flick.art/festival",
    "listing": "https://aifilmcontests.com/contests/flick-ai-film-festival-2027",
    "tags": [],
+   "place": "Online (virtual premiere)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -770,6 +853,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.indianpixels.com/ai-film-festival",
    "listing": "https://aifilmcontests.com/contests/indian-pixels-ai-film-festival-2027",
    "tags": [],
+   "place": "India (online submission)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -798,6 +883,8 @@ window.GLOBAL_DATA = {
    "url": "https://ingvrew-cyber.github.io/jeju-ai-cinema-awards/",
    "listing": "https://aifilmcontests.com/contests/jeju-ai-international-cinema-awards-2027",
    "tags": [],
+   "place": "Jeju City, South Korea",
+   "alias": "제주 AI 국제 영화 상 한국 제주AI국제영화상한국",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -826,6 +913,8 @@ window.GLOBAL_DATA = {
    "url": "https://youcammuse.ai/en/contest",
    "listing": "https://aifilmcontests.com/contests/youcam-muse-ai-music-video-challenge-2027",
    "tags": [],
+   "place": "Online / Global",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-27"
@@ -854,6 +943,8 @@ window.GLOBAL_DATA = {
    "url": "https://cascadestudio.ai/competition",
    "listing": "https://aifilmcontests.com/contests/cascade-greenlight-competition-2027",
    "tags": [],
+   "place": "Online",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-28"
@@ -882,6 +973,8 @@ window.GLOBAL_DATA = {
    "url": "https://index.businessinsurance.com/observerreporter/article/marketersmedia-2026-12-15-150000-global-aigc-creator-competition-opens-as-plug-launches-worldwide",
    "listing": "https://aifilmcontests.com/contests/whos-the-goat-global-aigc-creator-competition-2026",
    "tags": [],
+   "place": "Hangzhou, China",
+   "alias": "",
    "verify": [
     "prize"
    ],
@@ -912,6 +1005,8 @@ window.GLOBAL_DATA = {
    "url": "https://worldaifilmfest.com/",
    "listing": "https://aifilmcontests.com/contests/waiff-la-2026",
    "tags": [],
+   "place": "Los Angeles, California, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -940,6 +1035,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/CannesFilmAwards",
    "listing": "https://aifilmcontests.com/contests/cannes-film-awards-ai-2027",
    "tags": [],
+   "place": "Cannes, France",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -968,6 +1065,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.aifilmfest.ae/",
    "listing": "https://aifilmcontests.com/contests/expo-ai-film-festival-dubai-2027",
    "tags": [],
+   "place": "Dubai, UAE",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -996,6 +1095,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.lundinstudio.com/aifilmfestival",
    "listing": "https://aifilmcontests.com/contests/lundinstudio-ai-film-festival-2027",
    "tags": [],
+   "place": "Sydney, Australia",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1024,6 +1125,8 @@ window.GLOBAL_DATA = {
    "url": "https://quebec.aicinemafestival.com/",
    "listing": "https://aifilmcontests.com/contests/ai-cinema-quebec-city-2027",
    "tags": [],
+   "place": "Québec City, Canada",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1052,6 +1155,8 @@ window.GLOBAL_DATA = {
    "url": "https://storyleague.co.kr/",
    "listing": "https://aifilmcontests.com/contests/story-league-ai-video-trailer-2027",
    "tags": [],
+   "place": "South Korea (online submission)",
+   "alias": "AI 영상 공모전 국제 한국 AI영상공모전국제한국",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1080,6 +1185,8 @@ window.GLOBAL_DATA = {
    "url": "https://worldaifilmfestival.com/napoli/",
    "listing": "https://aifilmcontests.com/contests/waiff-napoli-2027",
    "tags": [],
+   "place": "Naples, Italy",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-28"
@@ -1108,6 +1215,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/alterafestival",
    "listing": "https://aifilmcontests.com/contests/altera-festival-2027",
    "tags": [],
+   "place": "Atlanta, Georgia, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1136,6 +1245,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/PlaygroundPastime_Chicago",
    "listing": "https://aifilmcontests.com/contests/chicago-ai-film-festival-2027",
    "tags": [],
+   "place": "Chicago, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1164,6 +1275,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.hapeel.com/#/competition",
    "listing": "https://aifilmcontests.com/contests/hapeel-greenlight-challenge-2027",
    "tags": [],
+   "place": "Online",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1192,6 +1305,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmmakers.festhome.com/f/9862",
    "listing": "https://aifilmcontests.com/contests/kursaal-ai-film-festival-san-sebastian-2027",
    "tags": [],
+   "place": "San Sebastián, Gipuzkoa, Spain (online VOD screenings)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1220,6 +1335,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.nexmuse.kr",
    "listing": "https://aifilmcontests.com/contests/nexmuse-ai-music-video-contest-2027",
    "tags": [],
+   "place": "Online / Seoul, South Korea",
+   "alias": "AI 음악 영상 공모전 아트 서울 한국 AI음악영상공모전아트서울한국",
    "verify": [
     "deadline"
    ],
@@ -1251,6 +1368,8 @@ window.GLOBAL_DATA = {
    "url": "https://botflix.tv/festival/",
    "listing": "https://aifilmcontests.com/contests/botflix-ai-film-festival-2027",
    "tags": [],
+   "place": "Online / Global (premieres on Botflix TV)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-25"
@@ -1279,6 +1398,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/IAPlayInternationalFilmFestivalPANAMA",
    "listing": "https://aifilmcontests.com/contests/ia-play-panama-2027",
    "tags": [],
+   "place": "Panama City, Panama (Grand Final across festival host cities)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1307,9 +1428,43 @@ window.GLOBAL_DATA = {
    "url": "https://iamcinemafestival.com/",
    "listing": "https://aifilmcontests.com/contests/ai-cinema-festival-montreal-2027",
    "tags": [],
+   "place": "Montréal, Canada",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "m-diaif-2027",
+   "title": "Daejeon International AI Film Festival 2027",
+   "org": "Daejeon International AI Film Festival",
+   "orgType": "영화제",
+   "orgTier": "mid",
+   "cat": "AI 필름",
+   "deadline": "2027-02-07",
+   "tz": "현지",
+   "recur": "once",
+   "cash": 0,
+   "credit": 0,
+   "prizeText": "",
+   "who": "전 세계 누구나. 생성형 AI로 만든 10분 이하 작품",
+   "whoType": "전세계 누구나",
+   "fee": "paid",
+   "feeText": "작품당 약 12~16달러",
+   "entry": "Festhome",
+   "career": "festival",
+   "bonus": [
+    "극장 상영"
+   ],
+   "note": "늦은 접수 1월 16일, 연장 접수 2월 7일이에요. 현금 상금은 없어요.",
+   "url": "https://filmmakers.festhome.com/festival/10249",
+   "listing": "https://filmmakers.festhome.com/festival/10249",
+   "tags": [],
+   "verify": [],
+   "place": "Daejeon, South Korea",
+   "alias": "대전국제AI영화제 DIAIF",
+   "source": "manual",
+   "firstSeen": "2026-12-29"
   },
   {
    "id": "afc-bloom-generative-ai-film-contest-2027",
@@ -1335,6 +1490,8 @@ window.GLOBAL_DATA = {
    "url": "https://bloom-aicontest.com/guidelines",
    "listing": "https://aifilmcontests.com/contests/bloom-generative-ai-film-contest-2027",
    "tags": [],
+   "place": "Tokyo, Japan",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-28"
@@ -1363,6 +1520,8 @@ window.GLOBAL_DATA = {
    "url": "https://goldenstateaifest.com/",
    "listing": "https://aifilmcontests.com/contests/golden-state-ai-film-festival-2027",
    "tags": [],
+   "place": "Tustin, California, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-28"
@@ -1391,6 +1550,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.upf.edu/web/rainfilmfest",
    "listing": "https://aifilmcontests.com/contests/rain-film-festival-barcelona-2027",
    "tags": [],
+   "place": "Barcelona, Spain (Universitat Pompeu Fabra / CCCB)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1419,6 +1580,8 @@ window.GLOBAL_DATA = {
    "url": "https://sostorytelling.com/ai-film-festival/",
    "listing": "https://aifilmcontests.com/contests/kerala-international-ai-film-festival-2027",
    "tags": [],
+   "place": "Kochi, India",
+   "alias": "",
    "verify": [
     "fee"
    ],
@@ -1449,6 +1612,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/MilanAIFestival",
    "listing": "https://aifilmcontests.com/contests/milan-ai-festival-2027",
    "tags": [],
+   "place": "Institut français Milano, Palazzo delle Stelline, Milan, Italy",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1477,6 +1642,8 @@ window.GLOBAL_DATA = {
    "url": "https://worldaifilmfestival.com/",
    "listing": "https://aifilmcontests.com/contests/waiff-cannes-2027",
    "tags": [],
+   "place": "Cannes, France",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1505,6 +1672,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/ButParastiInternationalFilmFestival",
    "listing": "https://aifilmcontests.com/contests/but-parasti-biff-2027",
    "tags": [],
+   "place": "Uttar Pradesh, India (online event)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-25"
@@ -1533,6 +1702,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/GenflickAIFilmFestival",
    "listing": "https://aifilmcontests.com/contests/genflick-ai-film-festival-2027",
    "tags": [],
+   "place": "New York, USA (plus LA, Austin, Nashville, Miami, and online)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-25"
@@ -1561,6 +1732,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.sapporo-ai.com/en/submit.html",
    "listing": "https://aifilmcontests.com/contests/sapporo-international-ai-film-festival-2027",
    "tags": [],
+   "place": "Sapporo, Japan",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1589,6 +1762,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.jciaff.net/en/",
    "listing": "https://aifilmcontests.com/contests/jciaff-ai-film-festival-2027",
    "tags": [],
+   "place": "Tokorozawa / Saitama, Japan",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1617,6 +1792,8 @@ window.GLOBAL_DATA = {
    "url": "https://aiff.hkust.edu.hk/",
    "listing": "https://aifilmcontests.com/contests/hkust-ai-film-festival-2027",
    "tags": [],
+   "place": "Hong Kong",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1645,6 +1822,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.aaronawards.com/",
    "listing": "https://aifilmcontests.com/contests/aaron-awards-2027",
    "tags": [],
+   "place": "",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1673,6 +1852,8 @@ window.GLOBAL_DATA = {
    "url": "https://bionicawards.com/",
    "listing": "https://aifilmcontests.com/contests/bionic-awards-2027",
    "tags": [],
+   "place": "Camden Plaza, London, UK",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-27"
@@ -1701,9 +1882,41 @@ window.GLOBAL_DATA = {
    "url": "https://www.hkaiiff.org/en",
    "listing": "https://aifilmcontests.com/contests/hong-kong-ai-international-film-festival-2027",
    "tags": [],
+   "place": "Hong Kong",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "afc-adc-106th-ai-filmmaking-capcut-2027",
+   "title": "ADC 106th Annual Awards — AI Filmmaking (CapCut AI)",
+   "org": "The One Club for Creativity (ADC)",
+   "orgType": "영화제",
+   "orgTier": "top",
+   "cat": "AI 필름",
+   "deadline": "2027-03-05",
+   "tz": "현지",
+   "recur": "once",
+   "cash": 8000,
+   "credit": 0,
+   "prizeText": "",
+   "who": "공고에서 확인",
+   "whoType": "공고 확인",
+   "fee": "free",
+   "feeText": "무료",
+   "entry": "영화제 접수 폼",
+   "career": "festival",
+   "bonus": [],
+   "note": "행사 · 발표일 2027-03-05",
+   "url": "https://adcawards.org/ai-filmmaking-capcut-ai/",
+   "listing": "https://aifilmcontests.com/contests/adc-106th-ai-filmmaking-capcut-2027",
+   "tags": [],
+   "place": "Online (The One Club for Creativity, New York)",
+   "alias": "",
+   "verify": [],
+   "source": "aifilmcontests",
+   "firstSeen": "2026-12-29"
   },
   {
    "id": "afc-aima-magaluf-2027",
@@ -1729,6 +1942,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.aimovieawards.org/",
    "listing": "https://aifilmcontests.com/contests/aima-magaluf-2027",
    "tags": [],
+   "place": "Magaluf, Mallorca, Spain (Meliá South Beach)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-27"
@@ -1757,6 +1972,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/trmf",
    "listing": "https://aifilmcontests.com/contests/twin-rivers-ai-film-festival-2027",
    "tags": [],
+   "place": "Asheville, NC, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1785,6 +2002,8 @@ window.GLOBAL_DATA = {
    "url": "https://oneshow.org/categories/creative-use-of-ai/",
    "listing": "https://aifilmcontests.com/contests/one-show-creative-use-of-ai-2027",
    "tags": [],
+   "place": "Global (Creative Week event in New York)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1813,6 +2032,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.eucnff.com/ai-cinema/call-for-entries-en/",
    "listing": "https://aifilmcontests.com/contests/eu-china-film-festival-ai-cinema-2027",
    "tags": [],
+   "place": "Online entry; showcase in China (May 2027) and awards/screenings in Brussels (late May 2027)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1841,6 +2062,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/MetaMorphxTapNow",
    "listing": "https://aifilmcontests.com/contests/metamorph-tapnow-spring-2027",
    "tags": [],
+   "place": "London, UK",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1869,6 +2092,8 @@ window.GLOBAL_DATA = {
    "url": "https://sites.google.com/view/quincefestival",
    "listing": "https://aifilmcontests.com/contests/quince-international-15-second-film-festival-2027",
    "tags": [],
+   "place": "Online",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1897,6 +2122,8 @@ window.GLOBAL_DATA = {
    "url": "https://cinemashiftfestival.com/2027-festival/",
    "listing": "https://aifilmcontests.com/contests/cinema-shift-festival-toronto-2027",
    "tags": [],
+   "place": "Toronto, Canada",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1925,6 +2152,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmmakers.festhome.com/f/10535",
    "listing": "https://aifilmcontests.com/contests/ia-play-international-film-festival-madrid-2027",
    "tags": [],
+   "place": "Madrid, Spain",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1953,6 +2182,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.world-film-festival.com/",
    "listing": "https://aifilmcontests.com/contests/world-film-festival-cannes-rtf-2027",
    "tags": [],
+   "place": "Cannes, France",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -1981,6 +2212,8 @@ window.GLOBAL_DATA = {
    "url": "https://aif.runwayml.com",
    "listing": "https://aifilmcontests.com/contests/runway-ai-festival-2027",
    "tags": [],
+   "place": "New York (June 10), Tokyo (July 2), Los Angeles (TBA) — 2027",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-25"
@@ -2009,6 +2242,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/festivals/95435",
    "listing": "https://aifilmcontests.com/contests/kcaif-2027",
    "tags": [],
+   "place": "Seoul, South Korea",
+   "alias": "AI 국제 영화 제 한국 서울 AI국제영화제한국서울",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2037,6 +2272,8 @@ window.GLOBAL_DATA = {
    "url": "https://cutprize.com/",
    "listing": "https://aifilmcontests.com/contests/cut-prize-2027",
    "tags": [],
+   "place": "Mallorca, Spain",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2065,6 +2302,8 @@ window.GLOBAL_DATA = {
    "url": "https://promptfilmfest.com/",
    "listing": "https://aifilmcontests.com/contests/prompt-festival-toronto-2027",
    "tags": [],
+   "place": "Toronto, Ontario, Canada",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2093,6 +2332,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/UKFilmAI",
    "listing": "https://aifilmcontests.com/contests/uk-film-ai-awards-2027",
    "tags": [],
+   "place": "London, UK",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2121,6 +2362,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmmakers.festhome.com/festival/10218",
    "listing": "https://aifilmcontests.com/contests/horizons-ia-punta-del-este-2027",
    "tags": [],
+   "place": "Punta del Este, Uruguay",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2149,6 +2392,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/bisffblr",
    "listing": "https://aifilmcontests.com/contests/bengaluru-short-film-festival-ai-2027",
    "tags": [],
+   "place": "Bengaluru, Karnataka, India",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2177,6 +2422,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmmakers.festhome.com/en/festival/global-ai-music-video-awards",
    "listing": "https://aifilmcontests.com/contests/global-ai-music-video-awards-2027",
    "tags": [],
+   "place": "Global (online)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2205,6 +2452,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/SEOULINTERNATIONALAIFILMFESTIVAL",
    "listing": "https://aifilmcontests.com/contests/seoul-ai-film-festival-2027",
    "tags": [],
+   "place": "Seoul, South Korea",
+   "alias": "서울 국제 AI 영화 제 한국 서울국제AI영화제한국",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2233,6 +2482,8 @@ window.GLOBAL_DATA = {
    "url": "https://aiforgood.itu.int/ai-for-good-film-festival/",
    "listing": "https://aifilmcontests.com/contests/ai-for-good-film-festival-2027",
    "tags": [],
+   "place": "Geneva, Switzerland",
+   "alias": "",
    "verify": [
     "fee"
    ],
@@ -2263,6 +2514,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.sincamara.click/",
    "listing": "https://aifilmcontests.com/contests/sin-camara-festival-cortos-ia-2027",
    "tags": [],
+   "place": "Online — Spain & Latin America",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2291,6 +2544,8 @@ window.GLOBAL_DATA = {
    "url": "https://www.metamorph-award.com/",
    "listing": "https://aifilmcontests.com/contests/metamorph-ai-film-award-2027",
    "tags": [],
+   "place": "London, United Kingdom",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2319,6 +2574,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/MetaMorphxTapNow",
    "listing": "https://aifilmcontests.com/contests/metamorph-tapnow-summer-2027",
    "tags": [],
+   "place": "London, UK",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2347,6 +2604,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/AITorontoGenreAwards",
    "listing": "https://aifilmcontests.com/contests/ai-toronto-genre-awards-2027",
    "tags": [],
+   "place": "Toronto, Canada",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2375,6 +2634,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/LondonAIIndependent",
    "listing": "https://aifilmcontests.com/contests/london-ai-independent-2027",
    "tags": [],
+   "place": "London, United Kingdom",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2403,6 +2664,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/NYCIndieCinemaandAI",
    "listing": "https://aifilmcontests.com/contests/nyc-indie-cinema-and-ai-2027",
    "tags": [],
+   "place": "Brooklyn, NY, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2431,6 +2694,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/shortwayfestival",
    "listing": "https://aifilmcontests.com/contests/short-way-ai-narrative-short-2027",
    "tags": [],
+   "place": "São Paulo, Brazil (in-person)",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2459,6 +2724,8 @@ window.GLOBAL_DATA = {
    "url": "https://nyc.aicinemafestival.com/",
    "listing": "https://aifilmcontests.com/contests/ai-cinema-festival-nyc-2027",
    "tags": [],
+   "place": "New York City, USA",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2487,6 +2754,8 @@ window.GLOBAL_DATA = {
    "url": "https://upstreamfilmfest.wixsite.com/upstream",
    "listing": "https://aifilmcontests.com/contests/upstream-ai-short-film-festival-2027",
    "tags": [],
+   "place": "Tallinn, Estonia",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2515,6 +2784,8 @@ window.GLOBAL_DATA = {
    "url": "https://filmfreeway.com/AIIndependentMontrealFestival",
    "listing": "https://aifilmcontests.com/contests/ai-independent-montreal-festival-2027",
    "tags": [],
+   "place": "Montréal, Quebec, Canada",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
@@ -2543,6 +2814,8 @@ window.GLOBAL_DATA = {
    "url": "https://cannes.aicinemafestival.com",
    "listing": "https://aifilmcontests.com/contests/ai-cinema-festival-cannes-2027",
    "tags": [],
+   "place": "Cannes, France",
+   "alias": "",
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"

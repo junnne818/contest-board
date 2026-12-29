@@ -155,6 +155,8 @@ svg .fill, .modal__x svg path { fill: none; stroke: var(--ink-3); stroke-width: 
 .alert, .caution { padding: 15px 18px; border-radius: 16px; background: var(--red-soft); font-size: 15px; }
 .alert { margin-bottom: 16px; }
 .alert b { display: block; }
+.other { display: flex; align-items: center; min-height: 44px; margin-bottom: 12px; padding: 0 16px; border-radius: var(--r); background: var(--card); color: var(--ink-2); font-size: 14px; }
+.other b { margin-left: auto; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .blank { padding: 56px 20px; border-radius: var(--r); background: var(--card); text-align: center; color: var(--ink-2); }
 .blank b { display: block; margin-bottom: 4px; font-size: 18px; color: var(--ink); }
 .blank .btn { display: flex; width: fit-content; margin: 20px auto 0; }

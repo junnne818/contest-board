@@ -58,7 +58,7 @@ class PlainListTests(unittest.TestCase):
         kept, _ = pipeline.dedupe([rec("lk-1", "같은 AI 영상 공모전", deadline="2027-01-31", prizeTotal=100),
                                    rec("wv-1", "같은 AI 영상 공모전", source="wevity", deadline="2027-01-29", deadlineAlt="2027-01-31")])
         self.assertEqual(len(kept), 1)
-        self.assertNotIn("deadlineAlt", kept[0])
+        self.assertEqual(kept[0]["deadlineAlt"], "2027-01-29")   # 저쪽이 기억하던 날짜가 아니라 저쪽 마감일
 
     def test_escapes_and_skips_closed(self):
         html = pipeline.plain_list([
@@ -185,7 +185,7 @@ class DedupeTests(unittest.TestCase):
 
     def test_warnings_of_the_weaker_record_are_not_inherited(self):
         full = rec("full", "Chroma Awards — Season 2", source="aifilmcontests", deadline="2027-01-07", cash=450000, verify=[])
-        bare = rec("bare", "Chroma Awards — Season 2", source="melies", verify=["prize", "deadline"], tags=["영화제"])
+        bare = rec("bare", "Chroma Awards — Season 2", source="devpost", verify=["prize", "deadline"], tags=["영화제"])
         kept, _ = pipeline.dedupe([bare, full])
         self.assertEqual((kept[0]["id"], kept[0]["verify"], kept[0]["tags"]), ("full", [], ["영화제"]))
 
@@ -219,6 +219,104 @@ class DedupeTests(unittest.TestCase):
         a, b = rec("a", "같은 대회 이름입니다", prizeTotal=1), rec("b", "같은 대회 이름입니다", start="2026-12-01")
         pipeline.dedupe([a, b])
         self.assertNotIn("start", a)
+
+
+class ExpiredTwinTests(unittest.TestCase):
+    def test_an_expired_notice_never_swallows_the_open_one(self):
+        old = {"id": "lk-1", "title": "NEXMUSE AI Music Video Contest", "deadline": "2026-12-28", "source": "linkareer"}
+        new = {"id": "afc-1", "title": "NEXMUSE AI Music Video Contest", "deadline": "2027-01-31", "source": "aifilmcontests"}
+        kept, merged = pipeline.dedupe([old, new], "2026-12-29")
+        self.assertEqual((len(kept), merged, kept[0]["id"], kept[0]["deadline"]), (1, 1, "afc-1", "2027-01-31"))
+        self.assertEqual((kept[0]["verify"], kept[0]["deadlineAlt"]), (["deadline"], "2026-12-28"))
+
+
+class SameContestTests(unittest.TestCase):
+    def pair(self, a, b, ua="https://linkareer.com/activity/1", ub="https://www.contestkorea.com/sub/view.php?str_no=2", listed=True):
+        one = rec("a", a, deadline="2027-02-28", url=ua, listing=ua if listed else "x")
+        two = rec("b", b, deadline="2027-02-28", url=ub, listing=ub if listed else "y")
+        return pipeline.same_contest(one, two)
+
+    def test_listing_pages_are_not_a_shared_homepage(self):
+        """모음 사이트 주소가 같다는 이유로 다른 대회를 합치면 하나가 조용히 사라진다."""
+        cine = "https://cine21.com/community/recruit/view/?wr_id="
+        for a, b in (("제5회 부천 AI 영화제 출품 공모", "Seoul Metaverse Film Festival"),
+                     ("2027 서울 AI 영화제 출품 공모", "2027 부산 AI 영화제 출품 공모"),
+                     ("2027 서울시 AI 영상 콘텐츠 공모전", "2027 부산시 AI 영상 콘텐츠 공모전")):
+            self.assertFalse(self.pair(a, b, cine + "1", cine + "2"), (a, b))
+            self.assertFalse(self.pair(a, b, cine + "1", cine + "2", listed=False), (a, b))
+
+    def test_same_contest_under_different_names(self):
+        self.assertTrue(self.pair("[왕건카레] 전국 AI 숏폼 공모전", "왕건카레 AI 숏폼 공모"))
+        self.assertTrue(self.pair("봄날엔 [봄날엔, Ai런 맛 어때?] 공모전", "봄날엔 4주년 기념 [봄날엔 Ai런 맛 어때?] 공모전"))
+        self.assertTrue(self.pair("AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)", "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
+                                  "http://studio.dobogo.app/awards/ko/?utm=1", "https://studio.dobogo.app/awards/ko", listed=False))
+
+    def test_same_words_but_another_contest(self):
+        for a, b in (("2027 서울 청년 AI 영상 공모전", "2027 서울 청년 창업 경진대회"), ("기후위기 탄소중립 AI 영상 공모전", "기후위기 탄소중립 포스터 공모전"),
+                     ("2027 환경 사랑 AI 영상 공모전", "2027 환경 사랑 AI 음악 공모전"), ("AI 콘텐츠 공모전", "경북 AI 콘텐츠 공모전"),
+                     ("생성형 AI 영상 공모전", "경기도 생성형 AI 영상 공모전")):
+            self.assertFalse(self.pair(a, b), (a, b))
+        board = "https://www.forest.go.kr/bbs/selectBoardArticle.do?nttId="
+        self.assertFalse(self.pair("산림청 홍보 공모전", "산림청 AI 노래 공모전", board + "1", board + "2", listed=False))
+
+    def test_an_extended_deadline_beats_the_old_notice_on_its_last_day(self):
+        before = {"contests": [rec("lk-1", "가나 AI 영상 공모전", deadline="2026-12-29")]}
+        new = rec("wv-1", "가나 AI 영상 공모전", source="wevity", deadline="2027-01-31")
+        self.assertEqual(pipeline.keep_last_day([new], before, "2026-12-29"), [])
+        self.assertEqual(pipeline.keep_last_day([], before, "2026-12-29", {"lk-1"}), [])      # 오늘 읽고 뺀 공고
+
+    def test_the_domestic_notice_wins_over_the_moved_copy(self):
+        moved = pipeline.held_in_korea({"contests": [HeldInKoreaTests.BUSAN]})[0]
+        self.assertTrue(moved["prizeApprox"])                                   # 달러를 바꾼 값은 어림값이다
+        local = rec("lk-1", "부산국제단편영화제 AI 경쟁부문", deadline="2027-01-11", prizeTotal=None, verify=["prize"])
+        kept, _ = pipeline.dedupe([moved, local])
+        self.assertEqual((kept[0]["id"], kept[0]["alsoIds"]), ("lk-1", ["afc-b"]))
+        # 옮겨 온 쪽의 id 로 적어 둔 보정값도 살아남은 공고에 적용된다
+        self.assertEqual(pipeline.apply_overrides(kept, {"afc-b": {"prizeTotal": 6_000_000}}), [])
+        self.assertEqual((kept[0]["prizeTotal"], kept[0]["prizeApprox"]), (6_000_000, False))
+
+    def test_yesterdays_copy_is_not_a_second_opinion(self):
+        now = rec("afc-s", "Seoul AI Film Festival", deadline="2027-01-31", verify=[])
+        pipeline.cross_check([now], {"contests": [rec("afc-s", "Seoul AI Film Festival", deadline="2027-01-10")]}, {})
+        self.assertEqual((now["verify"], "deadlineAlt" in now), ([], False))
+
+    def test_the_other_date_survives_a_manual_only_run(self):
+        kept, _ = pipeline.dedupe([rec("a", "같은 AI 영상 공모전", deadline="2027-01-31"), rec("b", "같은 AI 영상 공모전", deadline="2027-01-10")])
+        pipeline.cross_check(kept, {"contests": []}, {})
+        self.assertEqual({kept[0]["deadline"], kept[0]["deadlineAlt"]}, {"2027-01-31", "2027-01-10"})
+
+
+class PartialReadTests(unittest.TestCase):
+    BEFORE = {"contests": [rec("lk-1", "읽은 것", deadline="2027-01-31"), rec("lk-2", "못 읽은 것", deadline="2027-01-31"),
+                           rec("lk-3", "읽고 뺀 것", deadline="2027-01-31"), rec("wv-9", "다른 소스", source="wevity")]}
+
+    def test_only_unread_contests_come_back(self):
+        kept = pipeline.fill_gaps([rec("lk-1", "읽은 것")], self.BEFORE, {"linkareer"}, {"lk-1", "lk-3"})
+        self.assertEqual([r["id"] for r in kept], ["lk-2"])
+
+    def test_a_healthy_source_is_not_judged_broken_by_repeated_names(self):
+        old = {"contests": [rec(str(n), f"대회 {n}", deadline="2027-01-31", alsoFrom=["contestkorea"] * 3) for n in range(10)]}
+        fresh = [rec(str(n), f"대회 {n}", deadline="2027-01-31", source="contestkorea") for n in range(10)]
+        self.assertNotIn("contestkorea", pipeline.shrunken(fresh, old, "2026-12-29"))
+
+
+class HeldInKoreaTests(unittest.TestCase):
+    BUSAN = {"id": "afc-b", "title": "Busan International Short Film Festival AI Competition 2027",
+             "org": "Busan International Short Film Festival", "deadline": "2027-01-11", "cash": 2200, "fee": "paid",
+             "place": "Busan, South Korea", "url": "https://x", "whoType": "전세계 누구나", "source": "aifilmcontests"}
+
+    def test_korean_festival_from_an_overseas_list_is_carried_over(self):
+        away = {**self.BUSAN, "id": "afc-p", "title": "Paris AI Film Festival", "place": "Paris, France"}
+        moved = pipeline.held_in_korea({"contests": [self.BUSAN, away]})
+        self.assertEqual([r["title"] for r in moved], ["부산국제단편영화제 AI 경쟁부문"])
+        self.assertIn("Busan International", moved[0]["alias"])
+        self.assertEqual((moved[0]["deadline"], moved[0]["fee"], moved[0]["whoType"]), ("2027-01-11", "paid", "전국민"))
+
+    def test_a_korean_and_an_english_name_of_the_same_contest(self):
+        ko = {"id": "1", "title": "도보고 인공지능 시리즈 어워즈", "deadline": "2027-01-11", "url": "https://example.org/a"}
+        en = {"id": "2", "title": "Dobogo Series Awards", "deadline": "2027-01-11", "url": "https://example.org/a"}
+        self.assertTrue(pipeline.same_contest(ko, en))
+        self.assertFalse(pipeline.same_contest(ko, {**en, "deadline": "2027-02-11"}))
 
 
 class OverrideTests(unittest.TestCase):

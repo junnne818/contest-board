@@ -41,18 +41,8 @@ def parse_list(html: str) -> list[dict] | None:
 
 
 def pick(rows: list[dict]) -> list[dict]:
-    """목록에서 상세를 읽어 볼 후보만 고른다."""
-    picked = []
-    for row in rows:
-        title = row["title"]
-        if not classify.looks_like_contest(title):
-            continue                                   # 서포터즈 모집 · 서비스 광고
-        ai_in_title = classify.has_ai_word(title)
-        # 제목에 AI가 없으면 창작 공모전만 본문을 확인해 본다.
-        if not ai_in_title and not classify.CREATIVE_TITLE.search(title):
-            continue
-        picked.append({**row, "ai_in_title": ai_in_title})
-    return picked
+    """상세를 읽어 볼 후보. 서포터즈 모집 · 서비스 광고만 거르고, 제목에 AI가 없어도 본문을 확인한다."""
+    return [row for row in rows if classify.looks_like_contest(row["title"])]
 
 
 def read_info(soup) -> dict[str, str]:
@@ -91,26 +81,21 @@ def read_prize(text: str) -> dict:
 
 
 def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None, str]:
-    """(레코드, 제외 사유). 제외 사유는 제목에 AI가 있었는데 뺀 경우에만 채운다."""
+    """(레코드, 제외 사유)."""
     soup = net.soup_of(html)
-    body = soup.select_one("div.contest-detail") or soup
-    text = body.get_text("\n", strip=True)
+    lines = net.body_lines(html, "div.contest-detail")
+    text = "\n".join(lines) or soup.get_text("\n", strip=True)
     info = read_info(soup)
     if "접수기간" not in info:
-        return None, "정보 표 없음" if candidate["ai_in_title"] else ""
-
-    is_ai, reason = classify.ai_contest(text)
-    if not is_ai:
-        return None, reason if candidate["ai_in_title"] else ""
-    welcome = False
-    if not candidate["ai_in_title"] and not classify.has_ai_track(text):
-        if not classify.ai_welcome(text):
-            return None, ""                            # 본문에 AI가 스쳐 지나갈 뿐이다
-        welcome = True                                 # AI 전용은 아니지만 AI 작품도 받는다
+        net.note_odd_page()
+        return None, "정보 표 없음"
+    ok, caution, reason = classify.judge(text, candidate["title"])
+    if not ok:
+        return None, reason
 
     period = dates.find_dates(info["접수기간"])
     if not period:
-        return None, "접수기간 없음" if candidate["ai_in_title"] else ""
+        return None, "접수기간 없음"
     start = period[0] if len(period) > 1 else None
     deadline, split, doubt = classify.true_deadline(text, start, period[-1])
 
@@ -124,8 +109,8 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
     host = candidate["host"] or info.get("주최/주관", "").strip() or "미상"
 
     limit = classify.eligibility(text)
-    lines = net.body_lines(html, "div.contest-detail")
-    notes = (["AI로 만든 작품도 받는다고 공고에 적혀 있어요."] if welcome else []) + ([split] if split else [])
+    notes, badges = classify.ai_notes(caution)
+    notes += [split] if split else []
 
     if first:
         top_prize = f"1등 {first[:40]}"
@@ -154,7 +139,7 @@ def parse_detail(html: str, candidate: dict, page_url: str) -> tuple[dict | None
         "note": " ".join(notes),
         "url": net.notice_url(info.get("홈페이지:link"), page_url),
         "listing": page_url,
-        "tags": [classify.AI_WELCOME_TAG] if welcome else [],
+        "tags": badges,
         "verify": ([] if "prizeTotal" in prize else ["prize"]) + (["deadline"] if doubt else []),
         "source": NAME,
     }, ""
@@ -172,6 +157,7 @@ def find_candidates(pages: int) -> dict[str, dict] | None:
                 net.pause(DELAY)
                 rows = parse_list(html) if html is not None else None
                 if rows is None:
+                    net.note_missed(net.MAX_DEAD)
                     if first:
                         return None
                     if html is not None:
@@ -189,24 +175,8 @@ def fetch(pages: int = 12) -> list[dict]:
     if candidates is None:
         net.warn("위비티 검색 목록을 읽지 못했습니다")
         return []
-    if not any(c["ai_in_title"] for c in candidates.values()):
+    if not any(classify.has_ai_word(c["title"]) for c in candidates.values()):
         net.warn("위비티 검색 결과에 AI 공모전이 한 건도 없습니다 — 검색 방식이 바뀐 것 같습니다")
         return []
 
-    records, dropped = [], []
-    for candidate in candidates.values():
-        url = VIEW_URL.format(id=candidate["id"])
-        html = net.fetch_text(url)
-        net.pause(DELAY)
-        if html is None:
-            continue
-        record, reason = parse_detail(html, candidate, url)
-        if record:
-            records.append(record)
-        elif reason:
-            dropped.append(f"{candidate['title'][:24]}({reason})")
-    if dropped:
-        print(f"   위비티에서 제외 {len(dropped)}건: " + ", ".join(dropped[:4]))
-    if not records:
-        net.warn(f"위비티 후보 {len(candidates)}건에서 한 건도 만들지 못했습니다")
-    return records
+    return net.read_all(candidates.values(), lambda row: VIEW_URL.format(**row), parse_detail, "위비티", DELAY, "wv-")

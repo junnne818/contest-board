@@ -7,6 +7,37 @@
     "고친 뒤 `python scripts/update.py --manual-only` 를 실행하면 수집 없이 바로 반영됩니다."
   ],
   "overrides": {},
-  "extra": [],
+  "extra": [
+    {
+      "id": "m-diaif-2027",
+      "title": "Daejeon International AI Film Festival 2027",
+      "org": "Daejeon International AI Film Festival",
+      "orgType": "영화제",
+      "orgTier": "mid",
+      "cat": "AI 필름",
+      "deadline": "2027-02-07",
+      "tz": "현지",
+      "recur": "once",
+      "cash": 0,
+      "credit": 0,
+      "prizeText": "",
+      "who": "전 세계 누구나. 생성형 AI로 만든 10분 이하 작품",
+      "whoType": "전세계 누구나",
+      "fee": "paid",
+      "feeText": "작품당 약 12~16달러",
+      "entry": "Festhome",
+      "career": "festival",
+      "bonus": [
+        "극장 상영"
+      ],
+      "note": "늦은 접수 1월 16일, 연장 접수 2월 7일이에요. 현금 상금은 없어요.",
+      "url": "https://filmmakers.festhome.com/festival/10249",
+      "listing": "https://filmmakers.festhome.com/festival/10249",
+      "tags": [],
+      "verify": [],
+      "place": "Daejeon, South Korea",
+      "alias": "대전국제AI영화제 DIAIF"
+    }
+  ],
   "block": []
 }

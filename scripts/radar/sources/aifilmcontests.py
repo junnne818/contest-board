@@ -111,6 +111,11 @@ def parse_detail(html: str, page_url: str, today: str) -> dict | None:
     else:
         prize_text = "상금 정보는 공고 확인"
 
+    place = event.get("location") or {}
+    if isinstance(place, list):
+        place = place[0] if place else {}
+    place = str(place.get("name") or "") if isinstance(place, dict) else str(place)
+
     return {
         "id": f"afc-{slug}"[:60],
         "title": name,
@@ -135,6 +140,8 @@ def parse_detail(html: str, page_url: str, today: str) -> dict | None:
         "url": event.get("url") or page_url,
         "listing": page_url,
         "tags": [],
+        "place": place.strip(),                        # 국내에서 열리면 국내 목록에도 싣는다 (pipeline.held_in_korea)
+        "alias": classify.korean_alias(f"{name} {organizer.get('name') or ''} {place}"),
         "verify": verify,
         "source": NAME,
     }
@@ -156,6 +163,7 @@ def fetch(limit: int = 120) -> list[dict]:
         html = net.fetch_text(url)
         if html is None:
             continue
+        net.ids_read.add(f"afc-{url.rstrip('/').rsplit('/', 1)[-1]}"[:60])     # 취소된 대회를 직전 목록에서 되살리지 않는다
         record = parse_detail(html, url, today)    # 분류 목록 페이지에는 Event 가 없어 None
         if record and record["id"] not in seen:
             seen.add(record["id"])

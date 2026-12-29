@@ -32,7 +32,7 @@ def main() -> int:
     parser.add_argument("--only", choices=sorted(pipeline.PAGES), help="한 페이지만 갱신한다")
     parser.add_argument("--skip", action="append", default=[], metavar="SOURCE", help="건너뛸 소스 이름")
     parser.add_argument("--force", action="store_true", help="건수가 절반 아래로 줄어도 기록한다")
-    parser.add_argument("--linkareer-pages", type=int, default=20, help="링커리어 목록 조회 쪽수")
+    parser.add_argument("--linkareer-pages", type=int, default=60, help="링커리어 목록 조회 쪽수")
     parser.add_argument("--festival-limit", type=int, default=120, help="aifilmcontests 상세 조회 최대 건수")
     parser.add_argument("--devpost-pages", type=int, default=6, help="Devpost 목록 조회 쪽수")
     parser.add_argument("--devpost-min-cash", type=int, default=sources.devpost.MIN_CASH,
@@ -63,7 +63,8 @@ def main() -> int:
     ran: set[str] = set()
     failed: set[str] = set()
     held: list[str] = []
-    for key, page in pipeline.PAGES.items():
+    # 해외를 먼저 한다. 국내에서 열리는 해외 등록 대회를 국내 목록에도 싣기 때문이다.
+    for key, page in reversed(pipeline.PAGES.items()):
         if args.only and args.only != key:
             continue
         page_failed: set[str] = set()
@@ -73,23 +74,33 @@ def main() -> int:
             auto = [r for r in previous.get("contests", []) if r.get("source") != "manual"]
         else:
             print(f"\n── {page.label} 수집 ──")
-            auto, page_failed = sources.collect(modules[key], options, set(args.skip))
+            auto, page_failed, partial = sources.collect(modules[key], options, set(args.skip))
+            before = pipeline.read_bundle(data / page.bundle)
             names = {m.NAME for m in modules[key] if m.NAME not in args.skip}
             thin = set() if args.force else pipeline.shrunken(
-                auto, pipeline.read_bundle(data / page.bundle), today, page.grace_days) & names - page_failed
-            if thin:                                   # 일부만 읽힌 소스는 버리고 직전 수집분을 쓴다
-                net.warn(f"{', '.join(sorted(thin))} 에서 읽은 건수가 직전의 절반에 못 미칩니다 — 직전 수집분을 씁니다")
-                auto = [r for r in auto if r.get("source") not in thin]
+                auto, before, today, page.grace_days) & names - page_failed
+            if thin:                                   # 일부만 읽힌 소스는 못 읽은 만큼 직전 수집분으로 메운다
+                net.warn(f"{', '.join(sorted(thin))} 에서 읽은 건수가 직전의 절반에 못 미칩니다 — 못 읽은 것은 직전 수집분을 씁니다")
                 page_failed |= thin
+            kept = pipeline.fill_gaps(auto, before, set(partial) - page_failed, net.ids_read)
+            if kept:
+                print(f"  · 일부를 못 읽은 소스({', '.join(sorted(partial))})에서 확인 못 한 직전 수집분 {len(kept)}건을 유지")
+                auto = auto + kept
             ran |= names
             all_failed = bool(names) and names <= page_failed
-            failed |= page_failed
+            # 한두 쪽은 흔한 일시 장애다. 그보다 많이 못 읽었으면 실패로 세어, 이어지면 사람에게 알린다.
+            failed |= page_failed | {name for name, gaps in partial.items() if gaps >= net.MAX_DEAD}
+        if key == "kr":
+            moved = pipeline.held_in_korea(pipeline.read_bundle(data / pipeline.PAGES["global"].bundle))
+            abroad = {m.NAME for m in modules["global"]}
+            auto = [r for r in auto if r.get("source") not in abroad] + moved
+            print(f" · 해외 목록에서 국내 개최 대회 {len(moved)}건을 함께 싣습니다")
         for twin in pipeline.PAGES.values():
             if twin is not page:
                 pipeline.cross_check(auto, pipeline.read_bundle(data / twin.bundle), state)
         written = pipeline.build(page, auto, today=today, state=state, dry_run=args.dry_run, force=args.force,
                                  failed=page_failed, tracked_since=tracked_since,
-                                 all_failed=all_failed)
+                                 all_failed=all_failed, recollected=not args.manual_only)
         if not written:
             held.append(page.label)
         ok &= written

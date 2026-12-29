@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from radar import dates, net  # noqa: E402
-from radar.sources import aifactory, aifilmcontests, devpost, linkareer, wevity  # noqa: E402
+from radar.sources import aifactory, aifilmcontests, cine21, contestkorea, devpost, linkareer, wevity  # noqa: E402
 
 TODAY = dates.today_kst().isoformat()
 
@@ -35,7 +35,7 @@ def check_linkareer() -> str:
         if not labels:
             raise RuntimeError("상세 페이지의 정보 패널을 읽지 못함")
         detail = f", 상세 패널 항목 {len(labels)}개"
-    return f"첫 쪽 활동 {seen}건, AI 후보 {len(candidates)}건{detail}"
+    return f"첫 쪽 활동 {seen}건, 접수 중 {len(candidates)}건{detail}"
 
 
 def check_wevity() -> str:
@@ -52,6 +52,28 @@ def check_wevity() -> str:
     if not detail or "접수기간" not in wevity.read_info(net.soup_of(detail)):
         raise RuntimeError("상세 페이지에서 접수기간을 읽지 못함")
     return f"첫 쪽 {len(rows)}건 중 후보 {len(candidates)}건, 상세 정보 표 확인"
+
+
+def check_contestkorea() -> str:
+    html = net.fetch_text(contestkorea.LIST_URL, params={"int_gbn": 1, "Txt_bcode": "030910001", "page": 1}, attempts=1)
+    rows, seen = (contestkorea.parse_list(html) if html else None) or ([], 0)
+    if not rows:
+        raise RuntimeError("목록에서 접수 중인 공고를 읽지 못함")
+    detail = net.fetch_text(contestkorea.VIEW_URL.format(**rows[0]), attempts=1)
+    if not detail or not dates.find_dates(contestkorea.read_info(net.soup_of(detail)).get("접수기간", "")):
+        raise RuntimeError("상세 페이지에서 접수기간을 읽지 못함")
+    return f"첫 쪽 {seen}건 중 접수 중 {len(rows)}건, 상세 정보 표 확인"
+
+
+def check_cine21() -> str:
+    data = net.fetch_json(cine21.LIST_URL, params={"p": 1, "ca_name": "공개모집", "search": "s", "search_q": "출품"}, attempts=1)
+    items = (data or {}).get("items")
+    if not items:
+        raise RuntimeError("목록 응답에 글이 없음")
+    page = net.fetch_text(cine21.VIEW_URL.format(id=items[0]["wr_id"]), attempts=1)
+    if not page or not net.body_lines(page, "div.board_view div.board_contents"):
+        raise RuntimeError("상세 페이지의 본문을 읽지 못함")
+    return f"첫 쪽 {len(items)}건, 상세 본문 확인"
 
 
 def check_aifactory() -> str:
@@ -85,6 +107,8 @@ def check_devpost() -> str:
 CHECKS = (
     ("linkareer", check_linkareer),
     ("wevity", check_wevity),
+    ("contestkorea", check_contestkorea),
+    ("cine21", check_cine21),
     ("aifactory", check_aifactory),
     ("aifilmcontests", check_aifilmcontests),
     ("devpost", check_devpost),
