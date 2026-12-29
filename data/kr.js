@@ -1,7 +1,7 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-29T08:38:42+00:00",
+ "generatedAt": "2026-12-29T08:54:56+00:00",
  "_meta": {
   "autoCount": 163,
   "finalCount": 80,
@@ -43,7 +43,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2396,
+   "views": 2398,
    "scraps": 106,
    "source": "linkareer",
    "alsoIds": [
@@ -84,7 +84,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 706,
+   "views": 707,
    "scraps": 26,
    "source": "linkareer",
    "alsoIds": [
@@ -182,7 +182,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 2122,
+   "views": 2123,
    "scraps": 32,
    "source": "linkareer",
    "alsoIds": [
@@ -346,7 +346,7 @@ window.KR_DATA = {
     "인테리어"
    ],
    "verify": [],
-   "views": 199,
+   "views": 203,
    "scraps": 3,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
@@ -397,7 +397,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 2537,
+   "views": 2538,
    "scraps": 57,
    "source": "linkareer",
    "alsoIds": [
@@ -484,7 +484,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1872,
+   "views": 1873,
    "scraps": 62,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -514,7 +514,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1627,
+   "views": 1628,
    "scraps": 9,
    "source": "linkareer",
    "alsoIds": [
@@ -551,7 +551,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 125,
+   "views": 129,
    "scraps": 0,
    "source": "linkareer",
    "alsoIds": [
@@ -585,7 +585,7 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 556,
+   "views": 558,
    "scraps": 9,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -649,8 +649,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 7835,
-   "scraps": 543,
+   "views": 7851,
+   "scraps": 542,
    "source": "linkareer",
    "alsoIds": [
     "wv-112785"
@@ -751,7 +751,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 4246,
+   "views": 4247,
    "scraps": 97,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -782,7 +782,7 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 5208,
+   "views": 5219,
    "scraps": 208,
    "source": "linkareer",
    "alsoIds": [
@@ -856,7 +856,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 2907,
+   "views": 2914,
    "scraps": 54,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -878,7 +878,7 @@ window.KR_DATA = {
     "저작재산권 양도에 대한 대가는 대상 상금에 포함됩니다.",
     "대상작 외 수상작은 공모전 홍보, 전시 및 성과보고 등의 목적으로 비독점적으로 이용할 수 있으며, 해당 이용에 대한 대가는 상금에 포함됩니다."
    ],
-   "who": "세종시 거주 시민 누구나",
+   "who": "세종시 거주 시민 누구나 · 세종한두리캠퍼스 참여 대학 학생 (재학생, 휴학생, 대학원생 포함)",
    "whoType": "지역·소속한정",
    "bonus": [],
    "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요.",
@@ -916,7 +916,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 3578,
+   "views": 3582,
    "scraps": 133,
    "source": "linkareer",
    "alsoIds": [
@@ -953,7 +953,7 @@ window.KR_DATA = {
     "창업"
    ],
    "verify": [],
-   "views": 411,
+   "views": 416,
    "scraps": 3,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
@@ -975,10 +975,11 @@ window.KR_DATA = {
    "who": "대학생, 직장인/일반인",
    "whoType": "전국민",
    "bonus": [],
-   "note": "",
+   "note": "부문마다 AI 규정이 달라요. 어느 부문이 받는지 공고에서 확인하세요.",
    "url": "https://linkareer.com/activity/367252",
    "listing": "https://linkareer.com/activity/367252",
    "tags": [
+    "AI 활용 가능",
     "해외"
    ],
    "verify": [],
@@ -1097,7 +1098,7 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 3925,
+   "views": 3933,
    "scraps": 127,
    "source": "linkareer",
    "alsoIds": [
@@ -1177,7 +1178,7 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2592,
+   "views": 2596,
    "scraps": 80,
    "source": "linkareer",
    "alsoIds": [
@@ -1220,7 +1221,7 @@ window.KR_DATA = {
     "deadline",
     "prize"
    ],
-   "views": 1508,
+   "views": 1509,
    "scraps": 4,
    "source": "linkareer",
    "deadlineAlt": "2027-01-24",
@@ -1245,7 +1246,7 @@ window.KR_DATA = {
    "start": "2026-12-09",
    "deadline": "2027-01-10",
    "prizeTotal": 4500000,
-   "topPrize": "1등 2,0만원",
+   "topPrize": "1등 200만원",
    "prizeNote": "대상(1명) : 상금 200만원 + AIGC Studio 30만 크레딧",
    "rights": [
     "수상작은 공모전 및 서비스 홍보를 위한 콘텐츠로 활용될 수 있습니다."
@@ -1262,7 +1263,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1306,
+   "views": 1307,
    "scraps": 49,
    "source": "linkareer",
    "alsoIds": [
@@ -1299,7 +1300,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2517,
+   "views": 2518,
    "scraps": 108,
    "source": "linkareer",
    "alsoIds": [
@@ -1333,7 +1334,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 2014,
+   "views": 2018,
    "scraps": 34,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
@@ -1365,7 +1366,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 802,
+   "views": 803,
    "scraps": 26,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
@@ -1397,7 +1398,7 @@ window.KR_DATA = {
    "verify": [
     "deadline"
    ],
-   "views": 2601,
+   "views": 2603,
    "scraps": 69,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -1429,7 +1430,7 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 440,
+   "views": 441,
    "scraps": 4,
    "source": "linkareer",
    "alsoIds": [
@@ -1464,7 +1465,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1171,
+   "views": 1172,
    "scraps": 69,
    "source": "linkareer",
    "alsoIds": [
@@ -1509,7 +1510,7 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1500,
+   "views": 1501,
    "scraps": 54,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -1581,7 +1582,7 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 1054,
+   "views": 1055,
    "scraps": 35,
    "source": "linkareer",
    "alsoIds": [
@@ -1662,7 +1663,7 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 2195,
+   "views": 2198,
    "scraps": 97,
    "source": "linkareer",
    "alsoIds": [
@@ -1789,8 +1790,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2864,
-   "scraps": 201,
+   "views": 2872,
+   "scraps": 202,
    "source": "linkareer",
    "alsoIds": [
     "wv-112853",
@@ -1830,7 +1831,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 105,
+   "views": 107,
    "scraps": 3,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
@@ -1864,7 +1865,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1071,
+   "views": 1073,
    "scraps": 73,
    "source": "linkareer",
    "alsoIds": [
@@ -1931,8 +1932,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 12410,
-   "scraps": 437,
+   "views": 12431,
+   "scraps": 438,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -1991,8 +1992,8 @@ window.KR_DATA = {
     "기타"
    ],
    "verify": [],
-   "views": 28,
-   "scraps": 3,
+   "views": 44,
+   "scraps": 4,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
   },
@@ -2025,7 +2026,7 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 157,
+   "views": 159,
    "scraps": 22,
    "source": "linkareer",
    "alsoIds": [
@@ -2063,7 +2064,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 594,
+   "views": 595,
    "scraps": 63,
    "source": "linkareer",
    "firstSeen": "2026-12-28"
@@ -2094,7 +2095,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2737,
+   "views": 2739,
    "scraps": 148,
    "source": "linkareer",
    "alsoIds": [
@@ -2144,7 +2145,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1353,
+   "views": 1354,
    "scraps": 88,
    "source": "linkareer",
    "alsoIds": [
@@ -2185,7 +2186,7 @@ window.KR_DATA = {
    ],
    "verify": [],
    "views": 1612,
-   "scraps": 89,
+   "scraps": 90,
    "source": "linkareer",
    "alsoIds": [
     "wv-112034",
@@ -2344,8 +2345,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 537,
-   "scraps": 36,
+   "views": 547,
+   "scraps": 37,
    "source": "linkareer",
    "alsoIds": [
     "wv-113099",
@@ -2382,7 +2383,7 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1852,
+   "views": 1853,
    "scraps": 62,
    "source": "linkareer",
    "alsoIds": [
@@ -2514,7 +2515,7 @@ window.KR_DATA = {
     "캐릭터"
    ],
    "verify": [],
-   "views": 1722,
+   "views": 1724,
    "scraps": 56,
    "source": "linkareer",
    "alsoIds": [
@@ -2664,7 +2665,7 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 203,
+   "views": 204,
    "scraps": 14,
    "source": "linkareer",
    "alsoIds": [
