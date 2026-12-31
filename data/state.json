@@ -1,30 +1,30 @@
 {
- "updatedAt": "2026-12-29T08:54:56+00:00",
+ "updatedAt": "2026-12-31T01:57:19+00:00",
  "trackedSince": "2026-12-23",
  "sources": {
   "aifactory": {
    "fails": 0,
-   "lastOk": "2026-12-29"
+   "lastOk": "2026-12-31"
   },
   "aifilmcontests": {
    "fails": 0,
-   "lastOk": "2026-12-29"
+   "lastOk": "2026-12-31"
   },
   "cine21": {
    "fails": 0,
-   "lastOk": "2026-12-29"
+   "lastOk": "2026-12-31"
   },
   "contestkorea": {
    "fails": 0,
-   "lastOk": "2026-12-29"
+   "lastOk": "2026-12-31"
   },
   "devpost": {
    "fails": 0,
-   "lastOk": "2026-12-29"
+   "lastOk": "2026-12-31"
   },
   "linkareer": {
    "fails": 0,
-   "lastOk": "2026-12-29"
+   "lastOk": "2026-12-31"
   },
   "melies": {
    "fails": 0,
@@ -32,89 +32,89 @@
   },
   "wevity": {
    "fails": 0,
-   "lastOk": "2026-12-29"
+   "lastOk": "2026-12-31"
   }
  },
  "records": {
   "afc-5-minute-ai-shorts-2027": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-aaron-awards-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-adc-106th-ai-filmmaking-capcut-2027": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-action-alibaba-cloud-ai-film-competition": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-action-alibaba-cloud-topview-2027": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-anime-international-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-cinema-festival-cannes-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-cinema-festival-montreal-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-cinema-festival-nyc-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-cinema-quebec-city-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-film-ads-awards-india-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-film-awards-las-vegas-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-for-good-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-independent-montreal-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ai-toronto-genre-awards-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-aima-magaluf-2027": {
    "firstSeen": "2026-12-27",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-aiukiff-ai-in-film-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-altera-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-bengaluru-short-film-festival-ai-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-berlin-ai-film-festival-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-biFu-ai-video-contest-2026": {
    "firstSeen": "2026-12-25",
@@ -122,55 +122,55 @@
   },
   "afc-bionic-awards-2027": {
    "firstSeen": "2026-12-27",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-bisff-ai-competition-2027": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-bloom-generative-ai-film-contest-2027": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-botflix-ai-film-festival-2027": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-but-parasti-biff-2027": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-cannes-film-awards-ai-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-cascade-greenlight-competition-2027": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-chicago-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-chroma-awards-season-2-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-cinema-shift-festival-toronto-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-csfcca-intl-ai-film-festival-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-cut-prize-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-der-whimsy-christmas-2026": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-dobogo-ai-series-awards-2027": {
    "firstSeen": "2026-12-23",
@@ -178,103 +178,107 @@
   },
   "afc-eu-china-film-festival-ai-cinema-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-expo-ai-film-festival-dubai-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-flick-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-genflick-ai-film-festival-2027": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-global-ai-music-video-awards-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-golden-state-ai-film-festival-2027": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-hapeel-greenlight-challenge-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-higgsfield-arena-zero-2027": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-hkust-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-hollywood-ai-short-film-awards-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-hong-kong-ai-international-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-horizons-ia-punta-del-este-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ia-play-international-film-festival-madrid-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-ia-play-panama-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-indian-pixels-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-jciaff-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-jeju-ai-international-cinema-awards-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-kcaif-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-kerala-international-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-kursaal-ai-film-festival-san-sebastian-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
+  },
+  "afc-lifeart-ai-global-film-festival-2026": {
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
   },
   "afc-london-ai-independent-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-lundinstudio-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-metamorph-ai-film-award-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-metamorph-tapnow-spring-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-metamorph-tapnow-summer-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-metamorph-tapnow-winter-2027": {
    "firstSeen": "2026-12-23",
@@ -282,68 +286,68 @@
   },
   "afc-milan-ai-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-montreal-ai-indie-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-napoli-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-neocinema-ai-film-festival-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-nexmuse-ai-music-video-contest-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29",
+   "lastSeen": "2026-12-31",
    "deadlineAlt": "2026-12-28"
   },
   "afc-nyc-indie-cinema-and-ai-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-omni-errata-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-omni-tokyo-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-one-show-creative-use-of-ai-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-prompt-festival-toronto-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-quince-international-15-second-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-rain-film-festival-barcelona-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-reel-sessions-black-ai-film-festival-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-reelflix-ai-series-competition-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-runway-ai-festival-2027": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-runway-hundred-fund": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-santa-auditions-2026": {
    "firstSeen": "2026-12-23",
@@ -351,67 +355,75 @@
   },
   "afc-sapporo-international-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-seoul-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-short-way-ai-narrative-short-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-sin-camara-festival-cortos-ia-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-story-league-ai-video-trailer-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-twin-rivers-ai-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-uk-film-ai-awards-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-upstream-ai-short-film-festival-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-vidu-alibaba-cloud-ai-action-film-awards-2027": {
    "firstSeen": "2026-12-27",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-waiff-africa-abidjan-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-waiff-cannes-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-waiff-la-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
+  },
+  "afc-waiff-mumbai-2027": {
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
   },
   "afc-waiff-napoli-2027": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
+  },
+  "afc-waiff-tokyo-2027": {
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
   },
   "afc-whos-the-goat-global-aigc-creator-competition-2026": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-world-film-festival-cannes-rtf-2027": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "afc-youcam-muse-ai-music-video-challenge-2027": {
    "firstSeen": "2026-12-27",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "aif-과학기술정보통신부-track-1-ai-co-scientist-challenge-": {
    "firstSeen": "2026-12-23",
@@ -423,31 +435,35 @@
   },
   "cine-22605": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "cine-22715": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "cine-22893": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "ck-202609160013": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "ck-202611090047": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "ck-202611130051": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "ck-202612030031": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
+  },
+  "ck-202612100003": {
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
   },
   "ck-202612160045": {
    "firstSeen": "2026-12-29",
@@ -455,7 +471,7 @@
   },
   "ck-202612280032": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-350248": {
    "firstSeen": "2026-12-23",
@@ -463,27 +479,27 @@
   },
   "lk-355997": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-358358": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-359172": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-360534": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-361049": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-361280": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-362093": {
    "firstSeen": "2026-12-23",
@@ -491,11 +507,11 @@
   },
   "lk-363354": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-365114": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-365130": {
    "firstSeen": "2026-12-23",
@@ -503,27 +519,27 @@
   },
   "lk-366078": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-366445": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-367252": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-367347": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-368093": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-368430": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-368502": {
    "firstSeen": "2026-12-23",
@@ -531,7 +547,7 @@
   },
   "lk-368790": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-368880": {
    "firstSeen": "2026-12-23",
@@ -539,35 +555,35 @@
   },
   "lk-369260": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-369273": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-369449": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-369646": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-369701": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-369913": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-370102": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-370190": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-370690": {
    "firstSeen": "2026-12-23",
@@ -575,11 +591,11 @@
   },
   "lk-370697": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-370781": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-370823": {
    "firstSeen": "2026-12-23",
@@ -591,39 +607,39 @@
   },
   "lk-371007": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371009": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371109": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371144": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371394": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371415": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371504": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371583": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371669": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-371712": {
    "firstSeen": "2026-12-23",
@@ -631,43 +647,43 @@
   },
   "lk-371727": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372069": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372078": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372188": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372238": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372277": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372407": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372551": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372611": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372692": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-372944": {
    "firstSeen": "2026-12-23",
@@ -675,7 +691,7 @@
   },
   "lk-373174": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373223": {
    "firstSeen": "2026-12-23",
@@ -683,51 +699,59 @@
   },
   "lk-373390": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373563": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373868": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373896": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373897": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373903": {
    "firstSeen": "2026-12-28",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373954": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-373981": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-374092": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-374112": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "lk-374320": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
+  },
+  "lk-374514": {
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
+  },
+  "lk-374668": {
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
   },
   "m-diaif-2027": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "mel-ai-cinema-festival-berlin-2027": {
    "firstSeen": "2026-12-23",
@@ -775,11 +799,11 @@
   },
   "wv-109741": {
    "firstSeen": "2026-12-29",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "wv-111065": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "wv-111222": {
    "firstSeen": "2026-12-23",
@@ -788,7 +812,7 @@
   },
   "wv-111713": {
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "wv-112319": {
    "firstSeen": "2026-12-28",
@@ -804,11 +828,11 @@
   },
   "wv-113030": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "wv-113042": {
    "firstSeen": "2026-12-25",
-   "lastSeen": "2026-12-29"
+   "lastSeen": "2026-12-31"
   },
   "wv-113051": {
    "firstSeen": "2026-12-28",
@@ -825,6 +849,10 @@
   "wv-113099": {
    "firstSeen": "2026-12-28",
    "lastSeen": "2026-12-28"
+  },
+  "wv-113103": {
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31"
   }
  }
 }

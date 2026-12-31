@@ -1,164 +1,24 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.KR_DATA = {
- "generatedAt": "2026-12-29T08:54:56+00:00",
+ "generatedAt": "2026-12-31T01:57:19+00:00",
  "_meta": {
-  "autoCount": 163,
-  "finalCount": 80,
+  "autoCount": 154,
+  "finalCount": 77,
   "manualCount": 0,
   "bySource": {
    "aifilmcontests": 5,
    "cine21": 1,
    "contestkorea": 6,
-   "linkareer": 59,
+   "linkareer": 58,
    "manual": 1,
-   "wevity": 8
+   "wevity": 6
   },
   "warnings": [],
   "staleSources": [],
   "trackedSince": "2026-12-23"
  },
  "contests": [
-  {
-   "id": "lk-368502",
-   "title": "한국벤처투자 '스타트업에 날개를!' 대국민 AI 영상 공모전",
-   "host": "한국벤처투자",
-   "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
-   "start": "2026-12-02",
-   "deadline": "2026-12-29",
-   "prizeTotal": 5000000,
-   "topPrize": "1등 100만원",
-   "prizeNote": "시상규모: 총 상금 500만원(2개 부문 총 10편, 온누리상품권 지급)",
-   "rights": [],
-   "who": "대상 제한 없음",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "",
-   "url": "https://linkareer.com/activity/368502",
-   "listing": "https://linkareer.com/activity/368502",
-   "tags": [
-    "사진",
-    "영상",
-    "UCC"
-   ],
-   "verify": [],
-   "views": 2398,
-   "scraps": 106,
-   "source": "linkareer",
-   "alsoIds": [
-    "ck-202612020034"
-   ],
-   "alsoFrom": [
-    "contestkorea"
-   ],
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "lk-371712",
-   "title": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)",
-   "host": "Dobogo (Fana AI)",
-   "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
-   "start": "2026-12-16",
-   "deadline": "2026-12-30",
-   "prizeTotal": 40000000,
-   "topPrize": "1등 15,000달러",
-   "prizeNote": "",
-   "rights": [
-    "저작권은 디렉터에게 있고 출품 영상을 AI 학습에 쓰지 않습니다.",
-    "본선 30팀 작품은 Dobogo 독점 공개(수익 발생)라 다른 플랫폼의 본편은 그때 내려야 합니다. 60초 이내 예고편은 계속 올릴 수 있습니다.",
-    "모든 출품작은 2027년 1월 4일 Dobogo 앱 출시와 함께 공개됩니다."
-   ],
-   "who": "대학생, 직장인/일반인",
-   "whoType": "전국민",
-   "bonus": [
-    "총상금 30,000달러"
-   ],
-   "note": "",
-   "url": "https://linkareer.com/activity/371712",
-   "listing": "https://linkareer.com/activity/371712",
-   "tags": [
-    "사진",
-    "영상",
-    "UCC"
-   ],
-   "verify": [],
-   "views": 707,
-   "scraps": 26,
-   "source": "linkareer",
-   "alsoIds": [
-    "lk-371697",
-    "wv-112945"
-   ],
-   "alsoFrom": [
-    "wevity"
-   ],
-   "firstSeen": "2026-12-23"
-  },
-  {
-   "id": "ck-202612160045",
-   "title": "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
-   "host": "Dobogo (Fana AI)",
-   "hostType": "기타",
-   "cat": "기타",
-   "start": "2026-12-04",
-   "deadline": "2026-12-30",
-   "prizeTotal": 39750000,
-   "topPrize": "1등 1,985만원",
-   "prizeNote": "",
-   "rights": [
-    "저작권은 디렉터에게 있고 출품 영상을 AI 학습에 쓰지 않습니다.",
-    "본선 30팀 작품은 Dobogo 독점 공개(수익 발생)라 다른 플랫폼의 본편은 그때 내려야 합니다. 60초 이내 예고편은 계속 올릴 수 있습니다.",
-    "모든 출품작은 2027년 1월 4일 Dobogo 앱 출시와 함께 공개됩니다."
-   ],
-   "who": "대학생 , 대학원생 , 일반인 , 외국인",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "행사 · 발표일 2027-03-05",
-   "url": "http://studio.dobogo.app/awards/ko/?utm_source=contestkorea&utm_medium=community&utm_campaign=awards_director_kr",
-   "listing": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160045",
-   "tags": [],
-   "verify": [],
-   "source": "contestkorea",
-   "fee": "free",
-   "feeText": "무료",
-   "alias": "Dobogó AI Series Awards 2027 AI 상 한국 AI상한국",
-   "alsoIds": [
-    "afc-dobogo-ai-series-awards-2027"
-   ],
-   "alsoFrom": [
-    "aifilmcontests"
-   ],
-   "firstSeen": "2026-12-29"
-  },
-  {
-   "id": "wv-113051",
-   "title": "제 1회 AI 숏폼 페스타",
-   "host": "전남광주통합특별시",
-   "hostType": "지자체",
-   "cat": "AI영상·콘텐츠",
-   "start": "2026-12-21",
-   "deadline": "2026-12-30",
-   "prizeTotal": null,
-   "prizeMax": 10000000,
-   "prizeApprox": true,
-   "topPrize": "1등 200만원",
-   "prizeNote": "",
-   "rights": [],
-   "who": "학생부) 전남·광주 소재 대학 재학생 · 일반부) 전남·광주 소재 거주 중인 일반 시민 (※ 만 18세 이상 성인 누구나)",
-   "whoType": "지역·소속한정",
-   "bonus": [],
-   "note": "",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113051",
-   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113051",
-   "tags": [],
-   "verify": [
-    "prize"
-   ],
-   "source": "wevity",
-   "firstSeen": "2026-12-28"
-  },
   {
    "id": "lk-358358",
    "title": "2026 AI 플레이 콘텐츠 제작 공모전 공모전",
@@ -168,7 +28,7 @@ window.KR_DATA = {
    "start": "2026-10-20",
    "deadline": "2026-12-31",
    "prizeTotal": 1000000,
-   "topPrize": "1등 30만원",
+   "topPrize": "",
    "prizeNote": "",
    "rights": [],
    "who": "대학생",
@@ -182,15 +42,9 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 2123,
+   "views": 2193,
    "scraps": 32,
    "source": "linkareer",
-   "alsoIds": [
-    "wv-111800"
-   ],
-   "alsoFrom": [
-    "wevity"
-   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -222,8 +76,8 @@ window.KR_DATA = {
     "prize"
    ],
    "source": "contestkorea",
-   "views": 723,
-   "scraps": 16,
+   "views": 749,
+   "scraps": 15,
    "deadlineAlt": "2026-12-20",
    "alsoIds": [
     "lk-368880"
@@ -258,12 +112,6 @@ window.KR_DATA = {
    ],
    "verify": [],
    "source": "contestkorea",
-   "alsoIds": [
-    "wv-112319"
-   ],
-   "alsoFrom": [
-    "wevity"
-   ],
    "firstSeen": "2026-12-29"
   },
   {
@@ -290,8 +138,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1070,
-   "scraps": 61,
+   "views": 1124,
+   "scraps": 63,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
   },
@@ -346,33 +194,10 @@ window.KR_DATA = {
     "인테리어"
    ],
    "verify": [],
-   "views": 203,
-   "scraps": 3,
+   "views": 523,
+   "scraps": 7,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
-  },
-  {
-   "id": "wv-112696",
-   "title": "CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전",
-   "host": "커넥츠",
-   "hostType": "기타",
-   "cat": "기타",
-   "start": "2026-12-01",
-   "deadline": "2026-12-31",
-   "prizeTotal": 5000000,
-   "topPrize": "1등 300만원",
-   "prizeNote": "",
-   "rights": [],
-   "who": "공고 확인",
-   "whoType": "전국민",
-   "bonus": [],
-   "note": "",
-   "url": "https://tech.curieus.net/cube2027",
-   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112696",
-   "tags": [],
-   "verify": [],
-   "source": "wevity",
-   "firstSeen": "2026-12-23"
   },
   {
    "id": "lk-369273",
@@ -397,8 +222,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 2538,
-   "scraps": 57,
+   "views": 2677,
+   "scraps": 60,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612040054"
@@ -484,7 +309,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1873,
+   "views": 1920,
    "scraps": 62,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -514,16 +339,14 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1628,
+   "views": 1706,
    "scraps": 9,
    "source": "linkareer",
    "alsoIds": [
-    "ck-202612130008",
-    "wv-112818"
+    "ck-202612130008"
    ],
    "alsoFrom": [
-    "contestkorea",
-    "wevity"
+    "contestkorea"
    ],
    "firstSeen": "2026-12-23"
   },
@@ -551,8 +374,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 129,
-   "scraps": 0,
+   "views": 205,
+   "scraps": 1,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612280001"
@@ -585,8 +408,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 558,
-   "scraps": 9,
+   "views": 647,
+   "scraps": 10,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -615,8 +438,8 @@ window.KR_DATA = {
     "공예"
    ],
    "verify": [],
-   "views": 454,
-   "scraps": 26,
+   "views": 490,
+   "scraps": 28,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612150001"
@@ -649,45 +472,33 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 7851,
-   "scraps": 542,
+   "views": 8933,
+   "scraps": 572,
    "source": "linkareer",
-   "alsoIds": [
-    "wv-112785"
-   ],
-   "alsoFrom": [
-    "wevity"
-   ],
    "firstSeen": "2026-12-29"
   },
   {
-   "id": "wv-112817",
+   "id": "ck-202612100003",
    "title": "아르콘의 AI디어 어워즈",
    "host": "컴투스 <제우스: 오만의 신>",
    "hostType": "기타",
-   "cat": "AI영상·콘텐츠",
+   "cat": "기타",
    "start": "2026-12-10",
    "deadline": "2026-12-31",
    "prizeTotal": 10000000,
-   "topPrize": "1등 300만원",
+   "topPrize": "",
    "prizeNote": "",
    "rights": [],
-   "who": "일반인, 대학생, 기타",
+   "who": "대학생 , 대학원생 , 일반인 , 해당자 ▶ ( 만 19세 이상 누구나 )",
    "whoType": "전국민",
    "bonus": [],
    "note": "",
-   "url": "https://zeus.com2us.com/events/aidea-awards",
-   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112817",
+   "url": "http://zeus.com2us.com/events/aidea-awards",
+   "listing": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612100003",
    "tags": [],
    "verify": [],
-   "source": "wevity",
-   "alsoIds": [
-    "ck-202612100003"
-   ],
-   "alsoFrom": [
-    "contestkorea"
-   ],
-   "firstSeen": "2026-12-23"
+   "source": "contestkorea",
+   "firstSeen": "2026-12-31"
   },
   {
    "id": "lk-371669",
@@ -715,15 +526,13 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 459,
-   "scraps": 24,
+   "views": 510,
+   "scraps": 26,
    "source": "linkareer",
    "alsoIds": [
-    "wv-112867",
     "ck-202612210048"
    ],
    "alsoFrom": [
-    "wevity",
     "contestkorea"
    ],
    "firstSeen": "2026-12-23"
@@ -751,8 +560,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 4247,
-   "scraps": 97,
+   "views": 4532,
+   "scraps": 105,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -782,8 +591,8 @@ window.KR_DATA = {
     "과학"
    ],
    "verify": [],
-   "views": 5219,
-   "scraps": 208,
+   "views": 5964,
+   "scraps": 231,
    "source": "linkareer",
    "alsoIds": [
     "wv-112805"
@@ -818,8 +627,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 1470,
-   "scraps": 52,
+   "views": 1547,
+   "scraps": 54,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612110012",
@@ -832,34 +641,43 @@ window.KR_DATA = {
    "firstSeen": "2026-12-23"
   },
   {
-   "id": "lk-372944",
-   "title": "[참가자 모집] CAU AI 창업 해커톤",
-   "host": "(주)스타트런",
+   "id": "lk-374514",
+   "title": "2027년 인문사회·예체능 AI 아이디어 경진대회",
+   "host": "주식회사 휘테커",
    "hostType": "기타",
-   "cat": "해커톤·개발",
-   "start": "2026-12-22",
+   "cat": "아이디어·기획",
+   "start": "2026-12-28",
    "deadline": "2027-01-03",
    "prizeTotal": null,
    "topPrize": "공고 확인 필요",
    "prizeNote": "",
    "rights": [],
-   "who": "대학생, 직장인/일반인",
-   "whoType": "전국민",
-   "bonus": [],
+   "who": "대학생",
+   "whoType": "대학생",
+   "bonus": [
+    "숙박·식사·버스"
+   ],
    "note": "",
-   "url": "https://linkareer.com/activity/372944",
-   "listing": "https://linkareer.com/activity/372944",
+   "url": "https://forms.gle/1egRh3DnnksCVMR76",
+   "listing": "https://linkareer.com/activity/374514",
    "tags": [
     "기획",
-    "아이디어"
+    "아이디어",
+    "예체능"
    ],
    "verify": [
     "prize"
    ],
-   "views": 2914,
-   "scraps": 54,
+   "views": 388,
+   "scraps": 3,
    "source": "linkareer",
-   "firstSeen": "2026-12-23"
+   "alsoIds": [
+    "wv-113157"
+   ],
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-31"
   },
   {
    "id": "ck-202612280032",
@@ -892,6 +710,33 @@ window.KR_DATA = {
    "firstSeen": "2026-12-29"
   },
   {
+   "id": "wv-113103",
+   "title": "2026 AI X Solution 로컬창업 IR경진대회",
+   "host": "국립공주대학교 앵커사업단",
+   "hostType": "기타",
+   "cat": "데이터·알고리즘",
+   "start": "2026-12-23",
+   "deadline": "2027-01-04",
+   "prizeTotal": null,
+   "prizeMax": 10000000,
+   "prizeApprox": true,
+   "topPrize": "1등 50만원",
+   "prizeNote": "",
+   "rights": [],
+   "who": "기타",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "",
+   "url": "https://www.kongju.ac.kr/KNU/16909/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGS05VJTJGMjEzMiUyRjQzNzEwNCUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+   "listing": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113103",
+   "tags": [],
+   "verify": [
+    "prize"
+   ],
+   "source": "wevity",
+   "firstSeen": "2026-12-31"
+  },
+  {
    "id": "lk-368430",
    "title": "[데이콘] 월간 해커톤: HUMAN IN THE LOOP(~01/04)",
    "host": "데이콘 주식회사",
@@ -916,8 +761,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 3582,
-   "scraps": 133,
+   "views": 3736,
+   "scraps": 139,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612020036"
@@ -925,37 +770,6 @@ window.KR_DATA = {
    "alsoFrom": [
     "contestkorea"
    ],
-   "firstSeen": "2026-12-29"
-  },
-  {
-   "id": "lk-373954",
-   "title": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집",
-   "host": "국립공주대학교 앵커사업단",
-   "hostType": "기타",
-   "cat": "데이터·알고리즘",
-   "start": "2026-12-28",
-   "deadline": "2027-01-04",
-   "prizeTotal": 1500000,
-   "topPrize": "",
-   "prizeNote": "",
-   "rights": [],
-   "who": "충청권역(대전·세종·충남·충북) 예비창업자, 창업 3년 미만 초기창업자, 국립공주대학교 재학생(대학원생 포함)",
-   "whoType": "지역·소속한정",
-   "bonus": [
-    "숙박·식사 제공, 전문 멘토링"
-   ],
-   "note": "",
-   "url": "https://forms.gle/Jy4CsFQ3Y6heQY8j6",
-   "listing": "https://linkareer.com/activity/373954",
-   "tags": [
-    "기획",
-    "아이디어",
-    "창업"
-   ],
-   "verify": [],
-   "views": 416,
-   "scraps": 3,
-   "source": "linkareer",
    "firstSeen": "2026-12-29"
   },
   {
@@ -983,8 +797,8 @@ window.KR_DATA = {
     "해외"
    ],
    "verify": [],
-   "views": 1178,
-   "scraps": 71,
+   "views": 1211,
+   "scraps": 74,
    "source": "linkareer",
    "alsoIds": [
     "ck-202611260040"
@@ -1023,8 +837,8 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 2122,
-   "scraps": 149,
+   "views": 2192,
+   "scraps": 151,
    "source": "linkareer",
    "alsoIds": [
     "lk-367286",
@@ -1098,8 +912,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 3933,
-   "scraps": 127,
+   "views": 4415,
+   "scraps": 141,
    "source": "linkareer",
    "alsoIds": [
     "lk-370965",
@@ -1139,8 +953,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2064,
-   "scraps": 108,
+   "views": 2120,
+   "scraps": 107,
    "source": "linkareer",
    "fee": "paid",
    "feeText": "유료 접수 (1인 29,900원) 부터",
@@ -1178,8 +992,8 @@ window.KR_DATA = {
     "학술"
    ],
    "verify": [],
-   "views": 2596,
-   "scraps": 80,
+   "views": 3104,
+   "scraps": 91,
    "source": "linkareer",
    "alsoIds": [
     "lk-372187",
@@ -1221,7 +1035,7 @@ window.KR_DATA = {
     "deadline",
     "prize"
    ],
-   "views": 1509,
+   "views": 1570,
    "scraps": 4,
    "source": "linkareer",
    "deadlineAlt": "2027-01-24",
@@ -1263,8 +1077,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1307,
-   "scraps": 49,
+   "views": 1378,
+   "scraps": 52,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612090001",
@@ -1300,8 +1114,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2518,
-   "scraps": 108,
+   "views": 3112,
+   "scraps": 110,
    "source": "linkareer",
    "alsoIds": [
     "ck-202611270022"
@@ -1334,10 +1148,43 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 2018,
-   "scraps": 34,
+   "views": 2495,
+   "scraps": 44,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
+  },
+  {
+   "id": "lk-373954",
+   "title": "[모집] 2026 AI X Solution 로컬창업 IR경진대회 참가팀 모집",
+   "host": "국립공주대학교 앵커사업단",
+   "hostType": "기타",
+   "cat": "데이터·알고리즘",
+   "start": "2026-12-28",
+   "deadline": "2027-01-10",
+   "prizeTotal": 1500000,
+   "topPrize": "",
+   "prizeNote": "",
+   "rights": [],
+   "who": "충청권역(대전·세종·충남·충북) 예비창업자, 창업 3년 미만 초기창업자, 국립공주대학교 재학생(대학원생 포함)",
+   "whoType": "지역·소속한정",
+   "bonus": [
+    "숙박·식사 제공, 전문 멘토링"
+   ],
+   "note": "",
+   "url": "https://forms.gle/Jy4CsFQ3Y6heQY8j6",
+   "listing": "https://linkareer.com/activity/373954",
+   "tags": [
+    "기획",
+    "아이디어",
+    "창업"
+   ],
+   "verify": [
+    "deadline"
+   ],
+   "views": 698,
+   "scraps": 6,
+   "source": "linkareer",
+   "firstSeen": "2026-12-29"
   },
   {
    "id": "lk-373563",
@@ -1366,8 +1213,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 803,
-   "scraps": 26,
+   "views": 917,
+   "scraps": 29,
    "source": "linkareer",
    "firstSeen": "2026-12-25"
   },
@@ -1398,7 +1245,7 @@ window.KR_DATA = {
    "verify": [
     "deadline"
    ],
-   "views": 2603,
+   "views": 2648,
    "scraps": 69,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
@@ -1430,7 +1277,7 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 441,
+   "views": 481,
    "scraps": 4,
    "source": "linkareer",
    "alsoIds": [
@@ -1465,8 +1312,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1172,
-   "scraps": 69,
+   "views": 1247,
+   "scraps": 75,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612150012",
@@ -1510,8 +1357,8 @@ window.KR_DATA = {
     "기획"
    ],
    "verify": [],
-   "views": 1501,
-   "scraps": 54,
+   "views": 1617,
+   "scraps": 56,
    "source": "linkareer",
    "firstSeen": "2026-12-23"
   },
@@ -1539,8 +1386,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 678,
-   "scraps": 23,
+   "views": 720,
+   "scraps": 26,
    "source": "linkareer",
    "alsoIds": [
     "wv-112755",
@@ -1582,8 +1429,8 @@ window.KR_DATA = {
     "게임"
    ],
    "verify": [],
-   "views": 1055,
-   "scraps": 35,
+   "views": 1148,
+   "scraps": 37,
    "source": "linkareer",
    "alsoIds": [
     "lk-371996",
@@ -1620,8 +1467,8 @@ window.KR_DATA = {
     "사진"
    ],
    "verify": [],
-   "views": 780,
-   "scraps": 51,
+   "views": 880,
+   "scraps": 60,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612220026",
@@ -1663,8 +1510,8 @@ window.KR_DATA = {
     "마케팅"
    ],
    "verify": [],
-   "views": 2198,
-   "scraps": 97,
+   "views": 2387,
+   "scraps": 109,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612180005",
@@ -1702,6 +1549,42 @@ window.KR_DATA = {
    "firstSeen": "2026-12-28"
   },
   {
+   "id": "lk-374668",
+   "title": "누수몬스터 누수 이야기 공모전",
+   "host": "누수몬스터",
+   "hostType": "기타",
+   "cat": "AI영상·콘텐츠",
+   "start": "2026-12-30",
+   "deadline": "2027-01-12",
+   "prizeTotal": 1000000,
+   "topPrize": "1등 30만원",
+   "prizeNote": "",
+   "rights": [],
+   "who": "대상 제한 없음",
+   "whoType": "전국민",
+   "bonus": [],
+   "note": "AI로 만든 작품도 받는다고 공고에 적혀 있어요.",
+   "url": "https://linkareer.com/activity/374668",
+   "listing": "https://linkareer.com/activity/374668",
+   "tags": [
+    "AI 활용 가능",
+    "사진",
+    "영상",
+    "UCC"
+   ],
+   "verify": [],
+   "views": 68,
+   "scraps": 4,
+   "source": "linkareer",
+   "alsoIds": [
+    "wv-113146"
+   ],
+   "alsoFrom": [
+    "wevity"
+   ],
+   "firstSeen": "2026-12-31"
+  },
+  {
    "id": "lk-372551",
    "title": "2026 부산형 앵커 대학생 AI 홍보 콘텐츠 공모전",
    "host": "부산앵커센터",
@@ -1725,8 +1608,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 409,
-   "scraps": 24,
+   "views": 458,
+   "scraps": 27,
    "source": "linkareer",
    "alsoIds": [
     "lk-372184",
@@ -1790,8 +1673,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2872,
-   "scraps": 202,
+   "views": 3502,
+   "scraps": 244,
    "source": "linkareer",
    "alsoIds": [
     "wv-112853",
@@ -1831,8 +1714,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 107,
-   "scraps": 3,
+   "views": 300,
+   "scraps": 13,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
   },
@@ -1865,8 +1748,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1073,
-   "scraps": 73,
+   "views": 1228,
+   "scraps": 85,
    "source": "linkareer",
    "alsoIds": [
     "wv-113011"
@@ -1902,8 +1785,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1190,
-   "scraps": 47,
+   "views": 1234,
+   "scraps": 49,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
   },
@@ -1932,9 +1815,15 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 12431,
-   "scraps": 438,
+   "views": 13969,
+   "scraps": 498,
    "source": "linkareer",
+   "alsoIds": [
+    "ck-202612220041"
+   ],
+   "alsoFrom": [
+    "contestkorea"
+   ],
    "firstSeen": "2026-12-23"
   },
   {
@@ -1992,8 +1881,8 @@ window.KR_DATA = {
     "기타"
    ],
    "verify": [],
-   "views": 44,
-   "scraps": 4,
+   "views": 519,
+   "scraps": 39,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
   },
@@ -2026,8 +1915,8 @@ window.KR_DATA = {
     "패션"
    ],
    "verify": [],
-   "views": 159,
-   "scraps": 22,
+   "views": 269,
+   "scraps": 34,
    "source": "linkareer",
    "alsoIds": [
     "lk-373580",
@@ -2049,7 +1938,7 @@ window.KR_DATA = {
    "start": "2027-01-04",
    "deadline": "2027-01-29",
    "prizeTotal": 13000000,
-   "topPrize": "",
+   "topPrize": "1등 500만원",
    "prizeNote": "",
    "rights": [],
    "who": "대상 제한 없음",
@@ -2064,9 +1953,15 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 595,
-   "scraps": 63,
+   "views": 1029,
+   "scraps": 112,
    "source": "linkareer",
+   "alsoIds": [
+    "wv-113109"
+   ],
+   "alsoFrom": [
+    "wevity"
+   ],
    "firstSeen": "2026-12-28"
   },
   {
@@ -2095,8 +1990,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 2739,
-   "scraps": 148,
+   "views": 2832,
+   "scraps": 157,
    "source": "linkareer",
    "alsoIds": [
     "wv-112066",
@@ -2145,8 +2040,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 1354,
-   "scraps": 88,
+   "views": 1504,
+   "scraps": 102,
    "source": "linkareer",
    "alsoIds": [
     "wv-112978",
@@ -2185,8 +2080,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 1612,
-   "scraps": 90,
+   "views": 1644,
+   "scraps": 92,
    "source": "linkareer",
    "alsoIds": [
     "wv-112034",
@@ -2283,8 +2178,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 1215,
-   "scraps": 43,
+   "views": 1306,
+   "scraps": 46,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
   },
@@ -2313,7 +2208,7 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 504,
+   "views": 517,
    "scraps": 11,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
@@ -2345,8 +2240,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 547,
-   "scraps": 37,
+   "views": 1042,
+   "scraps": 70,
    "source": "linkareer",
    "alsoIds": [
     "wv-113099",
@@ -2383,8 +2278,8 @@ window.KR_DATA = {
     "공학"
    ],
    "verify": [],
-   "views": 1853,
-   "scraps": 62,
+   "views": 1989,
+   "scraps": 68,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612120001"
@@ -2475,8 +2370,8 @@ window.KR_DATA = {
     "캐릭터"
    ],
    "verify": [],
-   "views": 247,
-   "scraps": 7,
+   "views": 276,
+   "scraps": 9,
    "source": "linkareer",
    "fee": "paid",
    "feeText": "유료 접수 (1인 30,000원) 부터",
@@ -2515,8 +2410,8 @@ window.KR_DATA = {
     "캐릭터"
    ],
    "verify": [],
-   "views": 1724,
-   "scraps": 56,
+   "views": 2187,
+   "scraps": 76,
    "source": "linkareer",
    "alsoIds": [
     "wv-112947"
@@ -2555,7 +2450,7 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 447,
+   "views": 477,
    "scraps": 20,
    "source": "linkareer",
    "firstSeen": "2026-12-29"
@@ -2590,8 +2485,8 @@ window.KR_DATA = {
    "verify": [
     "prize"
    ],
-   "views": 292,
-   "scraps": 9,
+   "views": 330,
+   "scraps": 11,
    "source": "linkareer",
    "fee": "paid",
    "feeText": "유료 접수 (1인 50,000원) 부터",
@@ -2627,8 +2522,8 @@ window.KR_DATA = {
     "UCC"
    ],
    "verify": [],
-   "views": 596,
-   "scraps": 21,
+   "views": 651,
+   "scraps": 23,
    "source": "linkareer",
    "alsoIds": [
     "ck-202612130009",
@@ -2665,8 +2560,8 @@ window.KR_DATA = {
     "아이디어"
    ],
    "verify": [],
-   "views": 204,
-   "scraps": 14,
+   "views": 313,
+   "scraps": 26,
    "source": "linkareer",
    "alsoIds": [
     "lk-373629",
