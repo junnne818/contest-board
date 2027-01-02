@@ -1,9 +1,9 @@
 /* 자동으로 만든 파일입니다. 직접 고치지 말고 data/manual.*.json 을 고친 뒤
    python scripts/update.py 를 실행하세요. */
 window.GLOBAL_DATA = {
- "generatedAt": "2027-01-01T01:56:49+00:00",
+ "generatedAt": "2027-01-02T02:00:45+00:00",
  "_meta": {
-  "autoCount": 85,
+  "autoCount": 84,
   "finalCount": 85,
   "manualCount": 1,
   "bySource": {
@@ -15,39 +15,6 @@ window.GLOBAL_DATA = {
   "trackedSince": "2026-12-23"
  },
  "contests": [
-  {
-   "id": "afc-omni-international-ai-film-festival-2027",
-   "title": "OMNI International AI Film Festival Tokyo 2027",
-   "org": "OMNI AI Film Festival",
-   "orgType": "영화제",
-   "orgTier": "mid",
-   "cat": "AI 필름",
-   "deadline": "2027-01-01",
-   "tz": "현지",
-   "recur": "once",
-   "cash": 3300,
-   "credit": 0,
-   "prizeText": "",
-   "who": "전 세계 누구나 (나이 조건은 공고에서 확인)",
-   "whoType": "전세계 누구나",
-   "fee": "free",
-   "feeText": "무료",
-   "entry": "영화제 접수 폼",
-   "career": "festival",
-   "bonus": [],
-   "note": "행사 · 발표일 2027-01-01",
-   "url": "https://aicontest.info/film/",
-   "listing": "https://aifilmcontests.com/contests/omni-international-ai-film-festival-2027",
-   "tags": [],
-   "place": "Tokyo, Japan",
-   "alias": "",
-   "verify": [],
-   "source": "aifilmcontests",
-   "alsoIds": [
-    "afc-omni-tokyo-2027"
-   ],
-   "firstSeen": "2027-01-01"
-  },
   {
    "id": "afc-montreal-ai-indie-festival-2027",
    "title": "Montreal AI Indie Festival",
@@ -227,6 +194,36 @@ window.GLOBAL_DATA = {
    "verify": [],
    "source": "aifilmcontests",
    "firstSeen": "2026-12-23"
+  },
+  {
+   "id": "afc-le-general-ai-ad-competition-2027",
+   "title": "Le Général 2027 AI Ad Competition",
+   "org": "AdArena (for Le Général)",
+   "orgType": "영화제",
+   "orgTier": "mid",
+   "cat": "AI 광고",
+   "deadline": "2027-01-08",
+   "tz": "현지",
+   "recur": "once",
+   "cash": 15000,
+   "credit": 0,
+   "prizeText": "",
+   "who": "전 세계 누구나 (나이 조건은 공고에서 확인)",
+   "whoType": "전세계 누구나",
+   "fee": "free",
+   "feeText": "무료",
+   "entry": "영화제 접수 폼",
+   "career": "festival",
+   "bonus": [],
+   "note": "행사 · 발표일 2027-01-08",
+   "url": "https://adarena.app/challenges/le-general",
+   "listing": "https://aifilmcontests.com/contests/le-general-ai-ad-competition-2027",
+   "tags": [],
+   "place": "Online (AdArena platform)",
+   "alias": "",
+   "verify": [],
+   "source": "aifilmcontests",
+   "firstSeen": "2027-01-02"
   },
   {
    "id": "afc-napoli-ai-film-festival-2027",
